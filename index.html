@@ -1,0 +1,1292 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya Mythopoetics of Popol Wuj — K’iche’ Manifesto, Living Codex &amp; Print Form</title>
+  <link rel="canonical" href="https://mayanmythopoetics.github.io/" />
+  <meta property="og:title" content="Maya Mythopoetics of Popol Wuj — K’iche’ Manifesto, Living Codex &amp; Print Form" />
+  <meta property="og:url" content="https://mayanmythopoetics.github.io/" />
+  <meta property="og:description" content="Mythopoetic living codex and print-form recitation notes for the Popol Wuj (Ojer Tzij) by Vincent James Stanzione—honoring the K’iche’ pueblo and land, intersubjective kinship with Sky-Earth and Lake-Sea, and the eternal return and rebirth of Ixim Winaq across La Diáspora Maya." />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Lora, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: {
+              50: '#FCFBF7',
+              100: '#F7F4EB',
+              200: '#EFE9D8',
+              300: '#E2D8BF',
+              400: '#CBBCA0',
+            },
+            obsidian: {
+              950: '#0D100E',
+              900: '#151917',
+              800: '#212723',
+              700: '#323B35',
+            },
+            jade: {
+              950: '#0D241B',
+              900: '#133528',
+              800: '#1E4F3C',
+              700: '#2A6B52',
+              100: '#E6F1EC',
+            },
+            cinnabar: {
+              800: '#7E2E1E',
+              700: '#A63E29',
+              600: '#C24E36',
+              100: '#F9EAE6',
+            },
+            gold: {
+              700: '#8F6706',
+              600: '#B8860B',
+              500: '#D4A017',
+              100: '#FAF3DF',
+            }
+          },
+          fontFamily: {
+            monumental: ['"Cinzel"', 'serif'],
+            display: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Lora"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'codex': '0 10px 30px -10px rgba(21, 25, 23, 0.08), 0 4px 10px -4px rgba(21, 25, 23, 0.04)',
+            'stela': '0 22px 48px -15px rgba(13, 16, 14, 0.5)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F4EB;
+      color: #151917;
+      font-family: 'Lora', Georgia, serif;
+      background-image:
+        radial-gradient(rgba(30, 79, 60, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(166, 62, 41, 0.03) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .codex-dropcap::first-letter {
+      float: left;
+      font-family: 'Cinzel', serif;
+      font-size: 3.5rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 12px;
+      padding-bottom: 2px;
+      color: #A63E29;
+      font-weight: 700;
+    }
+
+    .kiche-term {
+      border-bottom: 1.5px dashed #B8860B;
+      color: #1E4F3C;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.16s ease;
+    }
+    .kiche-term:hover, .kiche-term:focus {
+      background-color: #FAF3DF;
+      color: #7E2E1E;
+      border-bottom-style: solid;
+    }
+
+    .fretwork-divider {
+      height: 12px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1E4F3C 0px,
+        #1E4F3C 8px,
+        transparent 8px,
+        transparent 12px,
+        #B8860B 12px,
+        #B8860B 16px,
+        transparent 16px,
+        transparent 20px
+      );
+      opacity: 0.35;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-jade-800 selection:text-parchment-50">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-parchment-300/70">
+    <div id="reading-progress" class="h-full bg-gradient-to-r from-jade-800 via-gold-600 to-cinnabar-700 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6 pt-2">
+    <nav aria-label="Primary Codex Navigation" class="bg-obsidian-900/95 backdrop-blur-md text-parchment-100 rounded-2xl border border-gold-600/35 shadow-stela px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <a href="#hero-codex" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-8 h-8 rounded-xl bg-jade-800 border border-gold-500/50 flex items-center justify-center text-gold-500 font-monumental font-bold text-xs group-hover:bg-cinnabar-700 transition-colors">
+          IW
+        </span>
+        <div class="hidden md:block">
+          <p class="font-monumental text-xs tracking-wider text-parchment-50 uppercase">Maya Mythopoetics of Popol Wuj</p>
+          <p class="font-sans text-[10px] text-gold-500 font-semibold tracking-wide">mayanmythopoetics.github.io • K’iche’ Manifesto &amp; Ixim Winaq</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5 font-sans text-xs font-medium">
+        <a href="#hero-codex" data-nav="hero-codex" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors bg-jade-800 text-parchment-50">Manifesto</a>
+        <a href="#five-acts-wayeb" data-nav="five-acts-wayeb" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors text-parchment-300 hover:text-parchment-50 hover:bg-obsidian-800">5 Acts &amp; Wayeb'</a>
+        <a href="#print-form-recitation" data-nav="print-form-recitation" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors text-parchment-300 hover:text-parchment-50 hover:bg-obsidian-800">Print Form Notes</a>
+        <a href="#act-five-chronicle" data-nav="act-five-chronicle" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors text-parchment-300 hover:text-parchment-50 hover:bg-obsidian-800">Act 5 Chronicle</a>
+        <a href="#complete-essays" data-nav="complete-essays" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors text-parchment-300 hover:text-parchment-50 hover:bg-obsidian-800">Complete Essays</a>
+        <a href="#lexicon-glossary" data-nav="lexicon-glossary" class="nav-link px-2.5 py-1.5 rounded-xl whitespace-nowrap transition-colors text-parchment-300 hover:text-parchment-50 hover:bg-obsidian-800">K'iche' Lexicon</a>
+      </div>
+
+      <a href="#print-form-recitation" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cinnabar-700 hover:bg-cinnabar-600 text-parchment-50 font-sans text-xs font-semibold tracking-wide transition-colors shrink-0">
+        <span>Oral Print Form</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-16 sm:space-y-24">
+
+    <!-- 1. MONUMENTAL HERO & K'ICHE' DIÁSPORA MANIFESTO -->
+    <section id="hero-codex" class="scroll-mt-24 space-y-6">
+      <div class="relative overflow-hidden rounded-3xl bg-obsidian-900 text-parchment-100 border border-gold-600/40 shadow-stela">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="codex-fret" width="72" height="72" patternUnits="userSpaceOnUse">
+                <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#D4A017" stroke-width="1"/>
+                <rect x="18" y="18" width="36" height="36" fill="none" stroke="#2A6B52" stroke-width="1"/>
+                <circle cx="36" cy="36" r="5" fill="none" stroke="#C24E36" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="1200" height="600" fill="url(#codex-fret)" />
+          </svg>
+        </div>
+
+        <div class="relative z-10 p-6 sm:p-10 lg:p-14 space-y-8">
+          <div class="flex flex-wrap items-center gap-2.5 font-sans text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cinnabar-700 border border-gold-500/50 text-parchment-50 font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              Manifesto of Rebirth • Pueblo &amp; Land of K’iche’
+            </span>
+            <span class="px-3 py-1 rounded-full bg-jade-800 border border-gold-500/40 text-parchment-50 font-semibold">
+              Ojer Tzij • Ancient Word of Popol Wuj
+            </span>
+            <span class="px-3 py-1 rounded-full bg-gold-600/20 border border-gold-500/40 text-gold-500 font-semibold">
+              La Diáspora Maya &amp; Ixim Winaq
+            </span>
+          </div>
+
+          <div class="max-w-4xl space-y-4">
+            <h1 class="font-monumental text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-parchment-50 leading-tight">
+              Maya Mythopoetics of Popol Wuj
+            </h1>
+            <p class="font-display italic text-xl sm:text-2xl lg:text-3xl text-gold-500 leading-snug">
+              Enlivening the Souls of the Maya Diáspora • Intersubjective Relationship with Sky-Earth &amp; Lake-Sea • Eternal Return &amp; Rebirth of the Maize People (<span class="not-italic font-semibold">Ixim Winaq</span>)
+            </p>
+            <p class="font-serif text-sm sm:text-base text-parchment-300 leading-relaxed max-w-3xl">
+              Composed and gathered by <strong class="text-parchment-50">Vincent James Stanzione</strong> — Dedicated to <em class="text-gold-500">La Diáspora Maya</em> and to the living People and Place named <strong class="text-parchment-100">K’iche’</strong>, braiding forty years (<em>Ka’ib’ Katun</em>) of dwelling among the mountains and canyons of the Western Highlands of Guatemala with ancestral memory and K’iche’ oral prayer and recitation notes.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-7 rounded-2xl bg-obsidian-950/85 border border-gold-500/40 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-obsidian-700 pb-3">
+              <span class="font-sans text-[11px] font-bold uppercase tracking-widest text-gold-500">Our Revolutionary Call • Remembering What Was Forced to Be Forgotten</span>
+              <span class="font-sans text-[11px] text-emerald-300 font-semibold">Invoking What Was Prohibited by the Spanish Inquisition</span>
+            </div>
+            <blockquote class="font-serif text-sm sm:text-base text-parchment-100 leading-relaxed space-y-3">
+              <p>
+                We seek to <strong class="text-gold-500">enliven the souls of the Maya Diáspora</strong> as a deliberate act of recognition and acknowledgment of the People and Place that is the <strong class="text-parchment-50">Pueblo and Land known and named as K’iche’</strong>. We bring the ethnographer back to the living roots of the People and Place in an <strong class="text-emerald-300">intersubjective relationship</strong> between human beings and culture—entering into living kinship with Maya culture and its world of <strong class="text-gold-500">Sky-Earth (<em>Uk’u’x Kaj-Ulew</em>)</strong> and <strong class="text-emerald-300">Lake-Sea (<em>Uk’u’x Cho-Palo</em>)</strong>.
+              </p>
+              <p>
+                We transform the academic scholarly perspective that <strong class="text-cinnabar-600">objectifies</strong> the Maya when in fact the Maya are a living people whose mythopoetic masterpiece was taken from them by Christian destruction of Mesoamerican cultural arts and traditions. We participate in reversing the <strong class="text-parchment-50">Spanish Inquisition</strong> and Catholic desire to annihilate Maya myth and religion, turning back the destructive program of eradicating the beauty of the Ancient Word (<button type="button" class="kiche-term" data-term="Ojer Tzij">Ojer Tzij</button>) in the ancestral account of <em>Popol Wuj</em> to feed the ancestral soul of the Maya Diáspora with the sacred sustenance of the Maya soul.
+              </p>
+              <p>
+                We are revolutionary in transforming the hearts and minds of the Americas, forming a new world by reviving ancient ways of seeing and knowing life on earth through Indigenous wisdom and its authentic Maya way of knowing how to live life on the face of the earth. This is our decision to remember the <strong class="text-gold-500">Eternal Return of the Maize People (<button type="button" class="kiche-term" data-term="Ixim Winaq">Ixim Winaq</button>)</strong> where life is followed by death and death is followed by <strong class="text-emerald-300 uppercase">Rebirth</strong>: bringing forth the rebirth of the Maya people as a culture and society formed by aesthetics and shaped by endless hard work, walking alongside the Maya Diáspora to remember that which was forced to be forgotten and to invoke that which was prohibited to be spoken by the Spanish Inquisition and its destructive descendants.
+              </p>
+            </blockquote>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-t border-obsidian-700/80 pt-7">
+            <div class="lg:col-span-7 p-5 rounded-2xl bg-obsidian-950/75 border border-gold-600/30 space-y-2">
+              <span class="font-sans text-[11px] font-bold uppercase tracking-widest text-cinnabar-600">Year-Bearer &amp; Dawning Invocation • February 18, 2026</span>
+              <h2 class="font-display text-2xl font-bold text-parchment-50">
+                Jun Kej — Ce Mazatl — One Deer at B’atzib’al Juyub’
+              </h2>
+              <p class="font-serif text-xs sm:text-sm text-parchment-300 leading-relaxed">
+                Celebrated in the pre-dawn whitening (<button type="button" class="kiche-term" data-term="Saqirib'al">Saqirib’al</button>) of February 18, 2026 atop <strong class="text-parchment-100">B’atzib’al Juyub’</strong> following the Wayeb’ threshold ending on <strong class="text-parchment-100">Oxlajuj Kame (13 Death)</strong>—walking the Road of the Dawn and the Road of the Sun (<em class="text-gold-500">Chi B’e Q’ij; Chi B’e Saq</em>).
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-2.5">
+              <a href="#complete-essays" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cinnabar-700 hover:bg-cinnabar-600 text-parchment-50 font-sans text-sm font-semibold shadow-lg transition-colors">
+                <span>Read Complete Unabridged Essays &amp; Texts</span>
+                <span>↓</span>
+              </a>
+              <div class="grid grid-cols-2 gap-2.5 font-sans text-xs">
+                <a href="#print-form-recitation" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-jade-800 hover:bg-jade-700 border border-jade-700 text-parchment-50 font-semibold transition-colors">
+                  <span class="text-gold-500">◈</span>
+                  <span>K'iche' Print Form</span>
+                </a>
+                <a href="#five-acts-wayeb" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-700 text-parchment-200 font-semibold transition-colors">
+                  <span class="text-gold-500">⚖</span>
+                  <span>Five Ritual Acts</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
+            <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700">
+              <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-gold-500">Pueblo &amp; Land of K’iche’</span>
+              <h3 class="mt-1 font-display text-lg font-bold text-parchment-50">Intersubjective Roots</h3>
+              <p class="mt-1 font-sans text-xs text-parchment-300 leading-relaxed">
+                Replacing objectifying scholarship with living intersubjective kinship to the K’iche’ people, <em>Popol Wuj</em>, and <em>Poj-Wuj</em> bark books.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700">
+              <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-cinnabar-600">Reversing Inquisition</span>
+              <h3 class="mt-1 font-display text-lg font-bold text-parchment-50">Sacred Sustenance</h3>
+              <p class="mt-1 font-sans text-xs text-parchment-300 leading-relaxed">
+                Nourishing the ancestral soul of the Maya Diáspora with the mother’s milk (<em>Ix-Im</em>) of <em>Ojer Tzij</em> against colonial erasure.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700">
+              <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-emerald-400">Sky-Earth &amp; Lake-Sea</span>
+              <h3 class="mt-1 font-display text-lg font-bold text-parchment-50">Ancient Ways of Knowing</h3>
+              <p class="mt-1 font-sans text-xs text-parchment-300 leading-relaxed">
+                Reviving authentic Maya ways of living on earth across <em>Uk’u’x Kaj-Ulew</em> and <em>Uk’u’x Cho-Palo</em> (Cosmic Caiman &amp; Ceiba).
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-amber-400/30">
+              <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-amber-300">Eternal Return &amp; Rebirth</span>
+              <h3 class="mt-1 font-display text-lg font-bold text-parchment-50">Aesthetics &amp; Hard Work</h3>
+              <p class="mt-1 font-sans text-xs text-parchment-300 leading-relaxed">
+                Life, death, and rebirth of <em>Ixim Winaq</em>—remembering what was forced to be forgotten and invoking what was prohibited to be spoken.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION I: THE FIVE RITUAL ACTS OF THE WAYEB' -->
+    <section id="five-acts-wayeb" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-parchment-300 pb-4">
+        <div>
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">Section I • Five Warm-Humid Nights &amp; Five Hot-Dry Days</span>
+          <h2 class="mt-1 font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900">
+            The Five Ritual Acts of the Wayeb’ &amp; Cosmic Ordering
+          </h2>
+        </div>
+        <span class="font-sans text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-jade-100 border border-jade-800/20 text-jade-900">
+          360-Day Solar Round + 260-Day Chol Q’ij + 5 Wayeb’
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-obsidian-800 leading-relaxed">
+            Played out during the third week of February between two separate 360-day years, the <button type="button" class="kiche-term" data-term="Wayeb'">Wayeb’</button> weaves the 360-day Solar Round with the 260-day divinatory <button type="button" class="kiche-term" data-term="Chol Q'ij">Chol Q’ij</button> to crown a new Year-Bearer (<button type="button" class="kiche-term" data-term="Mam">Mam</button>). Through <em>Nim Peyoxik; Nim Tzijoxik</em>, the Five Acts enact the eternal cycle of renewal, aesthetics, and hard work across Sky-Earth and Lake-Sea.
+          </p>
+
+          <div class="p-5 rounded-3xl bg-obsidian-900 text-parchment-100 border border-gold-600/35 shadow-stela space-y-4">
+            <div class="flex items-center justify-between border-b border-obsidian-700 pb-2.5">
+              <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-gold-500">Act Two Cosmic Ordering</span>
+              <span class="font-sans text-[11px] text-parchment-300">Path of Winds &amp; Path of Sun</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 font-sans text-xs">
+              <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+                <span class="text-[10px] font-bold uppercase text-cinnabar-600">North • Big Dipper</span>
+                <p class="font-bold text-parchment-50 mt-0.5">Wuqub’ Kaqix</p>
+                <p class="text-[11px] text-parchment-300 mt-0.5">Scarlet Macaw tail feather ending in Red Giant Arcturus; sign to sow seed.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+                <span class="text-[10px] font-bold uppercase text-emerald-400">South • Handful of Seeds</span>
+                <p class="font-bold text-parchment-50 mt-0.5">Omuch K’ajolab’ (400 Boys)</p>
+                <p class="text-[11px] text-parchment-300 mt-0.5">Wordplay on <em>Much / Motz</em> (handful of 5 maize seeds / white atole), distinct from Pleiades.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+                <span class="text-[10px] font-bold uppercase text-gold-500">West • Dusk</span>
+                <p class="font-bold text-parchment-50 mt-0.5">Sipakna at Me’Awan</p>
+                <p class="text-[11px] text-parchment-300 mt-0.5">Where maize is brought forth from <em>Pan Paxil–Pan Kayala</em> by Coyote, Fox, Crow &amp; Parakeet.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+                <span class="text-[10px] font-bold uppercase text-amber-300">East • Dawn</span>
+                <p class="font-bold text-parchment-50 mt-0.5">Kab’raqan at Saqirib’al</p>
+                <p class="text-[11px] text-parchment-300 mt-0.5">Dawning Mountain above San Andrés Sajkab’aja &amp; Chinique at New Year sunrise.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-parchment-50 rounded-3xl border border-parchment-300 shadow-codex p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-sans text-xs font-bold uppercase tracking-wider text-jade-800">Five-Night Ritual Theater Explorer</span>
+            <span id="act-counter" class="font-sans text-xs font-semibold px-2.5 py-1 rounded-lg bg-gold-100 text-gold-700">Act 1 of 5</span>
+          </div>
+
+          <div id="act-tabs" class="grid grid-cols-5 gap-1.5 sm:gap-2" role="tablist" aria-label="Five Acts of the Popol Wuj"></div>
+
+          <div id="act-panel" class="animate-panel p-5 sm:p-6 rounded-2xl bg-parchment-100 border border-parchment-300 min-h-[290px] flex flex-col justify-between"></div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="act-prev-btn" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-obsidian-900 font-sans text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40">
+              ← Previous Act
+            </button>
+            <button type="button" id="act-next-btn" class="px-4 py-2 rounded-xl bg-jade-800 hover:bg-jade-700 text-parchment-50 font-sans text-xs font-semibold transition-colors cursor-pointer">
+              Next Act →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fretwork-divider rounded-full" aria-hidden="true"></div>
+
+    <!-- 3. SECTION II: PRINT FORM — K'ICHE' ORAL PRAYER & RECITATION NOTES -->
+    <section id="print-form-recitation" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-parchment-300 pb-4">
+        <div>
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">Section II • Print Form Arranged in Narrative Sequence</span>
+          <h2 class="mt-1 font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900">
+            Popol Wuj K’iche’ Prayer &amp; Recitation Notes (Cards I–XI)
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-sans text-xs">
+          <button type="button" id="copy-print-form-btn" class="px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-parchment-50 font-semibold border border-gold-600/35 transition-colors cursor-pointer">
+            Copy Active Recitation Card
+          </button>
+          <span id="print-copy-status" class="text-jade-800 font-semibold hidden" role="status">Copied</span>
+        </div>
+      </div>
+
+      <p class="max-w-4xl text-obsidian-800 leading-relaxed">
+        Arranged in narrative sequence from the <strong>Preamble (The Ancient Word &amp; Dawning)</strong> through the <strong>Emblems of Sacred Office from Tulan (<em>Utzib’al Tulan Utzib’al Popol Wuj</em>)</strong>—invoking once again the K’iche’ words that colonial destruction sought to silence. Select any recitation section below to inspect the K’iche’ couplets, creator titles, forest guardians, First Fathers, and lineage tables.
+      </p>
+
+      <div id="print-form-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+      <div id="print-form-viewer" class="bg-parchment-50 rounded-3xl border border-parchment-300 shadow-codex p-6 sm:p-8 animate-panel"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-parchment-50 rounded-3xl border border-parchment-300 shadow-codex p-6 space-y-4">
+          <div class="border-b border-parchment-200 pb-3">
+            <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-cinnabar-700">Section IX • Sacred Founding Triads</span>
+            <h3 class="font-display text-2xl font-bold text-obsidian-900">First Fathers, Patron Deities &amp; Wives (Mothers)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-sans text-xs">
+              <thead>
+                <tr class="border-b border-parchment-300 text-jade-900 uppercase tracking-wider text-[10px]">
+                  <th class="py-2.5 pr-3">First Father</th>
+                  <th class="py-2.5 px-3">Etymology / Title</th>
+                  <th class="py-2.5 px-3">Patron Deity</th>
+                  <th class="py-2.5 pl-3">Wife (Mother)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-parchment-200 text-obsidian-900">
+                <tr>
+                  <td class="py-3 pr-3 font-bold">B’alam Ki’tze’</td>
+                  <td class="py-3 px-3 text-obsidian-700">Jaguar of the Sweet Smile (<em>Ki’ = dulce</em>)</td>
+                  <td class="py-3 px-3 font-semibold text-cinnabar-700">Tojil</td>
+                  <td class="py-3 pl-3">Kaqapalama Ja</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-bold">B’alam Aq’ab’</td>
+                  <td class="py-3 px-3 text-obsidian-700">Jaguar of the Night (<em>Aq’ab’</em>)</td>
+                  <td class="py-3 px-3 font-semibold text-cinnabar-700">Awilix</td>
+                  <td class="py-3 pl-3">Chomi Ja</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-bold">Majukutaj</td>
+                  <td class="py-3 px-3 text-obsidian-700">Invisible Jaguar / No Hay Nadie Aquí (<em>Majun k’ottaj</em>)</td>
+                  <td class="py-3 px-3 font-semibold text-cinnabar-700">Jaqawitz</td>
+                  <td class="py-3 pl-3">Tz’ununi Ja</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-bold">Ik’i B’alam</td>
+                  <td class="py-3 px-3 text-obsidian-700">Jaguar of the Moon (<em>Ik’ B’alam / Iq’ B’alam</em>)</td>
+                  <td class="py-3 px-3 font-semibold text-cinnabar-700">Nik’aj Taq’aj</td>
+                  <td class="py-3 pl-3">Kaqixa Ja</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-obsidian-900 text-parchment-100 rounded-3xl border border-gold-600/35 shadow-stela p-6 space-y-4">
+          <div class="border-b border-obsidian-700 pb-3">
+            <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-gold-500">Sections X–XI • Aj K’iche’ Ajawareem</span>
+            <h3 class="font-display text-2xl font-bold text-parchment-50">Founders, Lineages &amp; Emblems from Tulan</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 font-sans text-xs">
+            <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+              <span class="text-[10px] font-bold uppercase text-gold-500">B’alam Ki’tze’</span>
+              <p class="font-bold text-parchment-50 mt-0.5">Kaweqib’</p>
+              <p class="text-[11px] text-parchment-300">K’o Ka’ib’ • Lineage House</p>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+              <span class="text-[10px] font-bold uppercase text-gold-500">B’alam Aq’ab’</span>
+              <p class="font-bold text-parchment-50 mt-0.5">Nija’ib’ab’ (Nima Jayib’)</p>
+              <p class="text-[11px] text-parchment-300">K’o Akutek • Lineage House</p>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+              <span class="text-[10px] font-bold uppercase text-gold-500">Majukutaj</span>
+              <p class="font-bold text-parchment-50 mt-0.5">Ajaw K’iche’</p>
+              <p class="text-[11px] text-parchment-300">K’o Ajaw • Lineage House</p>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700">
+              <span class="text-[10px] font-bold uppercase text-gold-500">Ik’i B’alami</span>
+              <p class="font-bold text-parchment-50 mt-0.5">Saqik / Ik’i B’alam</p>
+              <p class="text-[11px] text-parchment-300">Fourth Founding Branch</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-jade-950/90 border border-jade-700/60 font-serif text-xs text-parchment-200 leading-relaxed">
+            <strong class="text-gold-500 font-sans uppercase text-[10px] tracking-wider block mb-1">Emblems of Sacred Office (Utzib’al Tulan):</strong>
+            <em>Retal Aj Popol, Aj Pop K’amja’il • Muj Q’alib’al (Canopy &amp; Throne) • Sub’aq (Flute) • Cham-cham (Drum) • Tatil Q’anab’aj (Yellow Stone) • Tzikwil B’alam &amp; Tzikwil Koj (Jaguar &amp; Puma Claws) • Jolom Pich Kej (Deer Head) • Makutax • T’ot’ (Conch) • Tatam • K’ux b’us • Kaxkon • Chiyom • Astapulul (Heron Plumes).</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fretwork-divider rounded-full" aria-hidden="true"></div>
+
+    <!-- 4. SECTION III: ACT 5 CHRONICLE — HISTORY TO MYTH & NAWAL LORDS -->
+    <section id="act-five-chronicle" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-parchment-300 pb-4">
+        <div>
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">Section III • Last Act Fifth Part (Print Form I–XV)</span>
+          <h2 class="mt-1 font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900">
+            Act 5 Chronicle: Crossing the Sea, Citadels &amp; Nawal Transformations
+          </h2>
+        </div>
+        <span class="font-sans text-xs font-medium text-obsidian-700 bg-parchment-200 px-3.5 py-1.5 rounded-xl border border-parchment-300">
+          “Life is followed by death and death is followed by REBIRTH.”
+        </span>
+      </div>
+
+      <div id="act5-selector" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      <div id="act5-detail-card" class="bg-parchment-50 rounded-3xl border border-parchment-300 shadow-codex p-6 sm:p-8 animate-panel"></div>
+
+      <div class="bg-obsidian-900 text-parchment-100 rounded-3xl border border-gold-600/35 shadow-stela p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-obsidian-700 pb-4">
+          <div>
+            <span class="font-sans text-xs font-bold uppercase tracking-widest text-gold-500">Section XIV • Qitzij chi NAWAL AJAW uk’oje’ik</span>
+            <h3 class="font-monumental text-xl sm:text-2xl font-bold text-parchment-50 mt-0.5">
+              The Nawal Transformations of Ajaw Q’ukumatz &amp; Ajaw K’o Tuj Ja
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-jade-900 border border-jade-700 text-emerald-300 font-sans text-xs font-semibold self-start sm:self-auto">
+            Seven-Day Cycles (Juwuq)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 font-sans text-xs">
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-gold-500 font-bold uppercase text-[10px]">01 • Ascent to Sky</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq chi kaj</p>
+            <p class="text-parchment-300 mt-1">Seven days ascending into the celestial Sky.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-cinnabar-600 font-bold uppercase text-[10px]">02 • Descent to Underworld</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq qajoq chi Xib’alb’a</p>
+            <p class="text-parchment-300 mt-1">Seven days descending into the Underworld of Xib’alb’a.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-emerald-400 font-bold uppercase text-[10px]">03 • Serpent Form</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq chi kumatzik</p>
+            <p class="text-parchment-300 mt-1">Seven days transformed into a living Serpent (<em>Kumatz chuxik</em>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-amber-300 font-bold uppercase text-[10px]">04 • Eagle Form</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq’ chi k’otal</p>
+            <p class="text-parchment-300 mt-1">Seven days soaring in the form of an Eagle (<em>Chi k’ot</em>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-gold-500 font-bold uppercase text-[10px]">05 • Jaguar Form</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq’ b’alamil</p>
+            <p class="text-parchment-300 mt-1">Seven days prowling in the form of a Jaguar (<em>Chi b’alam</em>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-800 border border-obsidian-700">
+            <span class="text-cinnabar-600 font-bold uppercase text-[10px]">06 • Pool of Blood</span>
+            <p class="font-display text-lg font-bold text-parchment-50 mt-0.5">Juwuq’ remelik chik kik’el</p>
+            <p class="text-parchment-300 mt-1">Seven days resting still as a pool of coagulated blood (<em>Kik’ chuxik</em>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fretwork-divider rounded-full" aria-hidden="true"></div>
+
+    <!-- 5. SECTION IV: COMPLETE UNABRIDGED ESSAYS & MANIFESTOS -->
+    <section id="complete-essays" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-parchment-300 pb-4">
+        <div>
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">Section IV • Unabridged Texts &amp; Manifesto Framing</span>
+          <h2 class="mt-1 font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900">
+            Complete Essays, Aztlander Discourses &amp; Wayeb’ Reflections
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-sans text-xs">
+          <button type="button" id="font-dec" class="px-3 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 font-bold text-obsidian-900 cursor-pointer">A-</button>
+          <button type="button" id="font-inc" class="px-3 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 font-bold text-obsidian-900 cursor-pointer">A+</button>
+          <button type="button" id="spacing-btn" class="px-3 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 font-semibold text-obsidian-900 cursor-pointer">Line Spacing</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-sans text-xs" role="tablist" aria-label="Essay Chapters">
+        <button type="button" data-chapter="all" class="chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-jade-800 text-parchment-50 cursor-pointer">All Parts (Complete Corpus)</button>
+        <button type="button" data-chapter="part1" class="chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-parchment-50 text-obsidian-800 border border-parchment-300 cursor-pointer">Part I: Maya Mythopoetics &amp; Five Acts</button>
+        <button type="button" data-chapter="part2" class="chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-parchment-50 text-obsidian-800 border border-parchment-300 cursor-pointer">Part II: Path of the Spiritual Warrior</button>
+        <button type="button" data-chapter="part3" class="chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-parchment-50 text-obsidian-800 border border-parchment-300 cursor-pointer">Part III: Council Book &amp; Reverse Assimilation</button>
+        <button type="button" data-chapter="part4" class="chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-parchment-50 text-obsidian-800 border border-parchment-300 cursor-pointer">Part IV: Wayeb’ &amp; Warriors of Maize</button>
+      </div>
+
+      <article id="essay-reader" class="bg-parchment-50 rounded-3xl border border-parchment-300 shadow-codex p-6 sm:p-10 lg:p-14">
+        <div id="essay-text-body" class="max-w-3xl mx-auto space-y-6 text-base sm:text-lg text-obsidian-900 leading-[1.85]">
+
+          <div data-part="part1" class="essay-part space-y-6">
+            <header class="border-b border-parchment-300 pb-4">
+              <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">Part I • Pueblo &amp; Land of K’iche’ • Dedicated to Aztlander &amp; La Diáspora Maya</span>
+              <h3 class="font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900 mt-1">
+                Maya Mythopoetics of Popol Wuj
+              </h3>
+            </header>
+
+            <p class="codex-dropcap">
+              On July 10th, 2025 Aztlander presented “Modern Maya Magic” with Solomon Pakal and it was through his presentation that I came to realize how vital our work can be for the Maya Diaspora when we make an effort to make ourselves understood which is not always so easy when it comes to such sophisticated mathematics, Archeo-astronomy, and Epigraphy. But this was the original challenge of Professor Linda Schele and others like Federico Fahsen and Nicolai Grube who did their best to create workshops specifically for the Modern Maya as Linda liked to say. Meanwhile, Linda would be thrilled when the Maya understood something quite specific and even kind of esoteric when it came to making some sort of ethnographic or linguistic exchange. And I know a little bit about this because I ended up becoming Linda’s translator for a few sessions up in San Andrés Semetabaj and again in Antigua at one of the “Ceramic Labs” at the time housed in <em>la Compañía de Jesús</em>. Let us remember the great value and beauty of this sort of epistemological exchange of knowledge that Aztlander continues to provide for all those fortunate enough to be able to join these seminal meetings.
+            </p>
+
+            <p>
+              I simply want to do what I can to bring forth my knowledge and experience as an Independent Researcher and Writer who has always enjoyed the struggle of learning a variety of Maya Languages in order to better contemplate Nahua and Maya Ethno-History and Maya Ethno-Mythology—moving away from scholarly detachment that objectifies the Maya toward an intersubjective relationship with the living People and Place of the Pueblo and Land named K’iche’. I must say that my greatest desire was always to participate in bringing it all back to the Mesoamerican people of Nahua-Maya Ancestry. I of course enjoy working with anyone interested in the exchange of ideas and images; myths and metaphors; words and ways of being and becoming Maya through myth and ritual.
+            </p>
+
+            <p>
+              And so it has been that much of my work translating and interpreting the Ancient Word–<button type="button" class="kiche-term" data-term="Ojer Tzij">Ojer Tzij</button> of <em>Popol Wuj</em> focuses in on this very particular group of people known today as the Maya Diaspora; a name I quite enjoy because it invokes other Diasporas who live out their lives in lands amongst people that were once seen as foreign. To experience these Maya ideas and images migrating <em>al Norte</em> is as good as it gets and because of this I want to thank Aztlander for inviting me to participate as best I can in the performance of this Mythopoetic Masterpiece of the Ancient Word of <em>Popol Wuj</em>. I brought <em>Blood Kings</em>; <em>The Maya</em> by M. D. Coe; and my edition of <em>Popol Wuj</em> along with me when I migrated south to the Western Highlands of Guatemala in 1988. This was when a great many Maya began their migrating movement north in what would become a massive wave of human migration that for many reasons began in the 1950’s during and after <em>la Revolución</em>. We continue with this Revolution as the Maya continue to educate those of us who come from the North to live with the Maya down here among the “reeds and rushes” while the Maya come to learn about their Ancestral Myths and Ancient History through those Northerners interested in forming creative exchanges of education in wisdom and knowledge with those Mayas who know they live out traditional lives that reflect the myths and metaphors like those found in Books of Council like the <em>Popol Wuj</em>.
+            </p>
+
+            <p>
+              The Maya I know well have very little interest in the books and articles I read because they know they live out the lives described in the writings that line my shelves. The Traditional Maya I know are folks who know themselves as the People of Maize: <button type="button" class="kiche-term" data-term="Ixim Winaq">Ixim Winaq</button>. The <em>Popol Wuj</em> spoken of here tells the story of those <em>Ixim Winaq</em> formed and shaped in the hands of <button type="button" class="kiche-term" data-term="Ixmuqane">IxMuqane</button> who ground her white and yellow maize nine times until it was of the perfect condition and fine essence with which to mold and model the First Four Fathers of the K’iche’ Maya; these K’iche’ Maya Fathers being the First Four Men of Maize. <em>Popol Wuj</em> is the book that tells of their coming into existence through recitation of the Ancient Word.
+            </p>
+
+            <p>
+              Let us take up the contemplation of the Ancient Word–Ojer Tzij–Ancestral Account of the K’iche’ Maya Book of Council as a Mythopoetic Masterpiece of the Maya with the deepest desire to activate the archetypal energies that are made to “rise-up” out of the imaginal world of the mythic imagination just exactly like the Maize Lord who “rises-up” between his Twin Sons after sprouting back to life out of the skull-seed of <button type="button" class="kiche-term" data-term="Xpiyakok">Xpiyakok</button>: he who “rises up and out” of the Tortoise Shell Earth or <em>X-peya-kok</em>. I simply want to share the bare minimum of the myth-making magic or mythopoeisis of the Ancient Word of <em>Popol Wuj</em> that has fed my soul throughout so many years of translating and interpreting the Ancient Word of <em>Popol Wuj</em>. This Myth of the Maize Lords has always fed the Maya soul that has always been sustained by the mythic images and metaphorical words that form and shape the Imaginal Realm of <em>Popol Wuj</em>. Let us awaken the mythic archetypes of the Maize People by “entering the word” of <em>Popol Wuj</em> with its archetypal beauty and imaginary genius that Maya Scribes were able to bring to life through molding and modeling the Ancient Word of this Ancestral Account. Let us bring forth the “Long Performance; Long Recitation” of this Sacred Book of the Maya known today as <em>Popol Wuj</em>. The Ancestral Soul of Maya was once renewed and revitalized every year through the Great Performance; Great Recitation of the Ancient Word–Ojer Tzij–Ancestral Account.
+            </p>
+
+            <p>
+              This is what the Mother-Fathers of the Ancient Word of <em>Popol Wuj</em> knew as the <button type="button" class="kiche-term" data-term="Nim Peyoxik; Nim Tzijoxik">Nim Peyoxik; Nim Tzijoxik</button> and it was the ritual performance and ritual recitation of the Ancient Word that sprouted forth from Maya Actors and Magicians; Singers and Dancers to bring renewal; revitalization; and regeneration to the K’iche’ Maya People and their Natural World. It was the Noble Lords known as <button type="button" class="kiche-term" data-term="Nawal Ajaw">Nawal Ajaw</button> who were spoken of as <em>Nima Ajaw</em> who bled themselves with sacrificial spines to feed the Heart of the Earth as <em>AjK’ixb’</em> while providing ritual sacrifice to sustain the Heart of the Sky as <em>AjKajb’</em> that Noble Lords of the K’iche’ became Maize Deities who called down the rains by invoking the creative powers of Lightning and generative magic of Thunder in its three forms known as the Three Faces of the Heart of the Sky: <button type="button" class="kiche-term" data-term="Jun Raqan Kaqulja">Jun Raqan Kaqulja; Ch’ipi Kaqulja; and Raxa Kaqulja</button>. The K’iche’ Maya who lived their lives guided and protected by the Divine Word of <em>Popol Wuj</em> knew the great value of forming their culture and shaping their society through the Long Performance of the Ancient Word. <em>Popol Wuj</em> tells us it was their Ancestral Account that initiated their young women and young men into the mysteries and magic of the Natural World with its Great Trees–<em>Nim Che’</em>; Great Vines–<em>Nim K’a’m</em> of the Forest–<em>Ki’che’laj</em> beside which was planted and tended the Maize–<em>Awex</em> that was sown to be grown as the Sacred Milpa–<em>Ab’ix</em>.
+            </p>
+
+            <p>
+              <em>Popol Wuj</em> is the Book of Council that tells the Mythic Masterpieces of the Maize Twins who took up the road of the Fathers to descend into the Underworld to play the Lords of Death on their <button type="button" class="kiche-term" data-term="Pusb'al Chaaj">Pusb’al Chaaj</button>: Sacrificial Ballcourt of Ballcourt Sacrifice. This was the Ballcourt that embodied the Milpa where the struggle of life over death was played out by the Maize Lords who were invited to play by the Lords of Death. The Ancient Word of <em>Popol Wuj</em> is of the highest literary genius one can imagine for those who can read it in its original mythic language in which the mythic play of its mythopoetics was perfected over thousands of years of ritual performance and recitation brought to life through song and dance. No translation up to this point has brought forth the ancestral echo of the original mythic art form. And perhaps it is because of this that so few people have come to truly enjoy the great pleasure and magical experience of the soul that it is to read and recite the Ancestral Account in its original Maya K’iche’ mythic language. So let us consider what it once meant to take up the <em>Popol Wuj</em> in order to read it as it was once performed and recited as the Life and Death Myth of the Maya Hero Twins known and named <button type="button" class="kiche-term" data-term="Junajpu & Ixb'alamkej">Junajpu; Ixb’alamkej</button>: Blowgun Boy and Little Jaguar Deer.
+            </p>
+
+            <p>
+              The Ancestral Account that is the Mythic Narrative spoken of today as <em>Popol Wuj</em> was once played out as a Mythic Performance shown, expressed, and revealed in Five Ritual Acts; Five Dramatic Acts that were performed as Ritual Drama–Ritual Recitation–Ritual Dance–Ritual Magic–Ritual Revelation that brought K’iche’ Maya Rituals of Initiation to their Climax and Closure during the Five Warm-Humid Nights of the Five Hot-Dry Days of the <button type="button" class="kiche-term" data-term="Wayeb'">Wayeb’</button> that landed on the third week of our February according to the Solar Round of 360-Day Year and the 260 Divinatory Calendar that weave themselves together to create a New Year Bearer every Year. <em>Popol Wuj</em> must be seen to be experienced as something heard as the Renovation; Rejuvenation; and Revitalization of Life on Earth. The Sacred Story of the Lords of Death came to life on those Wayeb’ Nights when the Four Messenger Owls could be heard inviting the Fatherless Orphan Boys to “Play-Ball” on their Sacrificial Ballcourt of Ballcourt Sacrifice.
+            </p>
+
+            <p>
+              As it was Above so was it Below when we hear of the curious and crafty Moon Maiden who could not be kept from being her cunning and creative self who would find her own way out of the Underworld of <button type="button" class="kiche-term" data-term="Xib'alb'a">Xib’alb’a</button> seen in the Night Sky Above that told the Mythic Masterpiece of the Maize Mother; Moon Maiden known to all as <button type="button" class="kiche-term" data-term="IxKik'">IxKik’</button>: She of Blood; She of Rubber; She of Copal; She of Sap. The Moon during these Nights told her transforming narrative that said: “this heart will not be yours” for this heart is mine to bring forth my Boys; my Sons who will transform life on the Face of the Earth and in the Sky for all time.
+            </p>
+
+            <p>
+              This time of the Wayeb’ falls on the Five Days that fall on the Five Nights that fall between two separate years; years guided and protected by a Year-Bearer known as <button type="button" class="kiche-term" data-term="Mam">Mam</button>; Mam the Ancestor; Mam the Descendant; Mam the Eternal Return of the Face of Time; the embodiment of Time; the character of Time; the very Essence–<em>Uk’oje’ik</em> of each and every Year. The current Year-Bearer of 2026 is spoken of as One Deer in order to be invoked <em>Jun Kej–Ce Mazatl–One Deer</em> began his “walking the road of the Dawn; walking the road of the Sun” in the Pre-Dawn Whitening–<button type="button" class="kiche-term" data-term="Saqirib'al">Saqirib’al</button> of February 18, 2026 which was celebrated by a group of Day-Keepers and their Children under a rainy sky atop a Mountain Place–<em>Juyub’al</em> known as <em>B’atzib’al Juyub’</em>.
+            </p>
+
+            <p>
+              The Days and Nights of the Wayeb’ or Time of Transformation; Face of Transformation ended on the Day-Night of <em>Oxlajuj Kame</em>; 13 Kame or Thirteen Death, a Day that was a Night who would reveal its power and strength of “Endings” throughout the coming year of drought, dryness, and death through deadly desiccation of an El Niño Year. And sure enough the 13 Kame that announced the Jun Kej revealed a world drenched in Death that was scorched by dryness. Reading the <em>Popol Wuj</em> with a group of compassionate and kind-hearted scholars while talking it through with Maya Activists here in Sololá showed me the vast importance the Ancient Word of <em>Popol Wuj</em> has for <em>las Américas</em> in the sense of its authenticity and capacity to bring the Indigenous Soul forth in a Hemisphere that has always called for “Indian People” to assimilate to Christian-Corporate-Capitalism when “in fact” the Settler-Colonists have always needed a Sacred Indigenous text to assimilate their lives to this Place and to these People known as the Original People of this Native American Place known today as <em>Las Américas</em>. After Forty Years of living in the Western Highlands of Guatemala I think we need to push assimilation of “Maya Ways of Being” as much as possible hoping that somehow European Settler-Colonists will appropriate as many Indigenous Ways as possible. <em>Popol Wuj</em> would be most beneficial to projects of “Reverse Assimilation” which I am in truth quite serious about without being overly aggressive and pushy about it all. I know one thing for sure and that was Linda Schele—like many Aztlander followers—was all about adopting and adapting to Maya Ways of Life.
+            </p>
+
+            <p>
+              <strong>Act One:</strong> Cosmogony of the Sky-Earth to bring forth the Forming and Shaping of the Providers and Sustainers; the Earth is made to “rise-up” like a cloud; like mist; then the Providers and Sustainers must be Formed and Shaped to bring forth the Sowing of Maize and the Dawning of Life. The Animal People are formed but they “fail” to speak a common language and so they are given their “sacred duty” to become the “sacred sustenance” that is the flesh to satisfy the hunger of those who are “eaters of flesh.” And so it is in the <em>Popol Wuj</em> that the Former; the Shaper known as <button type="button" class="kiche-term" data-term="Tz'aqol B'itol">Tz’aqol; B’itol</button> fail to then fail better by failing again. The Man of Mud is made of Earth but he is “not hard–<em>ma ko taj</em>” and if you are a true Maya you must be hard “<em>para aguantar la vida dura</em>” and so to survive a Maya life one must be “hard” like a kernel; like a seed; like a bean. And so on it goes with this Cosmogony where the Wooden People are formed and shaped only to fail again for they have no heart; no remembrance of their Former and Shaper. But eventually the Maize People will be Formed and Shaped to perfection until they come to rule with the “power and majesty” inheritance given to them by their Divinity known as <button type="button" class="kiche-term" data-term="Kab'awil">Kab’awil</button> who as <em>Uk’u’x Kaj; Uk’u’x Ulew; Uk’u’x Cho; Uk’u’x Palo</em>; Heart of the Sky; Heart of the Earth; Heart of the Lake; Heart of the Sea will continue on through their Forming and Shaping; Molding and Modeling of the People of Maize–<em>Ixim Winaq</em>.
+            </p>
+
+            <p>
+              <strong>Act Two:</strong> Ordering of the Sky-Earth for the Coming of the Maize People by Placing the Principal Bird Deity—<em>Wuqub’ Kaqix</em>—in his place in the Constellation of the Big Dipper that ends in the Scarlet Macaw Tail Feather in the Red Giant Arcturus. Then comes the Placing of Sipakna in the West in the Place known as <em>Me’Awan</em> from where Maize will be brought forth from <em>Pan Paxil–Pan Kayala</em> by the Coyote and Fox; Crow and Parakeet: <em>Utiw-Yak; Joj-Kel</em>. Then comes the Placing of Kab’raqan in the East in the Place known as <em>Saqirib’al</em> the Dawning Mountain above San Andrés Saqakaba Ja and Chinique where the Dawn is observed at Sunrise at the Renewal of the Sky-Earth and its Year-Bearer. Then comes the Placing of the Four Hundred Boys in the South opposite of Wuqub’ Kaqix in the North; the Four Hundred Boys “are not the Pleiades”—<em>Popol Wuj</em> says this is a <em>Tzaqb’al Tzij</em> (Thrown Down Word) and <em>Tz’aqb’al Tzij</em> (Made-up Word), a gorgeous Word Play (<em>Saqb’al Tzij</em>) on <em>Omuch K’ajolab’</em> (Many Boys) and <em>Much–Motz–Maatz</em>. <em>Motz</em> is the white atole drunk by Young and Old Men at dawn before they sow their seeds by “throwing down” a handful of five maize kernels in a shallow sowing hole, seen in the Night Sky as the Pleiades known as a <em>Motz</em>: a handful of seeds. Once the Sky-Earth is ordered North to West to East to South by the Hero Twins, the Maize People can be formed and shaped from ground maize by IxMuqane: Grandmother and Matriarch of the Maize People.
+            </p>
+
+            <p>
+              <strong>Act Three:</strong> The Hero Twins Play Ball on the Sacrificial Ballcourt of Ballcourt Sacrifice upon invitation of the Four Messenger Owls of Xib’alb’a on behalf of the Lords of Death who are the Noble Judges of the Sacred Word. The Hero Twins overcome the Ordeals, Tests, and Trials of the Houses of Xib’alb’a at Night while they play the Lords of Death at Dawn every day. Junajpu and Ixb’alamkej come from the Gatherers on the Death Side and the Maize Lords on the Life Side. Act Three ends with the Boys “rising-up” into the Sky as Sun and Moon of the Maize People while the Four Hundred Boys enter the sky as the Stars (not as the Pleiades in the Heart of the Sky, where Jun Raqan rises-up in the very middle of the night known as <em>tikil aq’ab’</em>).
+            </p>
+
+            <p>
+              <strong>Act Four:</strong> The First Four Fathers of the Maize People are formed and shaped as the First Fathers and First Grandfathers of the K’iche’ Lineages: <strong>B’alam Ki’tze’; B’alam Aq’ab’; Majukutaj; Ik’i B’alam</strong>; their women are created from sleep and dreams. Act Four tells of the Foundational Fortress Citadel of <em>Jaqawitz–Jaq’awitz–Jakawitz</em> (<em>Tenamit / k’oxtun</em> palisades) with Big Tamale Pots–<em>Kukub’</em> filled with Big Round Bees–<em>Wonon</em> and Metallic Black Wasps–<em>Sita’l</em> that sting the Mountain Tribes and Canyon People, highlighting the magical powers of Kab’awil Tojil, the “Bath of Tojil,” and the “Seduction of the Tojiles” by the divine temptresses <em>IxTaj</em> and <em>IxPuch</em>—which lives on today in the Noble Pageantry of Maya Maidens in Cobán known as <em>Rabin Ajaw</em> (Daughter of the Lord), resonating with the Cosmogenesis of <em>Oxlajuj Baqtun</em> (December 21, 2012).
+            </p>
+
+            <p>
+              <strong>Act Five:</strong> The Return of the Sons and Grandsons of the First Four Fathers to <em>Tolan Tzuy-Wa</em> from where their power–<em>q’aq’al</em> and majesty–<em>tepewal</em> come through the Kab’awil <strong>Tojil; Awilix; Jaqawitz; Nik’aj Taq’aj</strong>. In Acts Four and Five we perfect the Prayer-making invocations and learn all the names of rank and order of the K’iche’ Kingdom and the Nawal Ways of the <em>Nima Ajawab’</em>: <em>Ajaw Q’uq’umatz; Ajaw K’o Tuj Ja</em>; and the Warlord <strong>Ki’Q’ab’</strong> and his twin-like complement <strong>Kawisimaj</strong> (whose sacred emblem is a two-headed spear: one side for Wars of Conquest, the other a sowing stick for planting maize). The <em>Popol Wuj</em> is the Myth Mapa of Maya that forms a sacred path—<button type="button" class="kiche-term" data-term="Saqetal">saqetal</button>—and a “Manual of Initiation” teaching Descendants (<em>Ketal-Kitzijel</em>) how to become replacements (<button type="button" class="kiche-term" data-term="K'exel">k’exel</button>) of Divine Ancestors.
+            </p>
+
+            <p>
+              This Long Performance of a Long Recitation of <em>Ojer Tzij</em> is founded in the 260-Day practice of Day-Keeping of Xpiyakok (<em>X-Peya-Kok</em>) and IxMuqane (<em>Ix-Muq-Kan-Eey</em>), the Grandfather-Grandmother (<em>Iyom-Mamom</em>) of <em>Ixim Winaq</em>. <em>Ixim</em> means “sustenance” as much as maize, formed by <em>Ix-Im</em>—that which comes from (<em>Ix</em>) the Nipple (<em>Im</em>) of Mother’s Breast (<em>Tz’um</em>). Tamales are formed (<em>tz’aq</em>) like walls and altars by the Former (<em>Tz’aqol</em>) just as ceramic vases are shaped (<em>b’it</em>) by the Shaper (<em>B’itol</em>). When we miss the original “echo” of <em>uk’oje’ik</em> (its essential condition), we miss the mythic image. On the Five Starlit Skies when the Pleiades “rose-up” straight overhead as Jun Raqan in <em>Tikil Aq’ab’</em>, that handful (<em>jun tiq’ab’</em>) of star-seeds (<em>motz</em>) mirrored the five maize seeds sown in twenty rows of twenty mounds in the four-cornered Milpa.
+            </p>
+
+            <p>
+              And as the Ancient Word suggests, only by taking up the Ways and Words of Praise of the Nawales is one’s vision returned to look upon the <button type="button" class="kiche-term" data-term="Ilb'al">Ilb’al</button> or Seeing Instruments (<em>sachik chik ri saq ilb’al petenaq ch’aqa palo</em>)—those lost Pictorial Histories and Mythic Maps like <em>el Mapa de Cuauhquechollan</em> and <em>el Mapa de Cuauhtinchan Dos</em>, painted on pounded wild ficus bark paper (<em>Popo Wuj / Poj-Poj-Wuj / Amatl</em>). <em>Poj</em> is one of the crowning emblems placed in the headband of the Maize Deity, symbolizing knowledge passed down in the Books of Tulan (<em>Utzib’al Tulan</em>). Taking up the <em>Popol Wuj</em> every rainy season in July and August awakens the spoken word of <em>Uk’u’x Kaj-Ulew; Uk’u’x Cho-Palo</em>—the All-Powerful Divine Twins <em>Jun Raqan Kaqulja</em> and <em>Q’uq’umatz</em> who speak in unison: <em>Ulew… Earth.</em>
+            </p>
+          </div>
+
+          <div data-part="part2" class="essay-part space-y-6 pt-8 border-t-2 border-gold-600/30">
+            <header class="border-b border-parchment-300 pb-4">
+              <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">Part II • By V. J. Stanzione</span>
+              <h3 class="font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900 mt-1">
+                Maya Mythopoetic Masterpiece of Popol Wuj: Path of the Spiritual Warrior
+              </h3>
+              <p class="font-sans text-xs text-obsidian-700 mt-1">
+                Maya Diaspora; La Diáspora Maya • Sacred Sustenance; Maya Mythopoeisis • Ritual Performance of the Maize People: Ixim Winaq • Story-telling: the Suckling of Myth-making Mother’s Milk
+              </p>
+            </header>
+
+            <p>
+              Living at the very edge of the Maya world on the “Borderline–<em>el Mojón–K’olb’at</em>” of the Kaqchikel and K’iche’ Kingdom of San José Chacayá, the K’iche’ Kingdom of Santa Lucía Utatlán, and the Tz’utujil Kingdom down below in San Pablo la Laguna–San Juan–San Pedro–Santiago Atitlán, I studied the Ancient Word–Ojer Tzij–Ancestral Account of <em>Popol Wuj</em> for Forty Years and translated and interpreted it seriously for the last Eight Years so that it would be of value to the Diaspora Maya.
+            </p>
+
+            <p>
+              All previous translations are oriented toward the audiences they were written to please. Munro Edmonson wrote his translation for an academic audience grounded in Christian religion and ethics, translating <em>Xib’alb’a</em> as “Hell” when in fact Xib’alb’a is the Place of Tests, Trials, and Ordeals of the Maize Lords—Maize Sprouts growing in the Milpa, which embodies the Sacrificial Ballcourt of Ballcourt Sacrifice where Junajpu and Ixb’alamkej enter the “Magical Circle of Play.” Nor do White Supremacist religious readings from LDS-BYU, the 1980s Ethnopoetic movement of Dennis Tedlock, or the literal linguistic translations of Luis Enrique Sam Colop—who refused his own call to Maya Poetics that he wrote a doctoral dissertation—bring forth the “ripple” of the original Maya Cosmogenesis of the First Mountain “rising-up” out of the Great Water of the Sea and Lake.
+            </p>
+
+            <p>
+              Once English-speaking Maya recognize the <em>Popol Wuj</em> as a Mythopoetic Masterpiece of Soul-making Genius, <em>La Diáspora Maya</em> will begin its own creative reformation of the theatrical arts—much like Lin-Manuel Miranda’s reformation of early American myths—feeding the Ancestral Soul with the mother’s milk of their Nawal lives. As the <em>Chuch-Qajaw Ojer Tzij</em> (Mother-Fathers of the Ancient Word) invoke the remembrance of the Past by “Naming the Names” while “Keeping and Counting” the Sacred Days in worship of <button type="button" class="kiche-term" data-term="Kab'awil">Kab’awil</button>—those of Two-Way Vision who see both Far and Near, not like breath on a mirror but crystal clear—they walk the <em>Saq B’e’y</em> (Sacred Way; White Road) watching and waiting through the Five Nights of the Wayeb’ for the Great Star to rise before the Dawn of the New Year and its Year-Bearer.
+            </p>
+
+            <p>
+              Entering the Ancient Word teaches us again how to invoke the “Petitionary Prayers” directed to the “Noble Lord of the Five Days–<em>Nim Ajaw Job’ Q’ij</em>” known as <em>Kab’awil Job’ Q’ij</em>. Moving slowly through the <em>Popol Wuj</em> from the sowing of the Ancient Word to the sacrifice of the Noble Lords by the <em>Kaxlan Winaq</em> (Castilian People), we witness the Nawal Lords of the K’iche’ bring their Nawal Essence (<em>Nawal K’oje’ik</em>) to flowering fruition as Great Strength–<strong>Ki’Q’ab’</strong> and <strong>Kawisimaj</strong> (Two-Headed Spear; Two-Headed Planting Staff), embodying the Hero Twins Junajpu and Ixb’alamkej, Sons of Jun Junajpu, Wuqub’ Junajpu, and the Moon Maiden-Moon Mother IxKik’.
+            </p>
+
+            <p>
+              Ancestors and Descendants knew through the <em>Popol Wuj</em> that human beings are faulty and failed replacements (<em>k’exel</em>) of Divine Ancestors who learn to fail in order to fail better, and fail again to fail even better than before. This is how the Maya became highly skilled artists and gifted artisans who knew it was in failing that one came to succeed—a cosmic journey of being and becoming a human replacement of Divine Ancestors through Rituals of Transformation and Pilgrimages of Initiation ordered by the 260 days of the <em>Chol Q’ij</em> or <em>Tzol Kin</em> as a living memory device.
+            </p>
+          </div>
+
+          <div data-part="part3" class="essay-part space-y-6 pt-8 border-t-2 border-gold-600/30">
+            <header class="border-b border-parchment-300 pb-4">
+              <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">Part III • Decolonizing the Council Book &amp; Reversing the Inquisition</span>
+              <h3 class="font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900 mt-1">
+                Council Book–Popol Wuj: Conquered to be Colonized, Too Powerful to Perform
+              </h3>
+              <p class="font-sans text-xs text-obsidian-700 mt-1">
+                Conquered to be Colonized • Colonized to be Christianized • Christianized to be Capitalized • Capitalized to be Conquered
+              </p>
+            </header>
+
+            <p>
+              Through the work and word of Solomon Pakal, it becomes clear that the Ancient Word–<em>Ojer Tzij</em> is the most enlightening didactic element of Maya Culture and Mesoamerican Civilization in the Maya Diaspora’s quest to revitalize the Ancestral Soul. The one and only <em>Popol Wuj</em> was the secret weapon of the K’iche’ Maya used to eradicate historical erasure by destroying the past year’s transgressions through re-enacting the Origins of Time (<em>In Illo Tempore</em>). Refusing to re-enact these cosmogonic myths placed the Maya in linear time—from a single transgressive beginning in Genesis to a single ending in Apocalypse.
+            </p>
+
+            <p>
+              After five hundred years of forced assimilation—<em>Conquered to be Colonized; Colonized to be Christianized; Christianized to be Capitalized; Capitalized to be Conquered</em>—many Maya were taught to view their ancestors’ poetic masterpiece as trickery of a Middle Eastern demon after the first Dominican priest and translator wrote an introduction claiming it was the work of the Devil, right after burning the K’iche’ capital and its last kings at the stake. Yet the <em>Popol Wuj</em> has risen again as the Mythic Blueprint of authentic Maya culture and religion—reversing the Spanish Inquisition and colonial annihilation through living memory, aesthetics, and hard work.
+            </p>
+
+            <p>
+              <em>Too True to Not be Dangerous; Too Powerful to Perform; Too Empowering to Recite:</em> Mesoamerican civilization braided Myth and Ritual into a single strand of authority that renewed the Face of the Earth and re-energized the Great White Road stretching across the Night Sky as a <strong>Great Caiman</strong> when lying down at Sunset and a <strong>Great Ceiba</strong> when standing straight up at Sunrise. Every Maya ceremonial city from the Gulf of Mexico and Yucatán Peninsula in the East to the Pacific Ocean in the West replicated this cosmogonic image: a Temple-Mountain rising out of a Great Plaza-Sea, placing the Maya at the very Center of the Cosmos (<em>Axis Mundi</em>) at the Heart of the Sky-Earth and Lake-Sea. By the end of the Five Nights of the Wayeb’, the K’iche’ Maya name the transforming <em>Nawal Ajaw</em> who shift into Serpent, Eagle, Jaguar, and Pool of Blood, cultivating Maize, Squash, Beans, and Chili in the Highland Valleys and Cacao, Cotton, Indigo, and Tropical Fruits along the rivers of the Boca Costa and Pacific Littoral.
+            </p>
+          </div>
+
+          <div data-part="part4" class="essay-part space-y-6 pt-8 border-t-2 border-gold-600/30">
+            <header class="border-b border-parchment-300 pb-4">
+              <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">Part IV • Article Three for Aztlander (Jim Reed)</span>
+              <h3 class="font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900 mt-1">
+                Wayeb’ Five Days, Five Nights of Change &amp; The Way of the Maize Lords
+              </h3>
+              <p class="font-sans text-xs text-obsidian-700 mt-1">
+                Spiritual Warriors; Soulful Gatherers; Dedicated Hunters of Ancestral Knowledge and Knowers of Ancient Ways of Being and Becoming Replacements of Divine Ancestors
+              </p>
+            </header>
+
+            <p>
+              In this third reflection written for Jim Reed and Aztlander, we trace the Five Acts of the Five Sections of the <em>Popol Wuj</em>—<strong>Act One:</strong> Cosmogony; <strong>Act Two:</strong> Defeat of the Giants by the Hero Twins; <strong>Act Three:</strong> Junajpu and Ixb’alamkej Defeat the Lords of Xib’alb’a; <strong>Act Four:</strong> Sowing and Dawning of the Maize People; <strong>Act Five:</strong> Return to Nakxitl Quetzalcoatl at Tulan Tzuy-Wa—as the Changing-Transforming Face of the Sky-Earth.
+            </p>
+
+            <p>
+              For the <em>Maya Migrante</em> living <em>en el Norte</em>, made to feel as if they had lost all that matters—their Maya language, their Pueblo, their gesturing ways to one another, their tamales and tortillas, their living relationship with the Sky-Earth—in exchange for material wealth, giving up what makes oneself Maya is no acceptable trade. Remembering and invoking the <em>Ojer Tzij</em> restores rank and position in a Noble Maya Lineage of Protectors and Defenders. <em>Popol Wuj</em> ends in Act Five celebrating Great K’iche’ Maya Warlords and War-Captains—a Mythic Manifesto for the Spiritual Warrior, once chosen as <em>el Libro Nacional de Guatemala</em> and an International Literary Treasure, reminding the Maya that their Divine Ancestors were Great Warriors who defended and protected the Thirteen Indigenous Nations.
+            </p>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <div class="fretwork-divider rounded-full" aria-hidden="true"></div>
+
+    <!-- 6. SECTION V: SEARCHABLE K'ICHE' & MYTHOPOETIC LEXICON -->
+    <section id="lexicon-glossary" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-parchment-300 pb-4">
+        <div>
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">Section V • K’iche’ Orthography, Etymology &amp; Print Form Terms</span>
+          <h2 class="mt-1 font-monumental text-2xl sm:text-3xl font-bold text-obsidian-900">
+            Searchable K’iche’ &amp; Mythopoetic Lexicon
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+          <div class="relative">
+            <input type="search" id="lexicon-search" placeholder="Search K'iche', Spanish, or English..."
+                   class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-xl bg-parchment-50 border border-parchment-300 focus:border-jade-800 focus:outline-none font-sans text-xs text-obsidian-900" />
+            <svg class="w-4 h-4 text-obsidian-700 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M16.65 16.65A7.5 7.5 0 1116.65 2a7.5 7.5 0 010 14.65z" />
+            </svg>
+          </div>
+          <select id="lexicon-filter" aria-label="Filter lexicon by category"
+                  class="px-3 py-2 rounded-xl bg-parchment-50 border border-parchment-300 focus:border-jade-800 focus:outline-none font-sans text-xs font-medium text-obsidian-900">
+            <option value="all">All Categories (24 Terms)</option>
+            <option value="cosmogony">Cosmogony &amp; Deities</option>
+            <option value="ritual">Ritual, Calendar &amp; Wayeb'</option>
+            <option value="landscape">Milpa, Forest &amp; Guardians</option>
+            <option value="lineage">Lineages, Warlords &amp; Tulan</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lexicon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-obsidian-950 text-parchment-200 border-t border-gold-600/30">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs text-parchment-400">
+      <div>
+        <p class="font-monumental text-sm text-gold-500 font-bold tracking-wider uppercase">Maya Mythopoetics of Popol Wuj • mayanmythopoetics.github.io</p>
+        <p class="mt-1">Vincent James Stanzione • Pueblo &amp; Land of K’iche’ • Intersubjective Kinship • Eternal Return &amp; Rebirth of Ixim Winaq • La Diáspora Maya</p>
+      </div>
+      <a href="#hero-codex" class="px-4 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-gold-600/30 text-gold-500 font-semibold transition-colors">
+        Back to Top ↑
+      </a>
+    </div>
+  </footer>
+
+  <div id="term-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-parchment-50 border-2 border-gold-600/50 rounded-3xl max-w-md w-full p-6 shadow-stela animate-panel">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-cat" class="font-sans text-[11px] font-bold uppercase tracking-wider text-cinnabar-700">K'iche' Lexicon</span>
+          <h4 id="modal-title" class="font-monumental text-xl font-bold text-obsidian-900 mt-0.5">Term</h4>
+        </div>
+        <button type="button" id="modal-close-x" class="p-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-obsidian-900 cursor-pointer" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="modal-desc" class="mt-3 font-serif text-sm text-obsidian-800 leading-relaxed"></p>
+      <div class="mt-5 pt-3 border-t border-parchment-300 flex items-center justify-between">
+        <a href="#lexicon-glossary" id="modal-jump-lexicon" class="font-sans text-xs font-semibold text-jade-800 hover:underline">Filter in Full Lexicon →</a>
+        <button type="button" id="modal-close-btn" class="px-4 py-1.5 rounded-xl bg-obsidian-900 text-parchment-50 font-sans text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const fiveActs = [
+        {
+          act: 'Act One',
+          shortTitle: 'Cosmogony',
+          title: 'Cosmogony of Sky-Earth & Forming of Providers and Sustainers',
+          kiche: 'Tz’aqol, B’itol • Uk’u’x Kaj, Uk’u’x Ulew, Uk’u’x Cho, Uk’u’x Palo',
+          summary: 'The Earth (Ulew) is made to “rise-up” like a cloud or mist out of the peaceful pooled waters of the Lake-Sea through the unison speech of Jun Raqan Kaqulja and Q’uq’umatz. Tz’aqol and B’itol “fail to fail better”: first forming the Animal People (given their sacred duty as sustenance), then the Man of Mud (ma ko taj — not hard like a kernel or bean), and the Wooden People who lack heart and remembrance.',
+          initiation: 'Establishes the Axis Mundi of Cosmic Caiman at Sunset and Cosmic Ceiba at Sunrise, culminating in the rebirth and promise of the Maize People (Ixim Winaq) formed by Kab’awil.'
+        },
+        {
+          act: 'Act Two',
+          shortTitle: 'Ordering Sky-Earth',
+          title: 'Defeat of the Giants & Directional Ordering of Sky-Earth',
+          kiche: 'Wuqub’ Kaqix • Sipakna • Kab’raqan • Omuch K’ajolab’',
+          summary: 'The Hero Twins balance the Sky North-to-South (Path of the Winds) and Earth West-to-East (Path of the Sun): placing Wuqub’ Kaqix in the Big Dipper ending in Arcturus (sign to sow); Sipakna in the West at Me’Awan (Pan Paxil–Pan Kayala); Kab’raqan in the East at Saqirib’al above San Andrés Sajkab’aja and Chinique; and the Four Hundred Boys (Omuch K’ajolab’ / Motz) in the South.',
+          initiation: 'Prepares an ordered cosmos so Grandmother IxMuqane can grind yellow and white maize nine times to mold and model the First Four Men of Maize.'
+        },
+        {
+          act: 'Act Three',
+          shortTitle: 'Xib’alb’a Ballcourt',
+          title: 'Junajpu & Ixb’alamkej Defeat the Lords of Xib’alb’a',
+          kiche: 'Pusb’al Chaaj • IxKik’ • Tikil Aq’ab’',
+          summary: 'Summoned by the Four Messenger Owls, the Hero Twins—born of the Moon Maiden IxKik’ (She of Blood, Rubber, Copal, and Sap) and the Maize Lords—descend to play ball on the Pusb’al Chaaj (Sacrificial Ballcourt embodying the Milpa). They overcome the Houses of Xib’alb’a at night and outwit the Lords of Death at dawn.',
+          initiation: 'Enacts the eternal cycle where life passes through trial and death into rebirth: the Twins rise into the sky as Sun and Moon of the Maize People while the Four Hundred Boys become Stars.'
+        },
+        {
+          act: 'Act Four',
+          shortTitle: 'Sowing & Dawning',
+          title: 'Sowing and Dawning of the First Four Fathers at Jaqawitz',
+          kiche: 'B’alam Ki’tze’, B’alam Aq’ab’, Majukutaj, Ik’i B’alam • Tojil',
+          summary: 'The First Four Fathers of the K’iche’ lineages and their wives are formed and shaped, establishing the fortified mountain citadel (Tenamit / k’oxtun) of Jaqawitz. Aided by Kab’awil Tojil, the Bath of Tojil, the temptresses IxTaj and IxPuch, and big tamale pots (Kukub’) of bees (Wonon) and wasps (Sita’l), they defend their dawning people before departing toward death.',
+          initiation: 'Lives on today in the Noble Pageantry of Maya Maidens in Cobán (Rabin Ajaw) and resonates with the Oxlajuj Baqtun cosmogenesis of December 21, 2012.'
+        },
+        {
+          act: 'Act Five',
+          shortTitle: 'Return to Tulan',
+          title: 'Return to Nakxitl Quetzalcoatl at Tulan Tzuy-Wa & Nawal Warlords',
+          kiche: 'Releb’al Q’ij • Utzib’al Tulan • Ki’Q’ab’ & Kawisimaj',
+          summary: 'The sons and grandsons cross the sea to Releb’al Q’ij (Coming Out Place of the Sun) at Tulan Tzuy-Wa to receive the emblems of sacred office (Aj Pop, Aj Pop K’amja’il) from Nakxit Quetzalcoatl. Through Chi Ismachi’ and Q’umaraq Aj, Nawal Lords like Ajaw Q’ukumatz, Ki’Q’ab’, and Kawisimaj (wielding the two-headed war-spear and sowing-stick) embody Spiritual Warriors.',
+          initiation: 'Provides the authentic prayer invocations and Blueprint (Saqetal) for descendants across the Maya Diáspora to become replacements (k’exel) of the Divine Ancestors.'
+        }
+      ];
+
+      let currentAct = 0;
+      const actTabsEl = document.getElementById('act-tabs');
+      const actPanelEl = document.getElementById('act-panel');
+      const actCounterEl = document.getElementById('act-counter');
+      const actPrevBtn = document.getElementById('act-prev-btn');
+      const actNextBtn = document.getElementById('act-next-btn');
+
+      function renderActs() {
+        actTabsEl.innerHTML = fiveActs.map((a, idx) => {
+          const active = idx === currentAct;
+          return `
+            <button type="button" role="tab" aria-selected="${active}" data-act="${idx}"
+              class="act-tab p-2 sm:p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                active ? 'bg-jade-800 text-parchment-50 border-jade-800 shadow-sm' : 'bg-parchment-100 hover:bg-parchment-200 text-obsidian-800 border-parchment-300'
+              }">
+              <span class="block font-sans text-[10px] font-bold uppercase tracking-wider ${active ? 'text-gold-500' : 'text-cinnabar-700'}">${a.act}</span>
+              <span class="block font-sans text-[11px] sm:text-xs font-semibold truncate mt-0.5">${a.shortTitle}</span>
+            </button>
+          `;
+        }).join('');
+
+        const item = fiveActs[currentAct];
+        actCounterEl.textContent = `Act ${currentAct + 1} of ${fiveActs.length}`;
+        actPrevBtn.disabled = currentAct === 0;
+        actNextBtn.textContent = currentAct === fiveActs.length - 1 ? 'Restart Cycle ↺' : 'Next Act →';
+
+        actPanelEl.innerHTML = `
+          <div class="space-y-3">
+            <span class="font-sans text-xs font-bold uppercase tracking-widest text-cinnabar-700">${item.act} • ${item.kiche}</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-obsidian-900">${item.title}</h3>
+            <p class="font-serif text-sm sm:text-base text-obsidian-800 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-parchment-300 bg-parchment-50 p-3.5 rounded-xl">
+            <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-jade-800 block mb-1">Wayeb’ Ritual &amp; Initiatory Meaning</span>
+            <p class="font-serif text-xs sm:text-sm text-obsidian-800 leading-relaxed">${item.initiation}</p>
+          </div>
+        `;
+
+        document.querySelectorAll('.act-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentAct = Number(btn.dataset.act);
+            renderActs();
+          });
+        });
+      }
+
+      actPrevBtn.addEventListener('click', () => { if (currentAct > 0) { currentAct--; renderActs(); } });
+      actNextBtn.addEventListener('click', () => { currentAct = (currentAct + 1) % fiveActs.length; renderActs(); });
+      renderActs();
+
+      const printFormCards = [
+        {
+          code: 'Card I',
+          shortName: 'Preamble & Dawning',
+          title: 'I. Preamble: The Ancient Word & Dawning',
+          subtitle: 'Pa Tinamit K’iche’ Pa Ramaq’ K’iche’ Winaq',
+          verses: [
+            'Ojer Tzij Popol Wuj',
+            'Ojer Na’oj Ojer Natb’al • Etamab’al Nawal Winaq',
+            'Tikarib’al Xe’nab’al',
+            'Pa Tinamit K’iche’ Pa Ramaq’ K’iche’ Winaq • Amaq’ K’iche’ K’iche’ Winaq',
+            'Ex Ix Ax Ux Ox Ax Ex • Ix Ox Ux Ax Ex Ix Ox Ux',
+            'EWAXIB’AL • EWEXIB’AL (Sowing & Hiding)',
+            'SAQIRIB’AL • SAQRIB’AL (Dawning & Whitening)',
+            'Awex Ab’ix Saq Na’oj • SAQ SAQNATANOJ SAQRIK'
+          ],
+          note: 'Invokes the root and beginning (Tikarib’al Xe’nab’al) of the K’iche’ town and people, weaving primordial vowel chants with Sowing (Ewaxib’al) and Dawning (Saqirib’al) in the milpa (Awex Ab’ix).'
+        },
+        {
+          code: 'Card II',
+          shortName: 'Ilb’al Seeing',
+          title: 'II. Ilb’al Saq: The Instrument of Seeing',
+          subtitle: 'Nab’e Wujil Ojer Tzib’am • First Book Written of Old',
+          verses: [
+            'Saqil K’olem • Saqil Tzij',
+            'Matzanel • Chuqenel',
+            'ILB’AL SAQ PETENAQ CH’AQA PALO',
+            'ILB’AL SAQ K’ASLEM',
+            'Nab’e Wujil Ojer Tzib’am',
+            'Nim upe’oxik • Nim utzijoxik • Utzijoxik qamujib’al',
+            'Boxed Note: Xa Ewal Uwach Ilol re’ Bisol re’'
+          ],
+          note: 'Honors the Instrument of Seeing that came from across the sea (Ilb’al Saq Petenaq Ch’aqa Palo)—now hidden from sight (Xa Ewal Uwach) for those who are Seers and Knowers.'
+        },
+        {
+          code: 'Card III',
+          shortName: 'Creator Deities',
+          title: 'III. Invocation of the Creator Deities & Ancestral Grandparents',
+          subtitle: 'Sacred Utterance • Chucha’xik rach b’ixik rach tz’ijoxik',
+          verses: [
+            'Tz’aqol B’itol • Alom K’ajolom',
+            'Junajpu Wuch’ • Junajpu Utew',
+            'Saqinim Aq • Saqinim Sis',
+            'Tepew Q’uq’kumatz',
+            'Uk’u’x Cho • Uk’u’x Palo',
+            'Aj Raxa Laq • Aj Raxa Tzel',
+            'Ancestral Grandparents: Iyom, Mamom • Xpiyakok, Ixmuqane'
+          ],
+          note: 'Paired couplets naming the Former and Shaper, Bearer and Begetter, White Great Peccary and Coati, Sovereign Plumed Serpent, Heart of Lake and Sea, and Lord of the Green Plate and Green Bowl.'
+        },
+        {
+          code: 'Card IV–V',
+          shortName: 'Landscape & Lightning',
+          title: 'IV–V. Landscape Couplets, Creator Titles & Three Faces of Lightning',
+          subtitle: 'UK’U’X KAJ-ULEW • Heart of Sky-Earth',
+          verses: [
+            'World & Creation: Che’ Ab’aj (Tree-Stone) | Cho Palo (Lake-Sea) | Juyub’, Taq’aj (Mountain-Plain) | Nim Juyub’ Ch’utin Juyub’ | Oj Tz’aq Oj B’it',
+            'Creator Titles: Tz’aqol B’itol | Aj Tz’aq Aj B’it | Winaq Tz’aq Winaq B’it | Alom K’ajolom | Tepew Q’uq’umatz',
+            'Lightning Deities: Jun Raqan Kaqulaja’ • Ch’ipi Kaqulaja’ • Raxa Kaqulaja’',
+            'Cosmic Heart: Uk’ux Kaj Uk’ux Ulew | Uk’ux Cho Uk’ux Palo',
+            'Grandparents: Xpiyakok Ixmuqane | Iyom, Mamom • KAMUL IYOM KAMUL MAMOM'
+          ],
+          note: 'Unites physical topography (trees, stones, mountains, plains) with the Three Faces of Heart of Sky Lightning and the Twice-Grandmother, Twice-Grandfather (Kamul Iyom, Kamul Mamom).'
+        },
+        {
+          code: 'Card VI–VII',
+          shortName: 'Forest Guardians',
+          title: 'VI–VII. Elements of Nawal Creation & Guardians of the Forest',
+          subtitle: 'Uchikopil juyub’ • Chajal re ki’chelaj ronojel uwinaqil juyub’',
+          verses: [
+            'Nawal Act: Xa kinawal, xa kipus xb’antaj wi una’ojixik juyub’ taq’aj',
+            'Beings & Places: Jun Winaq Jun Chikop | Tz’ikin Kar Tap (Bird, Fish, Crab) | Jul Siwan (Caves, Canyons) | K’im K’ichelaj | Kisisil Pachajil (Cypress, Pine)',
+            'Saqil Al Saqil K’ajol (Children of Light)',
+            'Guardians: Ri kiej (Rex k’a’m) • Tz’ikin • Koj B’alam (Puma, Jaguar) • Kumatz Sochoj (Serpent, Rattlesnake) • Kanti • Chajal k’a’m',
+            'Invocation: Atke pa b’e ja’ Pa siwan katwar wi Waral katk’oje’ wi • Pa kim, pa saqul Pa k’echelaj'
+          ],
+          note: 'Recites the creation of mountains and plains through Nawal power and names the animal guardians sleeping along water paths, canyons, grasslands, and forests.'
+        },
+        {
+          code: 'Card VIII–XI',
+          shortName: 'Lineages & Tulan',
+          title: 'VIII–XI. Four First Fathers, K’iche’ Lineages & Emblems from Tulan',
+          subtitle: 'Aj K’ixb’, Aj K’ajb’ • NIMA AJAW NAWAL AJAW',
+          verses: [
+            'Four Fathers: B’alam Ki’tze’ (Sweet Smile) • B’alam Aq’ab’ (Night) • Majukutaj (Invisible Jaguar) • Ik’i B’alami’ (Moon Jaguar)',
+            'Cosmic Quarters: Kaj Tz’uq Kaj Xukut (Four Corners, Four Sides) | Upam Kaj Upam Ulew (Womb of Sky, Womb of Earth)',
+            'Sacrificers: Aj K’ixib’ Aj K’ajab’ | Aj K’ixb’, Aj K’ajb’ (Spine-piercers & Blood-offerers)',
+            'Lineages: Kaweqib’ • Nija’ib’ab’ • Ajaw K’iche’ • Saqik / Ik’i B’alam',
+            'Emblems: Retal Aj Popol Aj Pop K’amja’il • UTZIB’AL TULAN UTZIB’AL POPOL WUJ'
+          ],
+          note: 'Traces the etymologies of the First Four Fathers, the four-cornered cosmos, blood-letting sacrificers, and the sacred regalia brought from across the sea at Tulan.'
+        }
+      ];
+
+      let activePrintCard = 0;
+      const printTabsEl = document.getElementById('print-form-tabs');
+      const printViewerEl = document.getElementById('print-form-viewer');
+      const copyPrintBtn = document.getElementById('copy-print-form-btn');
+      const printCopyStatus = document.getElementById('print-copy-status');
+
+      function renderPrintForm() {
+        printTabsEl.innerHTML = printFormCards.map((c, idx) => {
+          const active = idx === activePrintCard;
+          return `
+            <button type="button" data-pcard="${idx}"
+              class="pcard-btn p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                active ? 'bg-obsidian-900 text-parchment-50 border-gold-500 shadow-codex' : 'bg-parchment-50 hover:bg-parchment-200 text-obsidian-900 border-parchment-300'
+              }">
+              <span class="block font-sans text-[10px] font-bold uppercase tracking-wider ${active ? 'text-gold-500' : 'text-cinnabar-700'}">${c.code}</span>
+              <span class="block font-sans text-xs font-semibold truncate mt-0.5">${c.shortName}</span>
+            </button>
+          `;
+        }).join('');
+
+        const card = printFormCards[activePrintCard];
+        printViewerEl.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-parchment-200 pb-4">
+              <div>
+                <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">${card.subtitle}</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-obsidian-900 mt-1">${card.title}</h3>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-gold-100 text-gold-700 font-sans text-xs font-bold self-start sm:self-auto">${card.code}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${card.verses.map((v, i) => `
+                <div class="p-3.5 rounded-2xl bg-parchment-100 border border-parchment-300 flex items-start gap-3">
+                  <span class="font-monumental text-xs font-bold text-cinnabar-700 mt-0.5">0${i + 1}</span>
+                  <p class="font-serif italic font-medium text-sm text-obsidian-900 leading-relaxed">${v}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-4 rounded-2xl bg-jade-100/70 border border-jade-800/20 font-serif text-xs sm:text-sm text-jade-950 leading-relaxed">
+              <strong class="font-sans uppercase text-[10px] tracking-wider text-jade-800 block mb-1">Commentary &amp; Recitation Context:</strong>
+              ${card.note}
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.pcard-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activePrintCard = Number(btn.dataset.pcard);
+            renderPrintForm();
+          });
+        });
+      }
+
+      copyPrintBtn.addEventListener('click', () => {
+        const card = printFormCards[activePrintCard];
+        const text = `${card.title} (${card.subtitle})\n\n${card.verses.map(v => `• ${v}`).join('\n')}\n\nNote: ${card.note}`;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        printCopyStatus.classList.remove('hidden');
+        setTimeout(() => printCopyStatus.classList.add('hidden'), 2400);
+      });
+
+      renderPrintForm();
+
+      const act5Stages = [
+        {
+          step: 'I–IV',
+          name: 'Crossing Sea to Nakxit',
+          title: 'Crossing the Sea (Ch’aqa Palo) & Receiving Emblems from Nakxit Quetzalcoatl',
+          kiche: 'Xeb’e’ chi la’ ch’aqa palo • « Mawi kojkamik, kojulik! » • Releb’al Q’ij',
+          content: 'The three sons—K’o Ka’ib’ (B’alam Ki’tze’ / Kaweqib’), K’o Akutek (B’alam Aq’ab’ / Nija’ib’ab’), and K’o Ajaw (Majukutaj / Ajaw K’iche’)—cross the sea rejoicing (“We do not die, we shall return!”) to arrive at Releb’al Q’ij (the East / Coming Out Place of the Sun). There Nakxit Quetzalcoatl (Nima Ajaw) bestows the emblems of sacred office (Aj Pop, Aj Pop K’amaja’il, Utzib’ab’al Tulan), marking the transition from History to Myth.'
+        },
+        {
+          step: 'V–VIII',
+          name: 'Jaqawitz to Chi Ismachi’',
+          title: 'Return to Jaqawitz, Migration through Chik’ix & Peace at Chi Ismachi’',
+          kiche: 'Jakawitz → Chik’ix (Chi Chak, Jumeta Ja, K’ulb’a, Kawinal) → Chi Ismachi’',
+          content: 'Returning to Jaqawitz to display the tokens of lordship, the lineages depart in search of a new mountain place, passing through the four places of Chik’ix amid suffering and affliction (k’axk’ol, ra’il) before settling at Chi Ismachi’. There they build the Three Great Houses (Oxib’ Nima Ja: Kaweqib’, Nija’ib’ab’, Ajaw K’iche’) and live in light and harmony (Xa saq, xa amaq’) without strife—until the taking hold of the War Shield (Pokob’).'
+        },
+        {
+          step: 'IX–XI',
+          name: 'Ilokab’ & Q’umaraq Aj',
+          title: 'Rebellion of the Ilokab’, Great Reversal & Founding of Q’umaraq Aj',
+          kiche: 'Ilokab’ • Tojb’al Kab’awil • Nuk’b’al Lab’al • Q’umaraq Aj',
+          content: 'When the Ilokab’ instigate tumults and war (Yujuj, Ch’akimal, Lab’al) seeking to slay Ajaw K’o Tuj Ja, a Great Reversal occurs: the Ilokab’ are captured and sacrificed before Tojb’al Kab’awil. From Chi Ismachi’, the K’iche’ establish their grand capital at Q’umaraq Aj under Nima Ajawab’ K’o Tuj Ja and Q’ukumatz, building the Altar Temples of the Deities (Rochoch Kab’awil).'
+        },
+        {
+          step: 'XII–XV',
+          name: 'Ki’Q’ab’ & Kawisimaj',
+          title: 'Ordering of Great Warriors & Conquests of Ki’Q’ab’ and Kawisimaj',
+          kiche: 'Rochoch Kab’awil • Nawal Ajawab’ • Ki’Q’ab’ & Kawisimaj • Pisom Q’aq’al',
+          content: 'After internal division (Xejachajox) and reconciliation, the K’iche’ order their Great Warriors and Noble Lords, whose vassals honor their Birth Days and celebrate their Nawal. Following the seven-day Nawal transformations of Ajaw Q’ukumatz, the twin-like Great Lords Ki’Q’ab’ and Kawisimaj conquer surrounding towns and territories, wrapping their sacred bundle of power and majesty (Pisom Q’aq’al).'
+        }
+      ];
+
+      let activeAct5 = 0;
+      const act5SelectorEl = document.getElementById('act5-selector');
+      const act5DetailEl = document.getElementById('act5-detail-card');
+
+      function renderAct5() {
+        act5SelectorEl.innerHTML = act5Stages.map((st, idx) => {
+          const active = idx === activeAct5;
+          return `
+            <button type="button" data-a5="${idx}"
+              class="a5-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                active ? 'bg-obsidian-900 text-parchment-50 border-gold-500 shadow-codex' : 'bg-parchment-50 hover:bg-parchment-200 text-obsidian-900 border-parchment-300'
+              }">
+              <span class="block font-sans text-[10px] font-bold uppercase tracking-wider ${active ? 'text-gold-500' : 'text-cinnabar-700'}">Sections ${st.step}</span>
+              <span class="block font-display text-lg font-bold mt-0.5">${st.name}</span>
+            </button>
+          `;
+        }).join('');
+
+        const st = act5Stages[activeAct5];
+        act5DetailEl.innerHTML = `
+          <div class="space-y-3">
+            <span class="font-sans text-xs font-bold uppercase tracking-widest text-jade-800">Sections ${st.step} • ${st.kiche}</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-obsidian-900">${st.title}</h3>
+            <p class="font-serif text-sm sm:text-base text-obsidian-800 leading-relaxed">${st.content}</p>
+          </div>
+        `;
+
+        document.querySelectorAll('.a5-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeAct5 = Number(btn.dataset.a5);
+            renderAct5();
+          });
+        });
+      }
+
+      renderAct5();
+
+      const essayBodyEl = document.getElementById('essay-text-body');
+      let fontPx = 17;
+      let wideSpacing = true;
+
+      document.getElementById('font-dec').addEventListener('click', () => {
+        fontPx = Math.max(14, fontPx - 1.5);
+        essayBodyEl.style.fontSize = `${fontPx}px`;
+      });
+      document.getElementById('font-inc').addEventListener('click', () => {
+        fontPx = Math.min(22, fontPx + 1.5);
+        essayBodyEl.style.fontSize = `${fontPx}px`;
+      });
+      document.getElementById('spacing-btn').addEventListener('click', () => {
+        wideSpacing = !wideSpacing;
+        essayBodyEl.style.lineHeight = wideSpacing ? '1.85' : '1.55';
+      });
+
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.chapter;
+          document.querySelectorAll('.chapter-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-jade-800 text-parchment-50 cursor-pointer';
+            } else {
+              b.className = 'chapter-btn px-3.5 py-2 rounded-xl font-semibold bg-parchment-50 text-obsidian-800 border border-parchment-300 cursor-pointer';
+            }
+          });
+          document.querySelectorAll('.essay-part').forEach(part => {
+            if (target === 'all' || part.dataset.part === target) {
+              part.classList.remove('hidden');
+            } else {
+              part.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const lexiconTerms = [
+        { term: 'Ojer Tzij', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: 'Literally “Ancient Word” or “Ancestral Account” — the sacred K’iche’ narrative of the Popol Wuj performed to renew Sky-Earth and feed the Maya Diáspora.' },
+        { term: 'Nim Peyoxik; Nim Tzijoxik', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: '“Long Performance; Long Recitation” — the annual ritual theater, song, and dance that brought renewal and rebirth to the K’iche’ people.' },
+        { term: 'Wayeb\'', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: 'The five warm-humid nights and five hot-dry days falling between two 360-day years during which the Five Acts of Popol Wuj were performed.' },
+        { term: 'Mam', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: 'Old Man / Ancestor / Descendant — the Year-Bearer who carries the year on his back along the Saq B’e’y (White Road), such as Jun Kej (One Deer) in 2026.' },
+        { term: 'Chol Q\'ij', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: 'The 260-day sacred divinatory calendar (Tzol Kin) that weaves with the 360-day Solar Round and serves as a memory device ordering the Five Acts.' },
+        { term: 'Saqirib\'al', cat: 'ritual', catLabel: 'Ritual, Calendar & Wayeb\'', def: '“Dawning / Pre-Dawn Whitening” — both the eastern Dawning Mountain above San Andrés Sajkab’aja & Chinique and the pre-dawn moment of New Year renewal.' },
+        { term: 'Tz\'aqol B\'itol', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: '“Former and Shaper” — Tz’aqol forms like tamales, walls, and altars (tz’aq), while B’itol shapes like ceramic vessels (b’it).' },
+        { term: 'Kab\'awil', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'Sacred divinities of Two-Way Vision who see both Far and Near, manifesting as Uk’u’x Kaj-Ulew (Heart of Sky-Earth) and Uk’u’x Cho-Palo (Heart of Lake-Sea).' },
+        { term: 'Jun Raqan Kaqulja', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'One-Legged Lightning, paired with Ch’ipi Kaqulja and Raxa Kaqulja as the Three Faces of the Heart of the Sky who speak Ulew (Earth) into rising.' },
+        { term: 'Xpiyakok', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'From X-Peya-Kok (“He who rises up and out of the Tortoise Shell Earth”) — Primordial Grandfather Day-Keeper paired with IxMuqane.' },
+        { term: 'Ixmuqane', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'From Ix-Muq-Kan-Eey (“She of the Buried Maize Seed”) — Grandmother Matriarch (Iyom-Mamom) who ground white and yellow maize nine times to form Ixim Winaq.' },
+        { term: 'IxKik\'', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'Moon Maiden and Maize Mother (“She of Blood, Rubber, Copal, and Sap”) who ascended from Xib’alb’a bearing the Hero Twins.' },
+        { term: 'Junajpu & Ixb\'alamkej', cat: 'cosmogony', catLabel: 'Cosmogony & Deities', def: 'Blowgun Boy and Little Jaguar Deer — the Hero Twins who defeat Xib’alb’a, resurrect their father, and rise as Sun and Moon.' },
+        { term: 'Xib\'alb\'a', cat: 'landscape', catLabel: 'Milpa, Forest & Guardians', def: 'The Underworld sphere of trickster tests and trials, understood in Maya context as the Milpa where planted maize seeds endure ordeals to sprout.' },
+        { term: 'Pusb\'al Chaaj', cat: 'landscape', catLabel: 'Milpa, Forest & Guardians', def: '“Sacrificial Ballcourt of Ballcourt Sacrifice” — the magical circle of play embodying the Milpa where Lords of Life play Lords of Death.' },
+        { term: 'Ixim Winaq', cat: 'landscape', catLabel: 'Milpa, Forest & Guardians', def: '“People of Maize” — derived from Ix-Im (that which comes from the nipple Im of a mother’s breast Tz’um), central to the eternal return of life, death, and rebirth.' },
+        { term: 'Awex & Ab\'ix', cat: 'landscape', catLabel: 'Milpa, Forest & Guardians', def: 'Sown maize (Awex) tended as the Sacred Milpa (Ab’ix) beside Great Trees (Nim Che’) and Great Vines (Nim K’a’m) of the Forest (Ki’che’laj).' },
+        { term: 'Omuch K\'ajolab\' & Motz', cat: 'landscape', catLabel: 'Milpa, Forest & Guardians', def: 'The Four Hundred Boys (Many Boys), a wordplay (Saqb’al Tzij) on Motz—both the handful of five maize seeds sown in a hole and white atole drunk at dawn.' },
+        { term: 'Ilb\'al', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: '“Instruments of Seeing / Vision” (Ilb’al Saq Petenaq Ch’aqa Palo) — painted pictographic histories on pounded wild ficus bark paper (Poj / Amatl).' },
+        { term: 'Nawal Ajaw', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: 'Magically transforming Noble Lords (Nima Ajaw) who bled themselves with spines (AjK’ixb’) and shifted into Serpent, Eagle, Jaguar, and Pool of Blood.' },
+        { term: 'K\'exel', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: '“Replacements” — descendants (Ketal-Kitzijel) who learn through the Popol Wuj to act, pray, and speak as living replacements of the Divine Ancestors.' },
+        { term: 'Saqetal', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: '“Sacred Path of Becoming” (also Saq B’e’y, the White Road) — the initiatory path mapped out by the Popol Wuj for the Maya Diaspora.' },
+        { term: 'Jaqawitz & Q\'umaraq Aj', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: 'Foundational fortified mountain citadels (Tenamit / k’oxtun) of the K’iche’ lineages following their migration from Tulan Tzuy-Wa and Chi Ismachi’.' },
+        { term: 'Ki\'Q\'ab\' & Kawisimaj', cat: 'lineage', catLabel: 'Lineages, Warlords & Tulan', def: 'Great K’iche’ Warlord (Great Strength) and his twin-like complement Kawisimaj, whose two-headed spear serves both Wars of Conquest and sowing maize.' }
+      ];
+
+      const lexiconGridEl = document.getElementById('lexicon-grid');
+      const lexiconSearchEl = document.getElementById('lexicon-search');
+      const lexiconFilterEl = document.getElementById('lexicon-filter');
+
+      function renderLexicon() {
+        const q = lexiconSearchEl.value.trim().toLowerCase();
+        const cat = lexiconFilterEl.value;
+        const filtered = lexiconTerms.filter(item => {
+          const okCat = cat === 'all' || item.cat === cat;
+          const okQ = !q || item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        if (filtered.length === 0) {
+          lexiconGridEl.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-parchment-50 border border-parchment-300 font-sans text-sm text-obsidian-700">No terms matched “${lexiconSearchEl.value}”.</div>`;
+          return;
+        }
+
+        lexiconGridEl.innerHTML = filtered.map(item => `
+          <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-300 hover:border-gold-600 shadow-codex flex flex-col justify-between transition-colors">
+            <div>
+              <span class="font-sans text-[10px] font-bold uppercase tracking-wider text-cinnabar-700">${item.catLabel}</span>
+              <h4 class="font-display text-xl font-bold text-obsidian-900 mt-0.5">${item.term}</h4>
+              <p class="mt-2 font-serif text-xs sm:text-sm text-obsidian-800 leading-relaxed">${item.def}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lexiconSearchEl.addEventListener('input', renderLexicon);
+      lexiconFilterEl.addEventListener('change', renderLexicon);
+      renderLexicon();
+
+      const modalEl = document.getElementById('term-modal');
+      const modalTitleEl = document.getElementById('modal-title');
+      const modalCatEl = document.getElementById('modal-cat');
+      const modalDescEl = document.getElementById('modal-desc');
+
+      function openModal(termName) {
+        const entry = lexiconTerms.find(t => t.term.toLowerCase() === termName.toLowerCase());
+        if (!entry) return;
+        modalTitleEl.textContent = entry.term;
+        modalCatEl.textContent = entry.catLabel;
+        modalDescEl.textContent = entry.def;
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+
+      function closeModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.kiche-term').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.term));
+      });
+      document.getElementById('modal-close-x').addEventListener('click', closeModal);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-jump-lexicon').addEventListener('click', () => {
+        lexiconSearchEl.value = modalTitleEl.textContent;
+        lexiconFilterEl.value = 'all';
+        renderLexicon();
+        closeModal();
+      });
+      modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      const progressBar = document.getElementById('reading-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const trackedSections = ['hero-codex', 'five-acts-wayeb', 'print-form-recitation', 'act-five-chronicle', 'complete-essays', 'lexicon-glossary']
+        .map(id => document.getElementById(id)).filter(Boolean);
+
+      window.addEventListener('scroll', () => {
+        const top = window.scrollY;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${height > 0 ? Math.min(100, (top / height) * 100) : 0}%`;
+
+        let activeId = trackedSections[0]?.id;
+        for (const sec of trackedSections) {
+          if (sec.getBoundingClientRect().top <= 160) activeId = sec.id;
+        }
+        navLinks.forEach(link => {
+          if (link.dataset.nav === activeId) {
+            link.classList.add('bg-jade-800', 'text-parchment-50');
+            link.classList.remove('text-parchment-300');
+          } else {
+            link.classList.remove('bg-jade-800', 'text-parchment-50');
+            link.classList.add('text-parchment-300');
+          }
+        });
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
