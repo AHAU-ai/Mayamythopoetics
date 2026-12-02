@@ -1,0 +1,46 @@
+[
+  {
+    "id": "codex-01-ojer-tzij",
+    "branch": "Ojer Tzij",
+    "title": "The Stillness Before Dawn",
+    "kiche": "K'a tz'ininik, k'a chamam, k'a tz'inonik, k'a silanik, k'a lolinik, k'a tolona puch upa kaj.",
+    "english": "All was in suspense, all calm, in silence; all motionless, quiet, and empty was the expanse of the sky.",
+    "nahual": null,
+    "vase_refs": ["K1892", "K3638"],
+    "xibalba_houses": [],
+    "audio_url": null
+  },
+  {
+    "id": "codex-02-ixim-winaq",
+    "branch": "Ixim Winaq",
+    "title": "Sacred Sustenance of Maize, Cacao, and Ramón",
+    "kiche": "Chupam Paxil, chupam Kayala' ub'i', xpe wi q'ana jal, saqi jal.",
+    "english": "From within Paxil, from within Cayalá by name, came the yellow ears of corn and the white ears of corn.",
+    "nahual": null,
+    "vase_refs": ["K3033", "K1226"],
+    "xibalba_houses": [],
+    "audio_url": null
+  },
+  {
+    "id": "codex-03-xibalba-houses",
+    "branch": "Ojer Tzij",
+    "title": "Trials Through the Houses of Xib'alb'a",
+    "kiche": "Chaq'axej pa Tew Ja, pa Xuxulem Ja, pa B'alam Ja, pa Q'aq'a Ja, chupam Rochoc Xib'alb'a, chupam Ja Xib'alb'a.",
+    "english": "Endure within Cold House, Xuxulem House, Jaguar House, and Fire House inside Rochoc Xib'alb'a and Ja Xib'alb'a.",
+    "nahual": null,
+    "vase_refs": ["K1560", "K1288", "K1398"],
+    "xibalba_houses": ["Rochoc Xib'alb'a", "Ja Xib'alb'a", "Tew Ja", "Xuxulem Ja", "B'alam Ja", "Q'aq'a Ja"],
+    "audio_url": null
+  },
+  {
+    "id": "codex-04-chol-qij",
+    "branch": "Chol Q'ij",
+    "title": "The 260-Day Sacred Count & Living Nahuales",
+    "kiche": "Rajawal Q'ij, chik'ama' ri qab'e pa ri jujun q'ij re ri Chol Q'ij.",
+    "english": "Lords of the Day, guide our path across each day of the 260-day Chol Q'ij count.",
+    "nahual": "Tijax · Q'ij",
+    "vase_refs": ["K4546", "K511", "K7727"],
+    "xibalba_houses": [],
+    "audio_url": null
+  }
+]
