@@ -474,99 +474,402 @@
     </div>
   </footer>
 
-<!-- BEGIN KICHE LIVE FOLLOW-ALONG TRANSCRIPT ENGINE -->
-<style id="kiche-follow-along-style">
+<!-- BEGIN OJER TZIJ UNIFIED CODEX ENGINE -->
+<link rel="preconnect" href="https://fonts.googleapis.com" id="ojer-tzij-fonts-preconnect-1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin id="ojer-tzij-fonts-preconnect-2">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" id="ojer-tzij-fonts-stylesheet">
+
+<style id="ojer-tzij-unified-style">
+  :root {
+    --surface-obsidian: #0E0D0B;
+    --surface-stela: #171512;
+    --surface-tablet: #221F1A;
+    --ink-limestone: #C9B99A;
+    --ink-amate: #E8DEC8;
+    --accent-jade: #4E9A84;
+    --accent-jade-deep: #295649;
+    --accent-cinnabar: #9E3B33;
+    --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+    --font-verse: "Cormorant Garamond", Georgia, serif;
+    --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body[data-kiche-mode="candlelit-xibalba"] {
+    --surface-obsidian: #0C0908;
+    --surface-stela: #19120E;
+    --surface-tablet: #241A14;
+    --ink-limestone: #C9A97E;
+    --ink-amate: #EAD7BA;
+    --accent-jade: #9E3B33;
+  }
+
+  body[data-kiche-mode="dawning-saqiribal"] {
+    --surface-obsidian: #131614;
+    --surface-stela: #1D221F;
+    --surface-tablet: #272E2A;
+    --ink-limestone: #D3C5A8;
+    --ink-amate: #F2EAD9;
+    --accent-jade: #5AA890;
+  }
+
+  html, body {
+    background-color: var(--surface-obsidian);
+    color: var(--ink-amate);
+    font-family: var(--font-ui);
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .codex-title, .plate-title, .stela-heading {
+    font-family: var(--font-display);
+    color: var(--ink-amate);
+    letter-spacing: 0.04em;
+    text-shadow: none;
+  }
+
+  .popol-wuj-verse,
+  .kiche-verse,
+  .kiche-cue-kiche,
+  .kiche-cue-en,
+  .kiche-cue-es,
+  .kiche-now-line,
+  blockquote {
+    font-family: var(--font-verse);
+    color: var(--ink-amate);
+    font-variant-ligatures: common-ligatures contextual;
+    text-shadow: none;
+  }
+
+  .ojer-stela-card,
+  .kiche-transcript-panel,
+  .ojer-rollout-frieze-section,
+  #ojer-tzij-difrasismo-band,
+  section,
+  article.plate,
+  .codex-plate,
+  .stela-panel {
+    background-color: var(--surface-stela);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(201, 185, 154, 0.045), transparent 55%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(232, 222, 200, 0.014) 0px,
+        rgba(232, 222, 200, 0.014) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    color: var(--ink-amate);
+    border-radius: 6px;
+    box-shadow:
+      inset 0 1px 0 rgba(232, 222, 200, 0.12),
+      inset 0 -2px 4px rgba(14, 13, 11, 0.72),
+      0 6px 16px rgba(14, 13, 11, 0.55);
+  }
+
+  .ojer-motif-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    margin: 14px 0;
+    background: var(--surface-stela);
+    border: 1px solid rgba(201, 185, 154, 0.26);
+    border-left: 4px solid var(--accent-jade);
+    border-radius: 6px;
+  }
+
+  .ojer-mode-switcher,
+  .kiche-transcript-toolbar,
+  .ojer-k-lookup-group,
+  .ojer-acoustic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ojer-mode-btn,
+  .kiche-lang-btn,
+  .ojer-acoustic-btn {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 185, 154, 0.35);
+    background: var(--surface-tablet);
+    color: var(--ink-amate);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .ojer-mode-btn.is-active,
+  .kiche-lang-btn.is-active,
+  .ojer-acoustic-btn.is-active {
+    border-color: var(--accent-jade);
+    background: rgba(78, 154, 132, 0.24);
+    font-weight: 600;
+  }
+
+  .chol-qij-stela {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border: 1px solid rgba(201, 185, 154, 0.3);
+    border-radius: 6px;
+    background: var(--surface-tablet);
+  }
+
+  .chol-qij-numeral-left {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 34px;
+    padding-right: 8px;
+    border-right: 1px solid rgba(201, 185, 154, 0.25);
+  }
+
+  .chol-qij-dots {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .chol-qij-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-amate);
+  }
+
+  .chol-qij-bar {
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ink-limestone);
+  }
+
+  .chol-qij-nahual-glyph {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .chol-qij-nahual-name {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--ink-amate);
+  }
+
+  .chol-qij-coef-label {
+    font-size: 0.75rem;
+    color: var(--ink-limestone);
+  }
+
+  .difrasismo-couplet {
+    display: grid;
+    gap: 4px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-left: 3px solid var(--accent-cinnabar);
+    background: var(--surface-tablet);
+    border-radius: 4px;
+  }
+
+  .difrasismo-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+  }
+
+  .difrasismo-hemistich {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(201, 185, 154, 0.05);
+  }
+
+  .ojer-milpa-divider {
+    margin: 18px 0 12px;
+    padding: 6px 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-limestone);
+    border-top: 1px solid rgba(201, 185, 154, 0.2);
+    border-bottom: 1px solid rgba(201, 185, 154, 0.2);
+  }
+
   .kiche-transcript-panel {
     margin-top: 12px;
     padding: 14px 16px;
-    border: 1px solid rgba(110, 168, 138, 0.34);
-    border-radius: 8px;
-    background: linear-gradient(180deg, rgba(22, 24, 22, 0.88), rgba(14, 15, 14, 0.94));
-    color: #efe7d6;
   }
+
   .kiche-now-speaking {
     display: flex;
     flex-direction: column;
     gap: 2px;
     padding: 8px 12px;
     margin-bottom: 10px;
-    border-left: 3px solid #5fa886;
+    border-left: 3px solid var(--accent-jade);
     border-radius: 4px;
-    background: rgba(95, 168, 134, 0.12);
-    min-height: 44px;
-    justify-content: center;
+    background: var(--surface-tablet);
   }
+
   .kiche-now-label {
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0.75;
+    color: var(--ink-limestone);
   }
+
   .kiche-now-line {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 600;
   }
-  .kiche-transcript-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .kiche-lang-btn {
-    padding: 4px 10px;
-    border-radius: 5px;
-    border: 1px solid rgba(110, 168, 138, 0.4);
-    background: transparent;
-    color: inherit;
-    font-size: 0.82rem;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-  }
-  .kiche-lang-btn.is-active {
-    background: rgba(95, 168, 134, 0.25);
-    font-weight: 600;
-  }
+
   .kiche-cue-list {
     list-style: none;
-    margin: 0;
+    margin: 10px 0 0;
     padding: 0;
     max-height: 250px;
     overflow-y: auto;
     display: grid;
     gap: 6px;
   }
+
   .kiche-cue-item {
     padding: 8px 11px;
     border-left: 3px solid transparent;
     border-radius: 6px;
+    background: var(--surface-tablet);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .kiche-cue-item:hover {
-    background: rgba(110, 168, 138, 0.11);
-  }
+
   .kiche-cue-item.is-active {
-    background: rgba(95, 168, 134, 0.22);
-    border-left-color: #6ec49c;
+    border-left-color: var(--accent-jade);
+    box-shadow: inset 0 0 0 1px rgba(78, 154, 132, 0.45);
     font-weight: 600;
   }
+
   .kiche-cue-kiche {
-    font-size: 0.96rem;
+    font-size: 1.06rem;
     margin-bottom: 3px;
   }
+
   .kiche-cue-en, .kiche-cue-es {
-    font-size: 0.88rem;
-    opacity: 0.92;
+    font-size: 0.95rem;
+    color: var(--ink-limestone);
   }
+
   .kiche-transcript-panel[data-lang="en"] .kiche-cue-es,
-  .kiche-transcript-panel[data-lang="es"] .kiche-cue-en {
+  .kiche-transcript-panel[data-lang="es"] .kiche-cue-en,
+  #ojer-tzij-difrasismo-band[data-lang="en"] .kiche-cue-es,
+  #ojer-tzij-difrasismo-band[data-lang="es"] .kiche-cue-en {
     display: none;
+  }
+
+  .ojer-rollout-frieze-section {
+    margin: 18px 0;
+    padding: 14px 16px;
+  }
+
+  .ojer-rollout-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .ojer-k-input {
+    width: 115px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 185, 154, 0.35);
+    background: var(--surface-tablet);
+    color: var(--ink-amate);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+  }
+
+  .ojer-rollout-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+  }
+
+  .ojer-rollout-tile {
+    padding: 8px;
+    border-radius: 5px;
+    background: var(--surface-tablet);
+    border: 1px solid rgba(201, 185, 154, 0.2);
+    cursor: pointer;
+  }
+
+  .ojer-rollout-tile.is-selected {
+    border-color: var(--accent-jade);
+  }
+
+  .ojer-rollout-img-wrap {
+    width: 100%;
+    height: 78px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--surface-obsidian);
+    margin-bottom: 6px;
+  }
+
+  .ojer-rollout-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.22) contrast(1.06);
+  }
+
+  .ojer-rollout-kcode {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+  }
+
+  .ojer-rollout-caption {
+    font-size: 0.78rem;
+    color: var(--ink-limestone);
+  }
+
+  .ojer-acoustic-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(201, 185, 154, 0.18);
   }
 </style>
 
-<script id="kiche-follow-along-script">
+<script id="ojer-tzij-unified-script">
 (() => {
+  const FALLBACK_FRIEZE_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96'%3E%3Crect width='240' height='96' fill='%23171512'/%3E%3Cpath d='M0 76 H42 V52 H72 V28 H102 V52 H132 V76 H240' fill='none' stroke='%234e9a84' stroke-width='2.2'/%3E%3Ccircle cx='178' cy='34' r='5' fill='%23c9b99a'/%3E%3Ccircle cx='202' cy='34' r='5' fill='%23c9b99a'/%3E%3Crect x='170' y='46' width='40' height='6' rx='2' fill='%23c9b99a'/%3E%3C/svg%3E";
+
+  const CHOL_QIJ_COEFFICIENTS = [
+    "Jun", "Keb'", "Oxib'", "Kajib'", "Job'ob'", "Waqi'ib'", "Wuqub'",
+    "Waxiqib'", "B'elejeb'", "Lajuj", "Julajuj", "Kab'lajuj", "Oxlajuj"
+  ];
+
+  const CHOL_QIJ_NAHUALES = [
+    "B'atz'", "E", "Aj", "I'x", "Tz'ikin", "Ajmaq", "No'j", "Tijax", "Kawoq", "Ajpu",
+    "Imox", "Iq'", "Aq'ab'al", "K'at", "Kan", "Kame", "Kej", "Q'anil", "Toj", "Tz'i'"
+  ];
+
+  const DIFRASISMO_SAMPLES = [
+    { kicheA: "Tz'aqol", kicheB: "B'itol", enA: "Maker", enB: "Molder", esA: "Formador", esB: "Creador" },
+    { kicheA: "Uk'ux Kaj", kicheB: "Uk'ux Ulew", enA: "Heart of Sky", enB: "Heart of Earth", esA: "Corazón del Cielo", esB: "Corazón de la Tierra" },
+    { kicheA: "Pa juyub'", kicheB: "Pa siwan", enA: "In the mountain", enB: "In the canyon", esA: "En la montaña", esB: "En el barranco" },
+    { kicheA: "Ix ixim", kicheB: "Ix tz'ite'", enA: "You maize", enB: "You tz'ite' divination seed", esA: "Tú maíz", esB: "Tú semilla adivinatoria tz'ite'" }
+  ];
+
   const TRACK_CUES = {
     "incantation-01-creators": [
       { start: 0.0,  end: 3.6,  kiche: "Tz'aqol, B'itol, Alom, K'ajolom", en: "Maker, Molder, Mother/Bearer, Father/Begetter", es: "Formador, Creador, Madre/Engendradora, Padre/Engendrador" },
@@ -621,14 +924,111 @@
     ]
   };
 
+  const KERR_VESSELS = [
+    { k: "K1892", label: "K1892 · Codex & Mythic Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1892.jpg" },
+    { k: "K3638", label: "K3638 · Popol Wuj Vessel", img: "https://research.mayavase.com/kerrmaya_hires/3638.jpg" },
+    { k: "K3033", label: "K3033 · Classic Rollout Frieze", img: "https://research.mayavase.com/kerrmaya_hires/3033.jpg" },
+    { k: "K1226", label: "K1226 · Stela & Lineage Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1226.jpg" },
+    { k: "K1560", label: "K1560 · Underworld & Sky Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1560.jpg" },
+    { k: "K1288", label: "K1288 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1288.jpg" },
+    { k: "K1398", label: "K1398 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1398.jpg" },
+    { k: "K1183", label: "K1183 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1183.jpg" },
+    { k: "K2796", label: "K2796 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/2796.jpg" },
+    { k: "K4546", label: "K4546 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/4546.jpg" },
+    { k: "K1559", label: "K1559 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1559.jpg" },
+    { k: "K511",  label: "K511 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/511.jpg" },
+    { k: "K688",  label: "K688 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/688.jpg" },
+    { k: "K7727", label: "K7727 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/7727.jpg" }
+  ];
+
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[ch]));
+  }
+
+  function renderBarAndDotHtml(num1to13) {
+    const safeNum = Math.max(1, Math.min(13, num1to13));
+    const bars = Math.floor(safeNum / 5);
+    const dots = safeNum % 5;
+    const dotNodes = Array.from({ length: dots }, () => '<span class="chol-qij-dot"></span>').join("");
+    const barNodes = Array.from({ length: bars }, () => '<span class="chol-qij-bar"></span>').join("");
+    return `
+      <span class="chol-qij-numeral-left" aria-hidden="true">
+        ${dots > 0 ? `<span class="chol-qij-dots">${dotNodes}</span>` : ""}
+        ${barNodes}
+      </span>
+    `;
+  }
+
+  let audioCtx = null;
+  let acousticMuted = false;
+
+  function ensureCtx() {
+    if (acousticMuted) return null;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playMarimbaCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    [261.63, 329.63, 392.00, 523.25].forEach((freq, idx) => {
+      const start = ctx.currentTime + idx * 0.11;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.045, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.34);
+    });
+  }
+
+  function playHighFluteCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(783.99, now);
+    osc.frequency.linearRampToValueAtTime(880.0, now + 0.45);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.7);
+  }
+
+  function playSlitDrumCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    [0, 0.18, 0.36].forEach((offset, i) => {
+      const start = ctx.currentTime + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const baseFreq = i % 2 === 0 ? 196.0 : 146.83;
+      osc.frequency.setValueAtTime(baseFreq, start);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, start + 0.12);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.06, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.16);
+    });
   }
 
   function resolveTrackKey(audioEl) {
@@ -680,6 +1080,7 @@
 
     const nowLineEl = panel.querySelector(".kiche-now-line");
     const langBtns = Array.from(panel.querySelectorAll(".kiche-lang-btn"));
+    let currentCueObj = null;
 
     function refreshNowLine(activeCue) {
       const lang = panel.dataset.lang || "both";
@@ -687,16 +1088,10 @@
         nowLineEl.textContent = "Press play or click any verse below to follow along";
         return;
       }
-      if (lang === "en") {
-        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en}`;
-      } else if (lang === "es") {
-        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.es}`;
-      } else {
-        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en} / ${activeCue.es}`;
-      }
+      if (lang === "en") nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en}`;
+      else if (lang === "es") nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.es}`;
+      else nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en} / ${activeCue.es}`;
     }
-
-    let currentCueObj = null;
 
     langBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -733,10 +1128,7 @@
         const active = (i === idx);
         item.classList.toggle("is-active", active);
         if (active && typeof listEl.scrollTo === "function") {
-          listEl.scrollTo({
-            top: Math.max(0, item.offsetTop - listEl.offsetTop - 24),
-            behavior: "smooth"
-          });
+          listEl.scrollTo({ top: Math.max(0, item.offsetTop - listEl.offsetTop - 24), behavior: "smooth" });
         }
       });
     }
@@ -745,543 +1137,66 @@
     audioEl.addEventListener("seeked", syncCue);
   }
 
-  function initAll() {
-    document.querySelectorAll("audio").forEach(attachFollowAlong);
-  }
+  function mountCodexSections() {
+    document.querySelectorAll("#ojer-tzij-motifs-header, #ojer-tzij-difrasismo-band, #ojer-tzij-rollout-frieze").forEach(el => el.remove());
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAll);
-  } else {
-    initAll();
-  }
-})();
-</script>
-<!-- END KICHE LIVE FOLLOW-ALONG TRANSCRIPT ENGINE -->
-<!-- BEGIN MAYAN CODEX BORDER GRAPHICS -->
-<style id="mayan-codex-border-style">
-  :root {
-    --mayan-jade: #4e9a84;
-    --mayan-jade-deep: #2c5e50;
-    --mayan-stone: #c9b99a;
-    --mayan-obsidian: #141210;
-  }
-
-  /* Repeating Mayan step-fret & bar-and-dot SVG tile encoded for CSS border-image */
-  .mayan-codex-border,
-  .kiche-transcript-panel {
-    border: 14px solid transparent;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2.2'%3E%3Cpath d='M0 40 H20 V26 H34 V14 H48 V26 H62 V40 H96'/%3E%3Cpath d='M12 40 V32 H26 V20 H40' opacity='0.65'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='72' cy='14' r='3.2'/%3E%3Ccircle cx='84' cy='14' r='3.2'/%3E%3Crect x='67' y='21' width='22' height='4' rx='1'/%3E%3Ccircle cx='78' cy='31' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
-    border-image-slice: 16;
-    border-image-repeat: repeat;
-    box-shadow: inset 0 0 0 1px rgba(201, 185, 154, 0.22);
-  }
-
-  /* Optional full-width horizontal Mayan frieze divider for page sections */
-  .mayan-frieze-divider {
-    height: 18px;
-    margin: 20px 0;
-    opacity: 0.85;
-    background-repeat: repeat-x;
-    background-position: center;
-    background-size: 96px 18px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='1.8'%3E%3Cpath d='M0 14 H16 V8 H28 V3 H40 V8 H52 V14 H96'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='66' cy='6' r='2'/%3E%3Ccircle cx='76' cy='6' r='2'/%3E%3Crect x='63' y='10' width='16' height='2.5' rx='1'/%3E%3C/g%3E%3C/svg%3E");
-  }
-</style>
-
-<script id="mayan-codex-border-script">
-(() => {
-  function applyMayanPageBorders() {
-    // Wrap main top-level sections/plates if present without altering inner semantics
-    const mainEl = document.querySelector("main");
-    if (mainEl && !mainEl.classList.contains("mayan-codex-border")) {
-      mainEl.classList.add("mayan-codex-border");
-    }
-
-    document.querySelectorAll("section, article.plate, .codex-plate, .stela-panel").forEach(el => {
-      if (!el.classList.contains("mayan-codex-border")) {
-        el.classList.add("mayan-codex-border");
-      }
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyMayanPageBorders);
-  } else {
-    applyMayanPageBorders();
-  }
-})();
-</script>
-<!-- END MAYAN CODEX BORDER GRAPHICS -->
-<!-- BEGIN MAYAN PLATE-SPECIFIC BORDER VARIANTS -->
-<style id="mayan-plate-border-variants-style">
-  :root {
-    --ojer-jade: #4e9a84;
-    --ojer-jade-deep: #295649;
-    --ojer-limestone: #c9b99a;
-    --ojer-amate: #d8c7a3;
-    --ojer-cinnabar: #9e3b33;
-    --ojer-obsidian: #141210;
-  }
-
-  /* 1. Step-fret (Wakah Chan / Codex / Default Plate) border */
-  .maya-border-step-fret,
-  .mayan-codex-border,
-  .kiche-transcript-panel {
-    border: 14px solid transparent;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2.2'%3E%3Cpath d='M0 40 H20 V26 H34 V14 H48 V26 H62 V40 H96'/%3E%3Cpath d='M12 40 V32 H26 V20 H40' opacity='0.65'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='72' cy='14' r='3.2'/%3E%3Ccircle cx='84' cy='14' r='3.2'/%3E%3Crect x='67' y='21' width='22' height='4' rx='1'/%3E%3Ccircle cx='78' cy='31' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
-    border-image-slice: 16;
-    border-image-repeat: repeat;
-  }
-
-  /* 2. Chol Q'ij Bar-and-Dot Stela border */
-  .maya-border-bar-dot {
-    border: 14px solid transparent;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='%23c9b99a' stroke='%23295649' stroke-width='1.2'%3E%3Ccircle cx='16' cy='14' r='4'/%3E%3Ccircle cx='32' cy='14' r='4'/%3E%3Crect x='10' y='23' width='28' height='5' rx='1.5'/%3E%3Crect x='10' y='32' width='28' height='5' rx='1.5'/%3E%3Crect x='58' y='14' width='28' height='5' rx='1.5'/%3E%3Ccircle cx='64' cy='27' r='4'/%3E%3Ccircle cx='80' cy='27' r='4'/%3E%3Crect x='58' y='35' width='28' height='4' rx='1.5'/%3E%3C/g%3E%3C/svg%3E");
-    border-image-slice: 16;
-    border-image-repeat: repeat;
-  }
-
-  /* 3. Twin-Glyph / Difrasismo Couplet border */
-  .maya-border-twin-glyph {
-    border: 14px solid transparent;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%23d8c7a3' stroke-width='2'%3E%3Crect x='8' y='10' width='28' height='28' rx='4'/%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Crect x='60' y='10' width='28' height='28' rx='4'/%3E%3Ccircle cx='74' cy='24' r='7'/%3E%3Cpath d='M36 24 H60' stroke='%234e9a84'/%3E%3C/g%3E%3Ccircle cx='48' cy='24' r='3' fill='%239e3b33'/%3E%3C/svg%3E");
-    border-image-slice: 16;
-    border-image-repeat: repeat;
-  }
-
-  /* 4. Codex Folio / Cinnabar & Jade Trim border */
-  .maya-border-codex-folio {
-    border: 14px solid transparent;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%239e3b33' stroke-width='2'%3E%3Cpath d='M0 12 H96 M0 36 H96' opacity='0.75'/%3E%3C/g%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2'%3E%3Cpath d='M14 36 V20 H28 V12 H48 V20 H68 V36'/%3E%3C/g%3E%3Ccircle cx='82' cy='24' r='3.5' fill='%23c9b99a'/%3E%3C/svg%3E");
-    border-image-slice: 16;
-    border-image-repeat: repeat;
-  }
-</style>
-
-<script id="mayan-plate-border-variants-script">
-(() => {
-  const VARIANT_CLASSES = [
-    "maya-border-step-fret",
-    "maya-border-bar-dot",
-    "maya-border-twin-glyph",
-    "maya-border-codex-folio"
-  ];
-
-  function classifyPlateVariant(el) {
-    const explicit = el.dataset.mayaBorder || el.dataset.borderVariant;
-    if (explicit && VARIANT_CLASSES.includes(`maya-border-${explicit}`)) {
-      return `maya-border-${explicit}`;
-    }
-
-    const textSample = [
-      el.id || "",
-      el.className || "",
-      el.getAttribute("data-plate") || "",
-      el.getAttribute("aria-label") || "",
-      (el.querySelector("h1, h2, h3, .plate-title") || {}).textContent || ""
-    ].join(" ").toLowerCase();
-
-    if (/chol\s*q['’]?ij|bar[\s-]*and[\s-]*dot|stela|jun.*oxlajuj|plate[\s-]*i\b|nawal|nahual/.test(textSample)) {
-      return "maya-border-bar-dot";
-    }
-    if (/difrasismo|twin[\s-]*glyph|couplet|recitation|incantation|plate[\s-]*ii\b/.test(textSample)) {
-      return "maya-border-twin-glyph";
-    }
-    if (/folio|codex|ojer\s*tzij|monograph|plate[\s-]*iv\b/.test(textSample)) {
-      return "maya-border-codex-folio";
-    }
-    return "maya-border-step-fret";
-  }
-
-  function applyPlateBorders() {
-    const targets = document.querySelectorAll("section, article.plate, .codex-plate, .stela-panel");
-    targets.forEach((el, idx) => {
-      el.classList.remove(...VARIANT_CLASSES);
-      const variant = classifyPlateVariant(el);
-      if (variant) {
-        el.classList.add(variant);
-      } else if (targets.length > 1) {
-        el.classList.add(VARIANT_CLASSES[idx % VARIANT_CLASSES.length]);
-      }
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyPlateBorders);
-  } else {
-    applyPlateBorders();
-  }
-})();
-</script>
-<!-- END MAYAN PLATE-SPECIFIC BORDER VARIANTS -->
-<!-- BEGIN KICHE TYPOGRAPHY AND CODEX SURFACE CRAFT -->
-<link rel="preconnect" href="https://fonts.googleapis.com" id="ojer-tzij-fonts-preconnect-1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin id="ojer-tzij-fonts-preconnect-2">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" id="ojer-tzij-fonts-stylesheet">
-
-<style id="ojer-tzij-typography-surface-style">
-  :root {
-    --surface-obsidian: #0E0D0B;
-    --surface-stela: #171512;
-    --surface-tablet: #221F1A;
-    --ink-limestone: #C9B99A;
-    --ink-amate: #E8DEC8;
-    --accent-jade: #4E9A84;
-    --accent-cinnabar: #9E3B33;
-    --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
-    --font-verse: "Cormorant Garamond", Georgia, serif;
-    --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-
-  html, body {
-    background-color: var(--surface-obsidian);
-    color: var(--ink-amate);
-    font-family: var(--font-ui);
-    font-feature-settings: "kern" 1, "liga" 1;
-    text-rendering: optimizeLegibility;
-  }
-
-  h1, h2, h3, .codex-title, .plate-title, .stela-heading {
-    font-family: var(--font-display);
-    color: var(--ink-amate);
-    letter-spacing: 0.04em;
-    text-shadow: none;
-  }
-
-  .popol-wuj-verse,
-  .kiche-verse,
-  .kiche-cue-kiche,
-  .kiche-cue-en,
-  .kiche-cue-es,
-  .kiche-now-line,
-  blockquote {
-    font-family: var(--font-verse);
-    color: var(--ink-amate);
-    font-variant-ligatures: common-ligatures contextual;
-    text-shadow: none;
-  }
-
-  .kiche-cue-kiche {
-    font-size: 1.08rem;
-    line-height: 1.45;
-    color: var(--ink-amate);
-  }
-
-  .kiche-cue-en,
-  .kiche-cue-es {
-    font-size: 0.98rem;
-    line-height: 1.4;
-    color: var(--ink-limestone);
-  }
-
-  /* Carved stela & raised-tablet relief framing (zero neon glow) */
-  .ojer-stela-card,
-  .kiche-transcript-panel,
-  section,
-  article.plate,
-  .codex-plate,
-  .stela-panel {
-    background-color: var(--surface-stela);
-    background-image:
-      radial-gradient(circle at 18% 12%, rgba(201, 185, 154, 0.045), transparent 55%),
-      repeating-linear-gradient(
-        0deg,
-        rgba(232, 222, 200, 0.014) 0px,
-        rgba(232, 222, 200, 0.014) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-    color: var(--ink-amate);
-    border-radius: 6px;
-    box-shadow:
-      inset 0 1px 0 rgba(232, 222, 200, 0.12),
-      inset 0 -2px 4px rgba(14, 13, 11, 0.72),
-      0 6px 16px rgba(14, 13, 11, 0.55);
-  }
-
-  .ojer-recessed-tablet,
-  .kiche-now-speaking,
-  .kiche-cue-item {
-    background-color: var(--surface-tablet);
-    color: var(--ink-limestone);
-    border-radius: 5px;
-    box-shadow:
-      inset 0 2px 5px rgba(14, 13, 11, 0.68),
-      inset 0 -1px 0 rgba(232, 222, 200, 0.08);
-  }
-
-  .kiche-cue-item.is-active {
-    background-color: var(--surface-tablet);
-    color: var(--ink-amate);
-    border-left-color: var(--accent-jade);
-    box-shadow:
-      inset 0 0 0 1px rgba(78, 154, 132, 0.45),
-      inset 0 2px 5px rgba(14, 13, 11, 0.65);
-  }
-
-  .kiche-lang-btn {
-    font-family: var(--font-ui);
-    color: var(--ink-limestone);
-    border-color: rgba(201, 185, 154, 0.35);
-    background-color: var(--surface-tablet);
-  }
-
-  .kiche-lang-btn.is-active {
-    color: var(--ink-amate);
-    border-color: var(--accent-jade);
-    background-color: rgba(78, 154, 132, 0.22);
-  }
-</style>
-
-<script id="ojer-tzij-typography-surface-script">
-(() => {
-  function markVerseAndTabletElements() {
-    document.querySelectorAll(".card, .recitation-card, .verse-card, .study-card").forEach(el => {
-      el.classList.add("ojer-stela-card");
-    });
-    document.querySelectorAll(".verse, .translation, .kiche-text, .popol-wuj-line").forEach(el => {
-      el.classList.add("popol-wuj-verse");
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", markVerseAndTabletElements);
-  } else {
-    markVerseAndTabletElements();
-  }
-})();
-</script>
-<!-- END KICHE TYPOGRAPHY AND CODEX SURFACE CRAFT -->
-<!-- BEGIN MAYAN CERAMIC ROLLOUT AND ACOUSTIC DETAILS -->
-<style id="ojer-tzij-rollout-acoustic-style">
-  .ojer-rollout-frieze-section {
-    margin: 18px 0;
-    padding: 14px 16px;
-    background: var(--surface-stela, #171512);
-    border: 1px solid rgba(201, 185, 154, 0.28);
-    border-radius: 6px;
-    color: var(--ink-amate, #E8DEC8);
-  }
-
-  .ojer-rollout-header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .ojer-k-lookup-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .ojer-k-input {
-    width: 115px;
-    padding: 5px 9px;
-    border-radius: 5px;
-    border: 1px solid rgba(201, 185, 154, 0.35);
-    background: var(--surface-tablet, #221F1A);
-    color: var(--ink-amate, #E8DEC8);
-    font-family: var(--font-ui, sans-serif);
-    font-size: 0.85rem;
-  }
-
-  .ojer-rollout-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 10px;
-  }
-
-  .ojer-rollout-tile {
-    padding: 8px;
-    border-radius: 5px;
-    background: var(--surface-tablet, #221F1A);
-    border: 1px solid rgba(201, 185, 154, 0.2);
-    cursor: pointer;
-    transition: border-color 0.15s ease;
-  }
-
-  .ojer-rollout-tile:hover,
-  .ojer-rollout-tile.is-selected {
-    border-color: var(--accent-jade, #4E9A84);
-  }
-
-  .ojer-rollout-img-wrap {
-    width: 100%;
-    height: 78px;
-    overflow: hidden;
-    border-radius: 4px;
-    background: var(--surface-obsidian, #0E0D0B);
-    margin-bottom: 6px;
-  }
-
-  .ojer-rollout-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: sepia(0.22) contrast(1.06);
-  }
-
-  .ojer-rollout-kcode {
-    font-family: var(--font-display, serif);
-    font-size: 0.85rem;
-    color: var(--ink-amate, #E8DEC8);
-  }
-
-  .ojer-rollout-caption {
-    font-size: 0.78rem;
-    color: var(--ink-limestone, #C9B99A);
-    line-height: 1.3;
-  }
-
-  .ojer-acoustic-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(201, 185, 154, 0.18);
-  }
-
-  .ojer-acoustic-btn {
-    padding: 5px 10px;
-    border-radius: 5px;
-    border: 1px solid rgba(201, 185, 154, 0.35);
-    background: var(--surface-tablet, #221F1A);
-    color: var(--ink-amate, #E8DEC8);
-    font-family: var(--font-ui, sans-serif);
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-
-  .ojer-acoustic-btn.is-active {
-    border-color: var(--accent-jade, #4E9A84);
-    background: rgba(78, 154, 132, 0.24);
-  }
-</style>
-
-<script id="ojer-tzij-rollout-acoustic-script">
-(() => {
-  const FALLBACK_FRIEZE_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96'%3E%3Crect width='240' height='96' fill='%23171512'/%3E%3Cpath d='M0 76 H42 V52 H72 V28 H102 V52 H132 V76 H240' fill='none' stroke='%234e9a84' stroke-width='2.2'/%3E%3Ccircle cx='178' cy='34' r='5' fill='%23c9b99a'/%3E%3Ccircle cx='202' cy='34' r='5' fill='%23c9b99a'/%3E%3Crect x='170' y='46' width='40' height='6' rx='2' fill='%23c9b99a'/%3E%3C/svg%3E";
-
-  const KERR_VESSELS = [
-    { k: "K1892", label: "K1892 · Codex & Mythic Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1892.jpg" },
-    { k: "K3638", label: "K3638 · Popol Wuj Vessel", img: "https://research.mayavase.com/kerrmaya_hires/3638.jpg" },
-    { k: "K3033", label: "K3033 · Classic Rollout Frieze", img: "https://research.mayavase.com/kerrmaya_hires/3033.jpg" },
-    { k: "K1226", label: "K1226 · Stela & Lineage Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1226.jpg" },
-    { k: "K1560", label: "K1560 · Underworld & Sky Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1560.jpg" },
-    { k: "K1288", label: "K1288 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1288.jpg" },
-    { k: "K1398", label: "K1398 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1398.jpg" },
-    { k: "K1183", label: "K1183 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1183.jpg" },
-    { k: "K2796", label: "K2796 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/2796.jpg" },
-    { k: "K4546", label: "K4546 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/4546.jpg" },
-    { k: "K1559", label: "K1559 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1559.jpg" },
-    { k: "K511",  label: "K511 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/511.jpg" },
-    { k: "K688",  label: "K688 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/688.jpg" },
-    { k: "K7727", label: "K7727 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/7727.jpg" }
-  ];
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[ch]));
-  }
-
-  let audioCtx = null;
-  let acousticMuted = false;
-
-  function ensureCtx() {
-    if (acousticMuted) return null;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-
-  function playMarimbaCue() {
-    const ctx = ensureCtx();
-    if (!ctx) return;
-    const notes = [261.63, 329.63, 392.00, 523.25];
-    notes.forEach((freq, idx) => {
-      const start = ctx.currentTime + idx * 0.11;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.045, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.34);
-    });
-  }
-
-  function playHighFluteCue() {
-    const ctx = ensureCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(783.99, now);
-    osc.frequency.linearRampToValueAtTime(880.0, now + 0.45);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.7);
-  }
-
-  function playSlitDrumCue() {
-    const ctx = ensureCtx();
-    if (!ctx) return;
-    const hits = [0, 0.18, 0.36];
-    hits.forEach((offset, i) => {
-      const start = ctx.currentTime + offset;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      const baseFreq = i % 2 === 0 ? 196.0 : 146.83;
-      osc.frequency.setValueAtTime(baseFreq, start);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, start + 0.12);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.06, start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.16);
-    });
-  }
-
-  function mountRolloutAndAcoustics() {
-    const existing = document.getElementById("ojer-tzij-rollout-frieze");
-    if (existing) existing.remove();
-
-    const anchor = document.querySelector("#ojer-tzij-difrasismo-band, main, section") || document.body.firstElementChild;
+    const anchor = document.querySelector("main, section") || document.body.firstElementChild;
     if (!anchor) return;
 
-    const section = document.createElement("section");
-    section.id = "ojer-tzij-rollout-frieze";
-    section.className = "ojer-rollout-frieze-section";
-    section.setAttribute("data-maya-border", "codex-folio");
+    const today = new Date();
+    const anchorDate = new Date(Date.UTC(2026, 9, 27));
+    const utcToday = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+    const dayDiff = Math.floor((utcToday - anchorDate.getTime()) / 86400000);
 
-    section.innerHTML = `
+    const nahualIdx = (((7 + dayDiff) % 20) + 20) % 20;
+    const coefNum = (((5 - 1 + dayDiff) % 13) + 13) % 13 + 1;
+    const coefName = CHOL_QIJ_COEFFICIENTS[coefNum - 1];
+    const nahualName = CHOL_QIJ_NAHUALES[nahualIdx];
+
+    const headerBar = document.createElement("div");
+    headerBar.id = "ojer-tzij-motifs-header";
+    headerBar.className = "ojer-motif-bar";
+    headerBar.innerHTML = `
+      <div class="chol-qij-stela">
+        ${renderBarAndDotHtml(coefNum)}
+        <span class="chol-qij-nahual-glyph">
+          <span class="chol-qij-nahual-name">${escapeHtml(coefName)} ${escapeHtml(nahualName)}</span>
+          <span class="chol-qij-coef-label">Chol Q'ij · ${coefNum} / 13 · Nahual: ${escapeHtml(nahualName)}</span>
+        </span>
+      </div>
+      <div class="ojer-mode-switcher">
+        <button type="button" class="ojer-mode-btn is-active" data-mode="standard">Codex Stela</button>
+        <button type="button" class="ojer-mode-btn" data-mode="candlelit-xibalba">Candlelit Xibalba</button>
+        <button type="button" class="ojer-mode-btn" data-mode="dawning-saqiribal">Dawning Saqirib'al</button>
+      </div>
+    `;
+
+    const coupletSection = document.createElement("section");
+    coupletSection.id = "ojer-tzij-difrasismo-band";
+    coupletSection.innerHTML = `
+      <div class="ojer-milpa-divider">Ixim · Tz'ite' · Juyub' &amp; Siwan — K'iche' Difrasismos</div>
+      ${DIFRASISMO_SAMPLES.map(d => `
+        <div class="difrasismo-couplet">
+          <div class="difrasismo-pair kiche-cue-kiche">
+            <div class="difrasismo-hemistich"><strong>${escapeHtml(d.kicheA)}</strong></div>
+            <div class="difrasismo-hemistich"><strong>${escapeHtml(d.kicheB)}</strong></div>
+          </div>
+          <div class="difrasismo-pair kiche-cue-en">
+            <div class="difrasismo-hemistich"><em>EN:</em> ${escapeHtml(d.enA)}</div>
+            <div class="difrasismo-hemistich"><em>EN:</em> ${escapeHtml(d.enB)}</div>
+          </div>
+          <div class="difrasismo-pair kiche-cue-es">
+            <div class="difrasismo-hemistich"><em>ES:</em> ${escapeHtml(d.esA)}</div>
+            <div class="difrasismo-hemistich"><em>ES:</em> ${escapeHtml(d.esB)}</div>
+          </div>
+        </div>
+      `).join("")}
+    `;
+
+    const rolloutSection = document.createElement("section");
+    rolloutSection.id = "ojer-tzij-rollout-frieze";
+    rolloutSection.className = "ojer-rollout-frieze-section";
+    rolloutSection.innerHTML = `
       <div class="ojer-rollout-header">
         <div>
           <h3 class="stela-heading" style="margin:0;">FAMSI Maya Vase Rollout Frieze (14 Kerr Vessels)</h3>
@@ -1293,10 +1208,8 @@
           <button type="button" id="kerr-reset-btn" class="ojer-acoustic-btn">Show All 14</button>
         </div>
       </div>
-
       <div id="ojer-rollout-strip" class="ojer-rollout-strip"></div>
-
-      <div class="ojer-acoustic-bar" role="group" aria-label="Restrained Mesoamerican Acoustic Cues">
+      <div class="ojer-acoustic-bar">
         <span class="ojer-rollout-caption"><strong>Restrained Acoustic Cues:</strong></span>
         <button type="button" id="cue-marimba-btn" class="ojer-acoustic-btn">Marimba Cue</button>
         <button type="button" id="cue-flute-btn" class="ojer-acoustic-btn">High Flute Cue</button>
@@ -1305,16 +1218,27 @@
       </div>
     `;
 
-    anchor.insertAdjacentElement("afterend", section);
+    anchor.insertAdjacentElement("beforebegin", headerBar);
+    headerBar.insertAdjacentElement("afterend", coupletSection);
+    coupletSection.insertAdjacentElement("afterend", rolloutSection);
 
-    const stripEl = section.querySelector("#ojer-rollout-strip");
-    const inputEl = section.querySelector("#kerr-lookup-input");
-    const lookupBtn = section.querySelector("#kerr-lookup-btn");
-    const resetBtn = section.querySelector("#kerr-reset-btn");
+    headerBar.querySelectorAll(".ojer-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode || "standard";
+        headerBar.querySelectorAll(".ojer-mode-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        if (mode === "standard") document.body.removeAttribute("data-kiche-mode");
+        else document.body.setAttribute("data-kiche-mode", mode);
+      });
+    });
+
+    const stripEl = rolloutSection.querySelector("#ojer-rollout-strip");
+    const inputEl = rolloutSection.querySelector("#kerr-lookup-input");
+    const lookupBtn = rolloutSection.querySelector("#kerr-lookup-btn");
+    const resetBtn = rolloutSection.querySelector("#kerr-reset-btn");
     const cueBtns = [
-      section.querySelector("#cue-marimba-btn"),
-      section.querySelector("#cue-flute-btn"),
-      section.querySelector("#cue-drum-btn")
+      rolloutSection.querySelector("#cue-marimba-btn"),
+      rolloutSection.querySelector("#cue-flute-btn"),
+      rolloutSection.querySelector("#cue-drum-btn")
     ];
 
     function setActiveCueBtn(activeBtn) {
@@ -1337,9 +1261,7 @@
 
       stripEl.querySelectorAll(".ojer-rollout-img").forEach(img => {
         img.addEventListener("error", () => {
-          if (img.src !== FALLBACK_FRIEZE_SVG) {
-            img.src = FALLBACK_FRIEZE_SVG;
-          }
+          if (img.src !== FALLBACK_FRIEZE_SVG) img.src = FALLBACK_FRIEZE_SVG;
         }, { once: true });
       });
 
@@ -1355,57 +1277,39 @@
 
     function runLookup() {
       const q = (inputEl.value || "").trim().toUpperCase();
-      if (!q) {
-        renderTiles(KERR_VESSELS);
-        return;
-      }
+      if (!q) return renderTiles(KERR_VESSELS);
       const normalized = q.startsWith("K") ? q : `K${q}`;
       const matches = KERR_VESSELS.filter(v => v.k.toUpperCase().includes(normalized));
       renderTiles(matches.length > 0 ? matches : KERR_VESSELS);
     }
 
     lookupBtn.addEventListener("click", runLookup);
-    inputEl.addEventListener("keydown", e => {
-      if (e.key === "Enter") runLookup();
-    });
-    resetBtn.addEventListener("click", () => {
-      inputEl.value = "";
-      renderTiles(KERR_VESSELS);
-    });
+    inputEl.addEventListener("keydown", e => { if (e.key === "Enter") runLookup(); });
+    resetBtn.addEventListener("click", () => { inputEl.value = ""; renderTiles(KERR_VESSELS); });
 
-    cueBtns[0].addEventListener("click", () => {
-      setActiveCueBtn(cueBtns[0]);
-      playMarimbaCue();
-    });
-    cueBtns[1].addEventListener("click", () => {
-      setActiveCueBtn(cueBtns[1]);
-      playHighFluteCue();
-    });
-    cueBtns[2].addEventListener("click", () => {
-      setActiveCueBtn(cueBtns[2]);
-      playSlitDrumCue();
-    });
+    cueBtns[0].addEventListener("click", () => { setActiveCueBtn(cueBtns[0]); playMarimbaCue(); });
+    cueBtns[1].addEventListener("click", () => { setActiveCueBtn(cueBtns[1]); playHighFluteCue(); });
+    cueBtns[2].addEventListener("click", () => { setActiveCueBtn(cueBtns[2]); playSlitDrumCue(); });
 
-    const muteBtn = section.querySelector("#cue-mute-btn");
+    const muteBtn = rolloutSection.querySelector("#cue-mute-btn");
     muteBtn.addEventListener("click", () => {
       acousticMuted = !acousticMuted;
       muteBtn.textContent = acousticMuted ? "Sound: Muted" : "Sound: On";
       muteBtn.classList.toggle("is-active", acousticMuted);
-      if (acousticMuted) {
-        cueBtns.forEach(b => b.classList.remove("is-active"));
-      }
+      if (acousticMuted) cueBtns.forEach(b => b.classList.remove("is-active"));
     });
 
     renderTiles(KERR_VESSELS);
+    document.querySelectorAll("audio").forEach(attachFollowAlong);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountRolloutAndAcoustics);
+    document.addEventListener("DOMContentLoaded", mountCodexSections);
   } else {
-    mountRolloutAndAcoustics();
+    mountCodexSections();
   }
 })();
 </script>
-<!-- END MAYAN CERAMIC ROLLOUT AND ACOUSTIC DETAILS -->
+<!-- END OJER TZIJ UNIFIED CODEX ENGINE -->
 </body>
 </html>
