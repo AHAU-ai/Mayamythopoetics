@@ -914,5 +914,143 @@
 })();
 </script>
 <!-- END MAYAN PLATE-SPECIFIC BORDER VARIANTS -->
+<!-- BEGIN KICHE TYPOGRAPHY AND CODEX SURFACE CRAFT -->
+<link rel="preconnect" href="https://fonts.googleapis.com" id="ojer-tzij-fonts-preconnect-1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin id="ojer-tzij-fonts-preconnect-2">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" id="ojer-tzij-fonts-stylesheet">
+
+<style id="ojer-tzij-typography-surface-style">
+  :root {
+    --surface-obsidian: #0E0D0B;
+    --surface-stela: #171512;
+    --surface-tablet: #221F1A;
+    --ink-limestone: #C9B99A;
+    --ink-amate: #E8DEC8;
+    --accent-jade: #4E9A84;
+    --accent-cinnabar: #9E3B33;
+    --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+    --font-verse: "Cormorant Garamond", Georgia, serif;
+    --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html, body {
+    background-color: var(--surface-obsidian);
+    color: var(--ink-amate);
+    font-family: var(--font-ui);
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .codex-title, .plate-title, .stela-heading {
+    font-family: var(--font-display);
+    color: var(--ink-amate);
+    letter-spacing: 0.04em;
+    text-shadow: none;
+  }
+
+  .popol-wuj-verse,
+  .kiche-verse,
+  .kiche-cue-kiche,
+  .kiche-cue-en,
+  .kiche-cue-es,
+  .kiche-now-line,
+  blockquote {
+    font-family: var(--font-verse);
+    color: var(--ink-amate);
+    font-variant-ligatures: common-ligatures contextual;
+    text-shadow: none;
+  }
+
+  .kiche-cue-kiche {
+    font-size: 1.08rem;
+    line-height: 1.45;
+    color: var(--ink-amate);
+  }
+
+  .kiche-cue-en,
+  .kiche-cue-es {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--ink-limestone);
+  }
+
+  /* Carved stela & raised-tablet relief framing (zero neon glow) */
+  .ojer-stela-card,
+  .kiche-transcript-panel,
+  section,
+  article.plate,
+  .codex-plate,
+  .stela-panel {
+    background-color: var(--surface-stela);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(201, 185, 154, 0.045), transparent 55%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(232, 222, 200, 0.014) 0px,
+        rgba(232, 222, 200, 0.014) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    color: var(--ink-amate);
+    border-radius: 6px;
+    box-shadow:
+      inset 0 1px 0 rgba(232, 222, 200, 0.12),
+      inset 0 -2px 4px rgba(14, 13, 11, 0.72),
+      0 6px 16px rgba(14, 13, 11, 0.55);
+  }
+
+  .ojer-recessed-tablet,
+  .kiche-now-speaking,
+  .kiche-cue-item {
+    background-color: var(--surface-tablet);
+    color: var(--ink-limestone);
+    border-radius: 5px;
+    box-shadow:
+      inset 0 2px 5px rgba(14, 13, 11, 0.68),
+      inset 0 -1px 0 rgba(232, 222, 200, 0.08);
+  }
+
+  .kiche-cue-item.is-active {
+    background-color: var(--surface-tablet);
+    color: var(--ink-amate);
+    border-left-color: var(--accent-jade);
+    box-shadow:
+      inset 0 0 0 1px rgba(78, 154, 132, 0.45),
+      inset 0 2px 5px rgba(14, 13, 11, 0.65);
+  }
+
+  .kiche-lang-btn {
+    font-family: var(--font-ui);
+    color: var(--ink-limestone);
+    border-color: rgba(201, 185, 154, 0.35);
+    background-color: var(--surface-tablet);
+  }
+
+  .kiche-lang-btn.is-active {
+    color: var(--ink-amate);
+    border-color: var(--accent-jade);
+    background-color: rgba(78, 154, 132, 0.22);
+  }
+</style>
+
+<script id="ojer-tzij-typography-surface-script">
+(() => {
+  function markVerseAndTabletElements() {
+    document.querySelectorAll(".card, .recitation-card, .verse-card, .study-card").forEach(el => {
+      el.classList.add("ojer-stela-card");
+    });
+    document.querySelectorAll(".verse, .translation, .kiche-text, .popol-wuj-line").forEach(el => {
+      el.classList.add("popol-wuj-verse");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", markVerseAndTabletElements);
+  } else {
+    markVerseAndTabletElements();
+  }
+})();
+</script>
+<!-- END KICHE TYPOGRAPHY AND CODEX SURFACE CRAFT -->
 </body>
 </html>
