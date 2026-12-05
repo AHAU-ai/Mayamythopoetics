@@ -478,10 +478,33 @@
 <style id="kiche-follow-along-style">
   .kiche-transcript-panel {
     margin-top: 12px;
-    padding: 12px 14px;
-    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 14px 16px;
+    border: 1px solid rgba(110, 168, 138, 0.34);
     border-radius: 8px;
-    background: rgba(18, 16, 14, 0.72);
+    background: linear-gradient(180deg, rgba(22, 24, 22, 0.88), rgba(14, 15, 14, 0.94));
+    color: #efe7d6;
+  }
+  .kiche-now-speaking {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-left: 3px solid #5fa886;
+    border-radius: 4px;
+    background: rgba(95, 168, 134, 0.12);
+    min-height: 44px;
+    justify-content: center;
+  }
+  .kiche-now-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .kiche-now-line {
+    font-size: 0.95rem;
+    font-weight: 600;
   }
   .kiche-transcript-toolbar {
     display: flex;
@@ -493,43 +516,44 @@
   .kiche-lang-btn {
     padding: 4px 10px;
     border-radius: 5px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
+    border: 1px solid rgba(110, 168, 138, 0.4);
     background: transparent;
     color: inherit;
     font-size: 0.82rem;
     cursor: pointer;
+    transition: background-color 0.15s ease;
   }
   .kiche-lang-btn.is-active {
-    background: rgba(212, 175, 55, 0.22);
+    background: rgba(95, 168, 134, 0.25);
     font-weight: 600;
   }
   .kiche-cue-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: 240px;
+    max-height: 250px;
     overflow-y: auto;
     display: grid;
     gap: 6px;
   }
   .kiche-cue-item {
-    padding: 7px 10px;
+    padding: 8px 11px;
     border-left: 3px solid transparent;
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .kiche-cue-item:hover {
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(110, 168, 138, 0.11);
   }
   .kiche-cue-item.is-active {
-    background: rgba(212, 175, 55, 0.22);
-    border-left-color: #d4af37;
+    background: rgba(95, 168, 134, 0.22);
+    border-left-color: #6ec49c;
     font-weight: 600;
   }
   .kiche-cue-kiche {
     font-size: 0.96rem;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
   .kiche-cue-en, .kiche-cue-es {
     font-size: 0.88rem;
@@ -632,6 +656,10 @@
     panel.dataset.lang = "both";
 
     panel.innerHTML = `
+      <div class="kiche-now-speaking" aria-live="polite">
+        <span class="kiche-now-label">Active Line</span>
+        <span class="kiche-now-line">Press play or click any verse below to follow along</span>
+      </div>
       <div class="kiche-transcript-toolbar">
         <button type="button" class="kiche-lang-btn is-active" data-lang="both">EN + ES</button>
         <button type="button" class="kiche-lang-btn" data-lang="en">English</button>
@@ -650,12 +678,32 @@
 
     audioEl.insertAdjacentElement("afterend", panel);
 
+    const nowLineEl = panel.querySelector(".kiche-now-line");
     const langBtns = Array.from(panel.querySelectorAll(".kiche-lang-btn"));
+
+    function refreshNowLine(activeCue) {
+      const lang = panel.dataset.lang || "both";
+      if (!activeCue) {
+        nowLineEl.textContent = "Press play or click any verse below to follow along";
+        return;
+      }
+      if (lang === "en") {
+        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en}`;
+      } else if (lang === "es") {
+        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.es}`;
+      } else {
+        nowLineEl.textContent = `${activeCue.kiche} — ${activeCue.en} / ${activeCue.es}`;
+      }
+    }
+
+    let currentCueObj = null;
+
     langBtns.forEach(btn => {
       btn.addEventListener("click", () => {
         const lang = btn.dataset.lang || "both";
         panel.dataset.lang = lang;
         langBtns.forEach(b => b.classList.toggle("is-active", b === btn));
+        refreshNowLine(currentCueObj);
       });
     });
 
@@ -678,6 +726,8 @@
       const idx = cues.findIndex(c => t >= c.start && t < c.end);
       if (idx === lastActive) return;
       lastActive = idx;
+      currentCueObj = idx >= 0 ? cues[idx] : null;
+      refreshNowLine(currentCueObj);
 
       items.forEach((item, i) => {
         const active = (i === idx);
