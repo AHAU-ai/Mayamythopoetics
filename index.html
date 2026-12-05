@@ -757,5 +757,60 @@
 })();
 </script>
 <!-- END KICHE LIVE FOLLOW-ALONG TRANSCRIPT ENGINE -->
+<!-- BEGIN MAYAN CODEX BORDER GRAPHICS -->
+<style id="mayan-codex-border-style">
+  :root {
+    --mayan-jade: #4e9a84;
+    --mayan-jade-deep: #2c5e50;
+    --mayan-stone: #c9b99a;
+    --mayan-obsidian: #141210;
+  }
+
+  /* Repeating Mayan step-fret & bar-and-dot SVG tile encoded for CSS border-image */
+  .mayan-codex-border,
+  .kiche-transcript-panel {
+    border: 14px solid transparent;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2.2'%3E%3Cpath d='M0 40 H20 V26 H34 V14 H48 V26 H62 V40 H96'/%3E%3Cpath d='M12 40 V32 H26 V20 H40' opacity='0.65'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='72' cy='14' r='3.2'/%3E%3Ccircle cx='84' cy='14' r='3.2'/%3E%3Crect x='67' y='21' width='22' height='4' rx='1'/%3E%3Ccircle cx='78' cy='31' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+    border-image-slice: 16;
+    border-image-repeat: repeat;
+    box-shadow: inset 0 0 0 1px rgba(201, 185, 154, 0.22);
+  }
+
+  /* Optional full-width horizontal Mayan frieze divider for page sections */
+  .mayan-frieze-divider {
+    height: 18px;
+    margin: 20px 0;
+    opacity: 0.85;
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: 96px 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='1.8'%3E%3Cpath d='M0 14 H16 V8 H28 V3 H40 V8 H52 V14 H96'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='66' cy='6' r='2'/%3E%3Ccircle cx='76' cy='6' r='2'/%3E%3Crect x='63' y='10' width='16' height='2.5' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  }
+</style>
+
+<script id="mayan-codex-border-script">
+(() => {
+  function applyMayanPageBorders() {
+    // Wrap main top-level sections/plates if present without altering inner semantics
+    const mainEl = document.querySelector("main");
+    if (mainEl && !mainEl.classList.contains("mayan-codex-border")) {
+      mainEl.classList.add("mayan-codex-border");
+    }
+
+    document.querySelectorAll("section, article.plate, .codex-plate, .stela-panel").forEach(el => {
+      if (!el.classList.contains("mayan-codex-border")) {
+        el.classList.add("mayan-codex-border");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyMayanPageBorders);
+  } else {
+    applyMayanPageBorders();
+  }
+})();
+</script>
+<!-- END MAYAN CODEX BORDER GRAPHICS -->
 </body>
 </html>
