@@ -474,5 +474,238 @@
     </div>
   </footer>
 
+<!-- BEGIN KICHE LIVE FOLLOW-ALONG TRANSCRIPT ENGINE -->
+<style id="kiche-follow-along-style">
+  .kiche-transcript-panel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 8px;
+    background: rgba(18, 16, 14, 0.72);
+  }
+  .kiche-transcript-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .kiche-lang-btn {
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: transparent;
+    color: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .kiche-lang-btn.is-active {
+    background: rgba(212, 175, 55, 0.22);
+    font-weight: 600;
+  }
+  .kiche-cue-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    display: grid;
+    gap: 6px;
+  }
+  .kiche-cue-item {
+    padding: 7px 10px;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .kiche-cue-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+  }
+  .kiche-cue-item.is-active {
+    background: rgba(212, 175, 55, 0.22);
+    border-left-color: #d4af37;
+    font-weight: 600;
+  }
+  .kiche-cue-kiche {
+    font-size: 0.96rem;
+    margin-bottom: 2px;
+  }
+  .kiche-cue-en, .kiche-cue-es {
+    font-size: 0.88rem;
+    opacity: 0.92;
+  }
+  .kiche-transcript-panel[data-lang="en"] .kiche-cue-es,
+  .kiche-transcript-panel[data-lang="es"] .kiche-cue-en {
+    display: none;
+  }
+</style>
+
+<script id="kiche-follow-along-script">
+(() => {
+  const TRACK_CUES = {
+    "incantation-01-creators": [
+      { start: 0.0,  end: 3.6,  kiche: "Tz'aqol, B'itol, Alom, K'ajolom", en: "Maker, Molder, Mother/Bearer, Father/Begetter", es: "Formador, Creador, Madre/Engendradora, Padre/Engendrador" },
+      { start: 3.6,  end: 7.2,  kiche: "Junajpu Wuch', Junajpu Utiw", en: "One-Blowgun Opossum, One-Blowgun Coyote", es: "Un-Cerbatana Zarigüeya, Un-Cerbatana Coyote" },
+      { start: 7.2,  end: 10.8, kiche: "Zaqi Nim Aq, Zaqi Nim Sis", en: "Great White Peccary, Great White Coati", es: "Gran Pecarí Blanco, Gran Coendú/Pizote Blanco" },
+      { start: 10.8, end: 9999, kiche: "Tepew Q'ukumatz, Uk'ux Cho, Uk'ux Palo, Aj Raq'a Charax, Aj Raq'a Tzel", en: "Sovereign Feathered Serpent, Heart of Lake, Heart of Sea, Lord of the Green Plate, Lord of the Jade Bowl", es: "Soberana Serpiente Emplumada, Corazón del Lago, Corazón del Mar, Señor del Plato Verde, Señor de la Escudilla de Jade" }
+    ],
+    "incantation-02-heart-of-sky-earth": [
+      { start: 0.0,  end: 9999, kiche: "Ulew chi chaj, chi winaqir ta saq, chi saqir ta kaj, ulew", en: "Earth in ash/mist, let dawn/life appear, let sky brighten, earth", es: "Tierra en ceniza/bruma, que amanezca/surja vida, que aclare el cielo, tierra" }
+    ],
+    "incantation-03-maize-people": [
+      { start: 0.0,  end: 4.5,  kiche: "Ix ixim, ix tz'ite', at q'ij, at b'it", en: "You maize, you tz'ite' seed, you are day/sun, you are lot/divination", es: "Tú maíz, tú semilla de tz'ite', eres día/sol, eres suerte/adivinación" },
+      { start: 4.5,  end: 8.5,  kiche: "Chat chawik, chat tz'ijonik", en: "Speak now, tell/divine now", es: "Habla ahora, di/adivina ahora" },
+      { start: 8.5,  end: 9999, kiche: "K'ota uchi', k'ota uwach", en: "You have no mouth, you have no face", es: "No tienes boca, no tienes rostro" }
+    ],
+    "incantation-04-hero-twins-xibalba": [
+      { start: 0.0,  end: 5.5,  kiche: "Ix chajal re chaj, ix chajal re k'a'am", en: "You guardians of the pine/torch, you guardians of the cord/vine", es: "Ustedes guardianes del pino/antorcha, ustedes guardianes del cordel/bejuco" },
+      { start: 5.5,  end: 9999, kiche: "Ix Tojil, ix Awilix, ix Jaqawitz, ix chajal re ab'ix", en: "You Tojil, you Awilix, you Jaqawitz, you guardians of the planted maizefield", es: "Tú Tojil, tú Awilix, tú Jaqawitz, ustedes guardianes de la milpa sembrada" }
+    ],
+    "incantation-05-xibalba-houses": [
+      { start: 0.0,  end: 4.0,  kiche: "Ak'axaj uk'ux kaj, uk'ux ulew", en: "Hear it, Heart of Sky, Heart of Earth", es: "Escucha, Corazón del Cielo, Corazón de la Tierra" },
+      { start: 4.0,  end: 8.5,  kiche: "Chaya' qasaqil, qa q'aslem, qa al, qa k'ajol", en: "Grant us our light/clarity, our livelihood/life, our children, our offspring", es: "Danos nuestra luz/claridad, nuestro sustento/vida, nuestros hijos e hijas, nuestra descendencia" },
+      { start: 8.5,  end: 9999, kiche: "Saqil b'e, saqil joq'", en: "Clear path, clear road/journey", es: "Camino claro, sendero despejado" }
+    ],
+    "incantation-06-nawal-tulan": [
+      { start: 0.0,  end: 3.8,  kiche: "Taq'aj juyub', chaya' jab', chaya' muyew", en: "Send down from the mountain, grant rain, grant mist/cloudburst", es: "Envía desde la montaña, da lluvia, da neblina/lluvia fina" },
+      { start: 3.8,  end: 7.2,  kiche: "Chaya' utzil, chaya' qa q'aslem", en: "Grant goodness/well-being, grant our life/sustenance", es: "Da bondad/bienestar, da nuestra vida/sustento" },
+      { start: 7.2,  end: 10.6, kiche: "Mawi ko k'axk'ol, mawi ko ralk'wal / ra'il", en: "Let there be no affliction/sorrow, let there be no harm/grief", es: "Que no haya aflicción/pesar, que no haya daño/pena" },
+      { start: 10.6, end: 9999, kiche: "Chi b'e q'ij, chi b'e saq", en: "May day go forth, may light/dawn go forth", es: "Que avance el día, que avance la luz/claridad" }
+    ],
+    "incantation-07-kabawil-vision": [
+      { start: 0.0,  end: 3.2,  kiche: "Chi b'e q'ij, chi b'e saq", en: "May day go forth, may light/dawn go forth", es: "Que avance el día, que avance la luz/claridad" },
+      { start: 3.2,  end: 6.4,  kiche: "Chat saq, chat b'it", en: "Dawn/shine now, divine/speak now", es: "Amanece/aclara ahora, adivina/habla ahora" },
+      { start: 6.4,  end: 9.8,  kiche: "Cha winaqir, cha tikar", en: "Awaken/take form, begin/sprout", es: "Despierta/cobra forma, comienza/brota" },
+      { start: 9.8,  end: 9999, kiche: "Pa uk'ux kaj, pa uk'ux ulew", en: "Within Heart of Sky, within Heart of Earth", es: "En el Corazón del Cielo, en el Corazón de la Tierra" }
+    ],
+    "incantation-08-milpa-forest": [
+      { start: 0.0,  end: 4.5,  kiche: "Ix chuch, ix qajaw, ix chuch q'ij, ix qajaw saq", en: "You mother, you father, you mother of day/sun, you father of light/dawn", es: "Tú madre, tú padre, tú madre del día/sol, tú padre de la luz/claridad" },
+      { start: 4.5,  end: 8.5,  kiche: "Ix k'ixel, ix ajawarem", en: "You k'ixel (sacred ancestor/protector), you guardian of the domain", es: "Tú k'ixel (ancestro/protector sagrado), tú guardián del dominio" },
+      { start: 8.5,  end: 9999, kiche: "Chaya' qana'oj, qana'tb'al", en: "Grant us our wisdom/council, our remembrance/mindfulness", es: "Danos nuestra sabiduría/consejo, nuestra memoria/entendimiento" }
+    ],
+    "incantation-09-warriors-kexel": [
+      { start: 0.0,  end: 4.5,  kiche: "K'at ok pa juyub', k'at ok pa siwan, k'at ok pa k'ichelaj", en: "Enter into the mountain, enter into the canyon, enter into the forest", es: "Entra en la montaña, entra en el barranco, entra en el bosque" },
+      { start: 4.5,  end: 8.5,  kiche: "Cha tzukuj pa ab'ix, pa awex", en: "Seek/tend in the maizefield, in the awex (cultivated plot/furrow)", es: "Busca/cuida en la milpa, en el awex (siembra/surco)" },
+      { start: 8.5,  end: 9999, kiche: "Cha wiya' qa wa, qa q'aya'", en: "Sustain/nourish our food/tortilla, our drink/atole", es: "Sustenta/nutre nuestro alimento/tortilla, nuestra bebida/atol" }
+    ],
+    "incantation-10-peace-rain-petition": [
+      { start: 0.0,  end: 3.5,  kiche: "Utzib'al Tulan, utzib'al Popol Wuj", en: "Goodness/recording of Tulan, goodness/recording of Popol Wuj", es: "Bondad/relato de Tulan, bondad/relato del Popol Wuj" },
+      { start: 3.5,  end: 7.0,  kiche: "Chawa' aq'al, chawa' tepewal", en: "Grant/behold night/darkness, grant/behold sovereignty/majesty", es: "Otorga/contempla la noche/oscuridad, otorga/contempla la soberanía/majestad" },
+      { start: 7.0,  end: 10.5, kiche: "Chawa' saqil k'olem, saqil tz'ij", en: "Grant/behold clear existence/being, clear word/writing", es: "Otorga/contempla la existencia clara/ser, la palabra/escritura clara" },
+      { start: 10.5, end: 9999, kiche: "Chi b'e q'ij, chi b'e saq", en: "May day go forth, may light/dawn go forth", es: "Que avance el día, que avance la luz/claridad" }
+    ]
+  };
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
+  function resolveTrackKey(audioEl) {
+    const sources = [
+      audioEl.getAttribute("src") || "",
+      audioEl.currentSrc || "",
+      ...Array.from(audioEl.querySelectorAll("source")).map(s => s.getAttribute("src") || s.src || "")
+    ];
+    for (const candidate of sources) {
+      const match = candidate.match(/(incantation-\d{2}-[a-z0-9-]+)/i);
+      if (match) return match[1].toLowerCase();
+    }
+    return null;
+  }
+
+  function attachFollowAlong(audioEl) {
+    const trackKey = resolveTrackKey(audioEl);
+    if (!trackKey || !TRACK_CUES[trackKey]) return;
+    if (audioEl.dataset.followAlongAttached === "1") return;
+    audioEl.dataset.followAlongAttached = "1";
+
+    const cues = TRACK_CUES[trackKey];
+    const panel = document.createElement("div");
+    panel.className = "kiche-transcript-panel";
+    panel.dataset.lang = "both";
+
+    panel.innerHTML = `
+      <div class="kiche-transcript-toolbar">
+        <button type="button" class="kiche-lang-btn is-active" data-lang="both">EN + ES</button>
+        <button type="button" class="kiche-lang-btn" data-lang="en">English</button>
+        <button type="button" class="kiche-lang-btn" data-lang="es">Español</button>
+      </div>
+      <ol class="kiche-cue-list">
+        ${cues.map((c, i) => `
+          <li class="kiche-cue-item" data-idx="${i}" data-start="${c.start}">
+            <div class="kiche-cue-kiche">${escapeHtml(c.kiche)}</div>
+            <div class="kiche-cue-en"><strong>EN:</strong> ${escapeHtml(c.en)}</div>
+            <div class="kiche-cue-es"><strong>ES:</strong> ${escapeHtml(c.es)}</div>
+          </li>
+        `).join("")}
+      </ol>
+    `;
+
+    audioEl.insertAdjacentElement("afterend", panel);
+
+    const langBtns = Array.from(panel.querySelectorAll(".kiche-lang-btn"));
+    langBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang || "both";
+        panel.dataset.lang = lang;
+        langBtns.forEach(b => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    const items = Array.from(panel.querySelectorAll(".kiche-cue-item"));
+    const listEl = panel.querySelector(".kiche-cue-list");
+
+    items.forEach(item => {
+      item.addEventListener("click", () => {
+        const targetTime = parseFloat(item.dataset.start || "0");
+        if (!Number.isNaN(targetTime)) {
+          audioEl.currentTime = targetTime;
+          audioEl.play().catch(() => {});
+        }
+      });
+    });
+
+    let lastActive = -1;
+    function syncCue() {
+      const t = audioEl.currentTime;
+      const idx = cues.findIndex(c => t >= c.start && t < c.end);
+      if (idx === lastActive) return;
+      lastActive = idx;
+
+      items.forEach((item, i) => {
+        const active = (i === idx);
+        item.classList.toggle("is-active", active);
+        if (active && typeof listEl.scrollTo === "function") {
+          listEl.scrollTo({
+            top: Math.max(0, item.offsetTop - listEl.offsetTop - 24),
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+
+    audioEl.addEventListener("timeupdate", syncCue);
+    audioEl.addEventListener("seeked", syncCue);
+  }
+
+  function initAll() {
+    document.querySelectorAll("audio").forEach(attachFollowAlong);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
+<!-- END KICHE LIVE FOLLOW-ALONG TRANSCRIPT ENGINE -->
 </body>
 </html>
