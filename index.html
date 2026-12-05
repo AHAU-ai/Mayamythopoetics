@@ -1052,5 +1052,360 @@
 })();
 </script>
 <!-- END KICHE TYPOGRAPHY AND CODEX SURFACE CRAFT -->
+<!-- BEGIN MAYAN CERAMIC ROLLOUT AND ACOUSTIC DETAILS -->
+<style id="ojer-tzij-rollout-acoustic-style">
+  .ojer-rollout-frieze-section {
+    margin: 18px 0;
+    padding: 14px 16px;
+    background: var(--surface-stela, #171512);
+    border: 1px solid rgba(201, 185, 154, 0.28);
+    border-radius: 6px;
+    color: var(--ink-amate, #E8DEC8);
+  }
+
+  .ojer-rollout-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .ojer-k-lookup-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ojer-k-input {
+    width: 115px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 185, 154, 0.35);
+    background: var(--surface-tablet, #221F1A);
+    color: var(--ink-amate, #E8DEC8);
+    font-family: var(--font-ui, sans-serif);
+    font-size: 0.85rem;
+  }
+
+  .ojer-rollout-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+  }
+
+  .ojer-rollout-tile {
+    padding: 8px;
+    border-radius: 5px;
+    background: var(--surface-tablet, #221F1A);
+    border: 1px solid rgba(201, 185, 154, 0.2);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .ojer-rollout-tile:hover,
+  .ojer-rollout-tile.is-selected {
+    border-color: var(--accent-jade, #4E9A84);
+  }
+
+  .ojer-rollout-img-wrap {
+    width: 100%;
+    height: 78px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--surface-obsidian, #0E0D0B);
+    margin-bottom: 6px;
+  }
+
+  .ojer-rollout-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.22) contrast(1.06);
+  }
+
+  .ojer-rollout-kcode {
+    font-family: var(--font-display, serif);
+    font-size: 0.85rem;
+    color: var(--ink-amate, #E8DEC8);
+  }
+
+  .ojer-rollout-caption {
+    font-size: 0.78rem;
+    color: var(--ink-limestone, #C9B99A);
+    line-height: 1.3;
+  }
+
+  .ojer-acoustic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(201, 185, 154, 0.18);
+  }
+
+  .ojer-acoustic-btn {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(201, 185, 154, 0.35);
+    background: var(--surface-tablet, #221F1A);
+    color: var(--ink-amate, #E8DEC8);
+    font-family: var(--font-ui, sans-serif);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .ojer-acoustic-btn.is-active {
+    border-color: var(--accent-jade, #4E9A84);
+    background: rgba(78, 154, 132, 0.24);
+  }
+</style>
+
+<script id="ojer-tzij-rollout-acoustic-script">
+(() => {
+  const FALLBACK_FRIEZE_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96'%3E%3Crect width='240' height='96' fill='%23171512'/%3E%3Cpath d='M0 76 H42 V52 H72 V28 H102 V52 H132 V76 H240' fill='none' stroke='%234e9a84' stroke-width='2.2'/%3E%3Ccircle cx='178' cy='34' r='5' fill='%23c9b99a'/%3E%3Ccircle cx='202' cy='34' r='5' fill='%23c9b99a'/%3E%3Crect x='170' y='46' width='40' height='6' rx='2' fill='%23c9b99a'/%3E%3C/svg%3E";
+
+  const KERR_VESSELS = [
+    { k: "K1892", label: "K1892 · Codex & Mythic Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1892.jpg" },
+    { k: "K3638", label: "K3638 · Popol Wuj Vessel", img: "https://research.mayavase.com/kerrmaya_hires/3638.jpg" },
+    { k: "K3033", label: "K3033 · Classic Rollout Frieze", img: "https://research.mayavase.com/kerrmaya_hires/3033.jpg" },
+    { k: "K1226", label: "K1226 · Stela & Lineage Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1226.jpg" },
+    { k: "K1560", label: "K1560 · Underworld & Sky Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1560.jpg" },
+    { k: "K1288", label: "K1288 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1288.jpg" },
+    { k: "K1398", label: "K1398 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1398.jpg" },
+    { k: "K1183", label: "K1183 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1183.jpg" },
+    { k: "K2796", label: "K2796 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/2796.jpg" },
+    { k: "K4546", label: "K4546 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/4546.jpg" },
+    { k: "K1559", label: "K1559 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1559.jpg" },
+    { k: "K511",  label: "K511 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/511.jpg" },
+    { k: "K688",  label: "K688 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/688.jpg" },
+    { k: "K7727", label: "K7727 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/7727.jpg" }
+  ];
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
+  let audioCtx = null;
+  let acousticMuted = false;
+
+  function ensureCtx() {
+    if (acousticMuted) return null;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playMarimbaCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const notes = [261.63, 329.63, 392.00, 523.25];
+    notes.forEach((freq, idx) => {
+      const start = ctx.currentTime + idx * 0.11;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.045, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.34);
+    });
+  }
+
+  function playHighFluteCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(783.99, now);
+    osc.frequency.linearRampToValueAtTime(880.0, now + 0.45);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.7);
+  }
+
+  function playSlitDrumCue() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    const hits = [0, 0.18, 0.36];
+    hits.forEach((offset, i) => {
+      const start = ctx.currentTime + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      const baseFreq = i % 2 === 0 ? 196.0 : 146.83;
+      osc.frequency.setValueAtTime(baseFreq, start);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, start + 0.12);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.06, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.16);
+    });
+  }
+
+  function mountRolloutAndAcoustics() {
+    const existing = document.getElementById("ojer-tzij-rollout-frieze");
+    if (existing) existing.remove();
+
+    const anchor = document.querySelector("#ojer-tzij-difrasismo-band, main, section") || document.body.firstElementChild;
+    if (!anchor) return;
+
+    const section = document.createElement("section");
+    section.id = "ojer-tzij-rollout-frieze";
+    section.className = "ojer-rollout-frieze-section";
+    section.setAttribute("data-maya-border", "codex-folio");
+
+    section.innerHTML = `
+      <div class="ojer-rollout-header">
+        <div>
+          <h3 class="stela-heading" style="margin:0;">FAMSI Maya Vase Rollout Frieze (14 Kerr Vessels)</h3>
+          <div class="ojer-rollout-caption">Justin Kerr rollout frieze archive · click a vessel or search K#</div>
+        </div>
+        <div class="ojer-k-lookup-group">
+          <input type="text" id="kerr-lookup-input" class="ojer-k-input" placeholder="e.g. K1892" aria-label="Kerr Vessel Lookup" />
+          <button type="button" id="kerr-lookup-btn" class="ojer-acoustic-btn">Lookup K#</button>
+          <button type="button" id="kerr-reset-btn" class="ojer-acoustic-btn">Show All 14</button>
+        </div>
+      </div>
+
+      <div id="ojer-rollout-strip" class="ojer-rollout-strip"></div>
+
+      <div class="ojer-acoustic-bar" role="group" aria-label="Restrained Mesoamerican Acoustic Cues">
+        <span class="ojer-rollout-caption"><strong>Restrained Acoustic Cues:</strong></span>
+        <button type="button" id="cue-marimba-btn" class="ojer-acoustic-btn">Marimba Cue</button>
+        <button type="button" id="cue-flute-btn" class="ojer-acoustic-btn">High Flute Cue</button>
+        <button type="button" id="cue-drum-btn" class="ojer-acoustic-btn">Slit-Drum Cue</button>
+        <button type="button" id="cue-mute-btn" class="ojer-acoustic-btn">Sound: On</button>
+      </div>
+    `;
+
+    anchor.insertAdjacentElement("afterend", section);
+
+    const stripEl = section.querySelector("#ojer-rollout-strip");
+    const inputEl = section.querySelector("#kerr-lookup-input");
+    const lookupBtn = section.querySelector("#kerr-lookup-btn");
+    const resetBtn = section.querySelector("#kerr-reset-btn");
+    const cueBtns = [
+      section.querySelector("#cue-marimba-btn"),
+      section.querySelector("#cue-flute-btn"),
+      section.querySelector("#cue-drum-btn")
+    ];
+
+    function setActiveCueBtn(activeBtn) {
+      cueBtns.forEach(b => b.classList.toggle("is-active", b === activeBtn));
+    }
+
+    function renderTiles(list) {
+      stripEl.innerHTML = list.map(v => {
+        const cleanDesc = v.label.replace(/^K\d+\s*·\s*/, "");
+        return `
+          <div class="ojer-rollout-tile" data-k="${escapeHtml(v.k)}" title="${escapeHtml(v.label)}">
+            <div class="ojer-rollout-img-wrap">
+              <img class="ojer-rollout-img" src="${escapeHtml(v.img)}" alt="${escapeHtml(v.label)}" loading="lazy" />
+            </div>
+            <div class="ojer-rollout-kcode">${escapeHtml(v.k)}</div>
+            <div class="ojer-rollout-caption">${escapeHtml(cleanDesc)}</div>
+          </div>
+        `;
+      }).join("");
+
+      stripEl.querySelectorAll(".ojer-rollout-img").forEach(img => {
+        img.addEventListener("error", () => {
+          if (img.src !== FALLBACK_FRIEZE_SVG) {
+            img.src = FALLBACK_FRIEZE_SVG;
+          }
+        }, { once: true });
+      });
+
+      stripEl.querySelectorAll(".ojer-rollout-tile").forEach(tile => {
+        tile.addEventListener("click", () => {
+          stripEl.querySelectorAll(".ojer-rollout-tile").forEach(t => t.classList.remove("is-selected"));
+          tile.classList.add("is-selected");
+          setActiveCueBtn(cueBtns[0]);
+          playMarimbaCue();
+        });
+      });
+    }
+
+    function runLookup() {
+      const q = (inputEl.value || "").trim().toUpperCase();
+      if (!q) {
+        renderTiles(KERR_VESSELS);
+        return;
+      }
+      const normalized = q.startsWith("K") ? q : `K${q}`;
+      const matches = KERR_VESSELS.filter(v => v.k.toUpperCase().includes(normalized));
+      renderTiles(matches.length > 0 ? matches : KERR_VESSELS);
+    }
+
+    lookupBtn.addEventListener("click", runLookup);
+    inputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") runLookup();
+    });
+    resetBtn.addEventListener("click", () => {
+      inputEl.value = "";
+      renderTiles(KERR_VESSELS);
+    });
+
+    cueBtns[0].addEventListener("click", () => {
+      setActiveCueBtn(cueBtns[0]);
+      playMarimbaCue();
+    });
+    cueBtns[1].addEventListener("click", () => {
+      setActiveCueBtn(cueBtns[1]);
+      playHighFluteCue();
+    });
+    cueBtns[2].addEventListener("click", () => {
+      setActiveCueBtn(cueBtns[2]);
+      playSlitDrumCue();
+    });
+
+    const muteBtn = section.querySelector("#cue-mute-btn");
+    muteBtn.addEventListener("click", () => {
+      acousticMuted = !acousticMuted;
+      muteBtn.textContent = acousticMuted ? "Sound: Muted" : "Sound: On";
+      muteBtn.classList.toggle("is-active", acousticMuted);
+      if (acousticMuted) {
+        cueBtns.forEach(b => b.classList.remove("is-active"));
+      }
+    });
+
+    renderTiles(KERR_VESSELS);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountRolloutAndAcoustics);
+  } else {
+    mountRolloutAndAcoustics();
+  }
+})();
+</script>
+<!-- END MAYAN CERAMIC ROLLOUT AND ACOUSTIC DETAILS -->
 </body>
 </html>
