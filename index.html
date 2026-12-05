@@ -1311,5 +1311,160 @@
 })();
 </script>
 <!-- END OJER TZIJ UNIFIED CODEX ENGINE -->
+<!-- BEGIN OJER TZIJ ICING AND CHERRY -->
+<style id="ojer-tzij-icing-cherry-style">
+  body.ojer-focus-mode .ojer-rollout-frieze-section {
+    display: none;
+  }
+
+  body.ojer-focus-mode .ojer-motif-bar,
+  body.ojer-focus-mode #ojer-tzij-difrasismo-band,
+  body.ojer-focus-mode .kiche-transcript-panel {
+    border-color: rgba(78, 154, 132, 0.58);
+  }
+
+  .ojer-utility-status {
+    font-size: 0.78rem;
+    color: var(--ink-limestone, #C9B99A);
+    min-height: 1.15em;
+    margin: 4px 0 12px;
+  }
+</style>
+
+<script id="ojer-tzij-icing-cherry-script">
+(() => {
+  function tagTranscriptTrackKeys() {
+    document.querySelectorAll("audio").forEach(audioEl => {
+      const panel = audioEl.nextElementSibling;
+      if (!panel || !panel.classList || !panel.classList.contains("kiche-transcript-panel")) return;
+      if (panel.dataset.trackKey) return;
+
+      const sources = [
+        audioEl.getAttribute("src") || "",
+        audioEl.currentSrc || "",
+        ...Array.from(audioEl.querySelectorAll("source")).map(s => s.getAttribute("src") || s.src || "")
+      ];
+      for (const src of sources) {
+        const match = src.match(/(incantation-\d{2}-[a-z0-9-]+)/i);
+        if (match) {
+          panel.dataset.trackKey = match[1].toLowerCase();
+          break;
+        }
+      }
+    });
+  }
+
+  function mountIcingAndCherry() {
+    tagTranscriptTrackKeys();
+
+    const existingStatus = document.getElementById("ojer-tzij-icing-status");
+    if (existingStatus) existingStatus.remove();
+
+    const motifBar = document.getElementById("ojer-tzij-motifs-header");
+    if (!motifBar) return;
+
+    const switcher = motifBar.querySelector(".ojer-mode-switcher") || motifBar;
+
+    const focusBtn = document.createElement("button");
+    focusBtn.type = "button";
+    focusBtn.id = "ojer-focus-toggle-btn";
+    focusBtn.className = "ojer-mode-btn";
+    focusBtn.textContent = "Focus Stela";
+
+    const copyCuesBtn = document.createElement("button");
+    copyCuesBtn.type = "button";
+    copyCuesBtn.id = "ojer-copy-cues-btn";
+    copyCuesBtn.className = "ojer-mode-btn";
+    copyCuesBtn.textContent = "Copy Cue JSON";
+
+    const statusSpan = document.createElement("span");
+    statusSpan.id = "ojer-tzij-icing-status";
+    statusSpan.className = "ojer-utility-status";
+    statusSpan.setAttribute("aria-live", "polite");
+
+    switcher.appendChild(focusBtn);
+    switcher.appendChild(copyCuesBtn);
+    motifBar.insertAdjacentElement("afterend", statusSpan);
+
+    focusBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("ojer-focus-mode");
+      focusBtn.classList.toggle("is-active", active);
+      statusSpan.textContent = active
+        ? "Focus Stela mode active — rollout frieze hidden for stela, difrasismo, and verse focus."
+        : "Standard Codex view restored.";
+    });
+
+    copyCuesBtn.addEventListener("click", async () => {
+      tagTranscriptTrackKeys();
+      const panels = Array.from(document.querySelectorAll(".kiche-transcript-panel"));
+      const exported = {};
+
+      panels.forEach((panel, idx) => {
+        const key = panel.dataset.trackKey || `panel-${idx + 1}`;
+        exported[key] = Array.from(panel.querySelectorAll(".kiche-cue-item")).map(li => ({
+          start: Number(li.dataset.start || 0),
+          kiche: ((li.querySelector(".kiche-cue-kiche") || {}).textContent || "").trim(),
+          en: ((li.querySelector(".kiche-cue-en") || {}).textContent || "").replace(/^EN:\s*/i, "").trim(),
+          es: ((li.querySelector(".kiche-cue-es") || {}).textContent || "").replace(/^ES:\s*/i, "").trim()
+        }));
+      });
+
+      const payload = JSON.stringify(exported, null, 2);
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(payload);
+          statusSpan.textContent = `Copied ${Object.keys(exported).length} track cue set(s) as JSON to clipboard.`;
+        } else {
+          statusSpan.textContent = "Clipboard API unavailable; open DevTools Console to inspect exported cues.";
+          console.log("OJER_TZIJ_CUES_JSON:", payload);
+        }
+      } catch {
+        statusSpan.textContent = "Clipboard write blocked by browser context; logged cues to DevTools Console.";
+        console.log("OJER_TZIJ_CUES_JSON:", payload);
+      }
+    });
+
+    if (document.body.dataset.ojerKeyNavBound !== "1") {
+      document.body.dataset.ojerKeyNavBound = "1";
+      document.addEventListener("keydown", e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
+        if (!audioEl) return;
+
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const maxTime = Number.isFinite(audioEl.duration) ? audioEl.duration : audioEl.currentTime + 3.5;
+          audioEl.currentTime = Math.min(maxTime, audioEl.currentTime + 3.5);
+          audioEl.dispatchEvent(new Event("timeupdate"));
+          statusSpan.textContent = `Stepped forward -> ${audioEl.currentTime.toFixed(1)}s`;
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          audioEl.currentTime = Math.max(0, audioEl.currentTime - 3.5);
+          audioEl.dispatchEvent(new Event("timeupdate"));
+          statusSpan.textContent = `Stepped back -> ${audioEl.currentTime.toFixed(1)}s`;
+        } else if (e.code === "Space") {
+          e.preventDefault();
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+            statusSpan.textContent = "Playing K'iche' recitation.";
+          } else {
+            audioEl.pause();
+            statusSpan.textContent = "Paused K'iche' recitation.";
+          }
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountIcingAndCherry);
+  } else {
+    mountIcingAndCherry();
+  }
+})();
+</script>
+<!-- END OJER TZIJ ICING AND CHERRY -->
 </body>
 </html>
