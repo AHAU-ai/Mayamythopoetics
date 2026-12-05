@@ -812,5 +812,107 @@
 })();
 </script>
 <!-- END MAYAN CODEX BORDER GRAPHICS -->
+<!-- BEGIN MAYAN PLATE-SPECIFIC BORDER VARIANTS -->
+<style id="mayan-plate-border-variants-style">
+  :root {
+    --ojer-jade: #4e9a84;
+    --ojer-jade-deep: #295649;
+    --ojer-limestone: #c9b99a;
+    --ojer-amate: #d8c7a3;
+    --ojer-cinnabar: #9e3b33;
+    --ojer-obsidian: #141210;
+  }
+
+  /* 1. Step-fret (Wakah Chan / Codex / Default Plate) border */
+  .maya-border-step-fret,
+  .mayan-codex-border,
+  .kiche-transcript-panel {
+    border: 14px solid transparent;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2.2'%3E%3Cpath d='M0 40 H20 V26 H34 V14 H48 V26 H62 V40 H96'/%3E%3Cpath d='M12 40 V32 H26 V20 H40' opacity='0.65'/%3E%3C/g%3E%3Cg fill='%23c9b99a'%3E%3Ccircle cx='72' cy='14' r='3.2'/%3E%3Ccircle cx='84' cy='14' r='3.2'/%3E%3Crect x='67' y='21' width='22' height='4' rx='1'/%3E%3Ccircle cx='78' cy='31' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+    border-image-slice: 16;
+    border-image-repeat: repeat;
+  }
+
+  /* 2. Chol Q'ij Bar-and-Dot Stela border */
+  .maya-border-bar-dot {
+    border: 14px solid transparent;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='%23c9b99a' stroke='%23295649' stroke-width='1.2'%3E%3Ccircle cx='16' cy='14' r='4'/%3E%3Ccircle cx='32' cy='14' r='4'/%3E%3Crect x='10' y='23' width='28' height='5' rx='1.5'/%3E%3Crect x='10' y='32' width='28' height='5' rx='1.5'/%3E%3Crect x='58' y='14' width='28' height='5' rx='1.5'/%3E%3Ccircle cx='64' cy='27' r='4'/%3E%3Ccircle cx='80' cy='27' r='4'/%3E%3Crect x='58' y='35' width='28' height='4' rx='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    border-image-slice: 16;
+    border-image-repeat: repeat;
+  }
+
+  /* 3. Twin-Glyph / Difrasismo Couplet border */
+  .maya-border-twin-glyph {
+    border: 14px solid transparent;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%23d8c7a3' stroke-width='2'%3E%3Crect x='8' y='10' width='28' height='28' rx='4'/%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Crect x='60' y='10' width='28' height='28' rx='4'/%3E%3Ccircle cx='74' cy='24' r='7'/%3E%3Cpath d='M36 24 H60' stroke='%234e9a84'/%3E%3C/g%3E%3Ccircle cx='48' cy='24' r='3' fill='%239e3b33'/%3E%3C/svg%3E");
+    border-image-slice: 16;
+    border-image-repeat: repeat;
+  }
+
+  /* 4. Codex Folio / Cinnabar & Jade Trim border */
+  .maya-border-codex-folio {
+    border: 14px solid transparent;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%239e3b33' stroke-width='2'%3E%3Cpath d='M0 12 H96 M0 36 H96' opacity='0.75'/%3E%3C/g%3E%3Cg fill='none' stroke='%234e9a84' stroke-width='2'%3E%3Cpath d='M14 36 V20 H28 V12 H48 V20 H68 V36'/%3E%3C/g%3E%3Ccircle cx='82' cy='24' r='3.5' fill='%23c9b99a'/%3E%3C/svg%3E");
+    border-image-slice: 16;
+    border-image-repeat: repeat;
+  }
+</style>
+
+<script id="mayan-plate-border-variants-script">
+(() => {
+  const VARIANT_CLASSES = [
+    "maya-border-step-fret",
+    "maya-border-bar-dot",
+    "maya-border-twin-glyph",
+    "maya-border-codex-folio"
+  ];
+
+  function classifyPlateVariant(el) {
+    const explicit = el.dataset.mayaBorder || el.dataset.borderVariant;
+    if (explicit && VARIANT_CLASSES.includes(`maya-border-${explicit}`)) {
+      return `maya-border-${explicit}`;
+    }
+
+    const textSample = [
+      el.id || "",
+      el.className || "",
+      el.getAttribute("data-plate") || "",
+      el.getAttribute("aria-label") || "",
+      (el.querySelector("h1, h2, h3, .plate-title") || {}).textContent || ""
+    ].join(" ").toLowerCase();
+
+    if (/chol\s*q['’]?ij|bar[\s-]*and[\s-]*dot|stela|jun.*oxlajuj|plate[\s-]*i\b|nawal|nahual/.test(textSample)) {
+      return "maya-border-bar-dot";
+    }
+    if (/difrasismo|twin[\s-]*glyph|couplet|recitation|incantation|plate[\s-]*ii\b/.test(textSample)) {
+      return "maya-border-twin-glyph";
+    }
+    if (/folio|codex|ojer\s*tzij|monograph|plate[\s-]*iv\b/.test(textSample)) {
+      return "maya-border-codex-folio";
+    }
+    return "maya-border-step-fret";
+  }
+
+  function applyPlateBorders() {
+    const targets = document.querySelectorAll("section, article.plate, .codex-plate, .stela-panel");
+    targets.forEach((el, idx) => {
+      el.classList.remove(...VARIANT_CLASSES);
+      const variant = classifyPlateVariant(el);
+      if (variant) {
+        el.classList.add(variant);
+      } else if (targets.length > 1) {
+        el.classList.add(VARIANT_CLASSES[idx % VARIANT_CLASSES.length]);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyPlateBorders);
+  } else {
+    applyPlateBorders();
+  }
+})();
+</script>
+<!-- END MAYAN PLATE-SPECIFIC BORDER VARIANTS -->
 </body>
 </html>
