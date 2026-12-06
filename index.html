@@ -1466,5 +1466,112 @@
 })();
 </script>
 <!-- END OJER TZIJ ICING AND CHERRY -->
+<!-- BEGIN OJER TZIJ OPTIMIZED CODEX PATCH -->
+<script id="ojer-tzij-optimized-patch-script">
+(() => {
+  const TRACK_KEY_RE = /(incantation-\d{2}-[a-z0-9-]+)/i;
+
+  function normalizeHeadingHierarchy() {
+    const hero = document.getElementById("ojer-tzij-landing-hero");
+    if (!hero) return;
+    const heroH1 = hero.querySelector("h1");
+    if (!heroH1) return;
+
+    const h1Count = document.querySelectorAll("h1").length;
+    if (h1Count > 1) {
+      const h2 = document.createElement("h2");
+      h2.className = heroH1.className;
+      h2.innerHTML = heroH1.innerHTML;
+      heroH1.replaceWith(h2);
+    }
+  }
+
+  function tagTranscriptPanels() {
+    document.querySelectorAll("audio").forEach(audioEl => {
+      const panel = audioEl.nextElementSibling;
+      if (!panel || !panel.classList || !panel.classList.contains("kiche-transcript-panel")) return;
+      if (panel.dataset.trackKey) return;
+
+      const sources = [
+        audioEl.getAttribute("src") || "",
+        audioEl.currentSrc || "",
+        ...Array.from(audioEl.querySelectorAll("source")).map(s => s.getAttribute("src") || s.src || "")
+      ];
+
+      for (const src of sources) {
+        const match = src.match(TRACK_KEY_RE);
+        if (match) {
+          panel.dataset.trackKey = match[1].toLowerCase();
+          break;
+        }
+      }
+    });
+  }
+
+  function setDifrasismoLang(lang) {
+    const targetLang = lang || "both";
+    document.querySelectorAll("#ojer-tzij-difrasismo-band").forEach(band => {
+      band.dataset.lang = targetLang;
+    });
+  }
+
+  function bindDelegatedControls() {
+    if (document.body.dataset.ojerDelegatedBound === "1") return;
+    document.body.dataset.ojerDelegatedBound = "1";
+
+    document.addEventListener("click", e => {
+      const langBtn = e.target.closest ? e.target.closest(".kiche-transcript-panel .kiche-lang-btn") : null;
+      if (langBtn) {
+        setDifrasismoLang(langBtn.dataset.lang || "both");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      const target = e.target;
+      if (target && target.tagName && /^(input|textarea|select)$/i.test(target.tagName)) return;
+
+      const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
+      if (!audioEl) return;
+
+      const statusEl = document.getElementById("ojer-tzij-icing-status");
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const maxTime = Number.isFinite(audioEl.duration) ? audioEl.duration : audioEl.currentTime + 3.5;
+        audioEl.currentTime = Math.min(maxTime, audioEl.currentTime + 3.5);
+        audioEl.dispatchEvent(new Event("timeupdate"));
+        if (statusEl) statusEl.textContent = `Stepped forward -> ${audioEl.currentTime.toFixed(1)}s`;
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - 3.5);
+        audioEl.dispatchEvent(new Event("timeupdate"));
+        if (statusEl) statusEl.textContent = `Stepped back -> ${audioEl.currentTime.toFixed(1)}s`;
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        if (audioEl.paused) {
+          audioEl.play().catch(() => {});
+          if (statusEl) statusEl.textContent = "Playing K'iche' recitation.";
+        } else {
+          audioEl.pause();
+          if (statusEl) statusEl.textContent = "Paused K'iche' recitation.";
+        }
+      }
+    });
+  }
+
+  function initOptimizedPatch() {
+    normalizeHeadingHierarchy();
+    tagTranscriptPanels();
+    setDifrasismoLang("both");
+    bindDelegatedControls();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOptimizedPatch);
+  } else {
+    initOptimizedPatch();
+  }
+})();
+</script>
+<!-- END OJER TZIJ OPTIMIZED CODEX PATCH -->
 </body>
 </html>
