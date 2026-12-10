@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "project": "Ojer Tzij — Mayan Mythopoetics",
+  "generated_at": "2026-12-10T01:45:14.317923+00:00",
+  "counts": {
+    "codex_cards": 4,
+    "incantations": 10,
+    "audio_ready_incantations": 0,
+    "vase_rollouts": 14
+  },
+  "codex_cards": [
+    {
+      "id": "codex-01-ojer-tzij",
+      "branch": "Ojer Tzij",
+      "title": "The Stillness Before Dawn",
+      "kiche": "K'a tz'ininik, k'a chamam, k'a tz'inonik, k'a silanik, k'a lolinik, k'a tolona puch upa kaj.",
+      "english": "All was in suspense, all calm, in silence; all motionless, quiet, and empty was the expanse of the sky.",
+      "nahual": null,
+      "vase_refs": [
+        "K1892",
+        "K3638"
+      ],
+      "xibalba_houses": [],
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "codex-02-ixim-winaq",
+      "branch": "Ixim Winaq",
+      "title": "Sacred Sustenance of Maize, Cacao, and Ramón",
+      "kiche": "Chupam Paxil, chupam Kayala' ub'i', xpe wi q'ana jal, saqi jal.",
+      "english": "From within Paxil, from within Cayalá by name, came the yellow ears of corn and the white ears of corn.",
+      "nahual": null,
+      "vase_refs": [
+        "K3033",
+        "K1226"
+      ],
+      "xibalba_houses": [],
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "codex-03-xibalba-houses",
+      "branch": "Ojer Tzij",
+      "title": "Trials Through the Houses of Xib'alb'a",
+      "kiche": "Chaq'axej pa Tew Ja, pa Xuxulem Ja, pa B'alam Ja, pa Q'aq'a Ja, chupam Rochoc Xib'alb'a, chupam Ja Xib'alb'a.",
+      "english": "Endure within Cold House, Xuxulem House, Jaguar House, and Fire House inside Rochoc Xib'alb'a and Ja Xib'alb'a.",
+      "nahual": null,
+      "vase_refs": [
+        "K1560",
+        "K1288",
+        "K1398"
+      ],
+      "xibalba_houses": [
+        "Rochoc Xib'alb'a",
+        "Ja Xib'alb'a",
+        "Tew Ja",
+        "Xuxulem Ja",
+        "B'alam Ja",
+        "Q'aq'a Ja"
+      ],
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "codex-04-chol-qij",
+      "branch": "Chol Q'ij",
+      "title": "The 260-Day Sacred Count & Living Nahuales",
+      "kiche": "Rajawal Q'ij, chik'ama' ri qab'e pa ri jujun q'ij re ri Chol Q'ij.",
+      "english": "Lords of the Day, guide our path across each day of the 260-day Chol Q'ij count.",
+      "nahual": "Tijax · Q'ij",
+      "vase_refs": [
+        "K4546",
+        "K511",
+        "K7727"
+      ],
+      "xibalba_houses": [],
+      "audio_url": null,
+      "audio_ready": false
+    }
+  ],
+  "incantations": [
+    {
+      "id": "incantation-01-creators",
+      "order": 1,
+      "title": "Invocation to the Framer and Shaper",
+      "tag": "Tz'aqol · Bitol",
+      "note": "Opening salutation calling upon the paired creator-deities before speaking the ancient word.",
+      "kiche": "At Tz'aqol, at Bitol, at Alom, at K'ajolom, katel ulok, katz'onoj ulok pa ri saqirib'al.",
+      "english": "O Framer, O Shaper, She Who Bears Children, He Who Begets Sons, look upon us and hear our petition in the dawn.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-02-dawn-petition",
+      "order": 2,
+      "title": "Petition at the Threshold of Dawn",
+      "tag": "Saqirib'al",
+      "note": "Prayer offered as light breaks across the four corners of sky and earth.",
+      "kiche": "Chaya' qasaqil, chaya' qatzij, chaya' qab'e pa ri kajxukut kaj, pa ri kajxukut ulew.",
+      "english": "Grant us our dawn, grant us our word, grant us our path across the four corners of sky and earth.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-03-heart-sky-earth",
+      "order": 3,
+      "title": "Greeting to Heart of Sky, Heart of Earth",
+      "tag": "Uk'u'x Kaj · Uk'u'x Ulew",
+      "note": "Alignment of breath and ceremonial word with sky, earth, and lightning.",
+      "kiche": "Uk'u'x Kaj, Uk'u'x Ulew, Jun Raqan, Ch'i'pi Kaqulja, Raxa Kaqulja, chik'ama' ri qach'ab'al.",
+      "english": "Heart of Sky, Heart of Earth, One-Legged Lightning, Youngest Thunderbolt, Green-Blue Thunderbolt, receive our prayer.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-04-maize-thanksgiving",
+      "order": 4,
+      "title": "Thanksgiving for the Sacred Maize",
+      "tag": "K'amowab'al re Ixim",
+      "note": "Gratitude for yellow and white maize, sustenance in the milpa (tzuq pa abix), and tending the fields (tzuq pa aqex).",
+      "kiche": "Maltyox chawe ri q'ana jal, ri saqi jal, ri tzuq pa abix, ri tzuq pa aqex, ri qak'aslemal xuquje' ri qachuq'ab'.",
+      "english": "Thanks be to you for yellow corn, white corn, nourishment in the milpa, tending of the fields, our life, and our strength.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-05-ancestors",
+      "order": 5,
+      "title": "Remembrance of the Ancestors",
+      "tag": "Qatit Qamam",
+      "note": "Honoring the first grandmothers and grandfathers who greeted the first dawn.",
+      "kiche": "Kixqana'taj ri nab'e qatit qamam: B'alam Kitze', B'alam Aq'ab', Majuk'utaj, Ik'i B'alam.",
+      "english": "We remember you, our first grandmothers and grandfathers: Jaguar Quitze, Jaguar Night, Not Right Now, and Dark Jaguar.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-06-peace-rain-petition",
+      "order": 6,
+      "title": "Petition for Peace and Gentle Rain",
+      "tag": "Jamaril xuquje' Jab'",
+      "note": "Closing invocation asking for balance, gentle rain, and a clear path in the light.",
+      "kiche": "Chaya' jamaril pa qawach, chaya' utzilaj jab' pa ri juyub' taq'aj, utz ta k'u ri qab'e pa ri saqil.",
+      "english": "Grant peace before our faces, grant gentle rain upon mountains and valleys, and let our path be clear in the light.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-07-xibalba-houses",
+      "order": 7,
+      "title": "Steadfastness Through the Houses of Xib'alb'a",
+      "tag": "Rochoc Xib'alb'a · Ja Xib'alb'a",
+      "note": "Invoking inner clarity through the trials of Rochoc Xib'alb'a and Ja Xib'alb'a, including Tew Ja (Cold House), Xuxulem Ja, B'alam Ja (Jaguar House), and Q'aq'a Ja (Fire House).",
+      "kiche": "Chaq'axej pa Tew Ja, pa Xuxulem Ja, pa B'alam Ja, pa Q'aq'a Ja, chupam Rochoc Xib'alb'a, chupam Ja Xib'alb'a, man k'o ta qak'ixb'al.",
+      "english": "Let us endure within Cold House, within Xuxulem House, within Jaguar House, within Fire House, inside the abode of Xib'alb'a, without shame or defeat.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-08-ixim-che-sustenance",
+      "order": 8,
+      "title": "Blessing Upon Household and Sacred Groves",
+      "tag": "Ixim Winaq · Ixim Che",
+      "note": "Petition for family hearth, sacred trees, and ancestral abundance so the household lacks nothing.",
+      "kiche": "Chaya' ri qawa, ri qak'a, ri qatzij, ri qach'akul pa ri q'ij, pa ri chaq'ab', pa ri qachoch, pa ri qak'ojlem.",
+      "english": "Grant our food, our drink, our word, and our bodily strength by day and by night, within our home and our dwelling place.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-09-chol-qij-nahual",
+      "order": 9,
+      "title": "Alignment with the Sacred Count and Nahual",
+      "tag": "Chol Q'ij · Rajawal Q'ij",
+      "note": "Asking the day-keepers and Nahual energies of the 260-day count to steady breath, counsel, and right action.",
+      "kiche": "Rajawal Q'ij, chik'ama' ri qab'e, chaya' qano'j, chaya' qach'ob'onib'al pa ri jujun q'ij re ri Chol Q'ij.",
+      "english": "Lords of the Day, guide our path, grant us our counsel and our discernment on each day of the Chol Q'ij.",
+      "audio_url": null,
+      "audio_ready": false
+    },
+    {
+      "id": "incantation-10-ojer-tzij-continuity",
+      "order": 10,
+      "title": "Keeping the Ancient Word Unbroken",
+      "tag": "Ojer Tzij · K'aslemal",
+      "note": "Closing seal of remembrance that carries Ojer Tzij forward into living memory and future generations.",
+      "kiche": "K'o ta k'u ri Ojer Tzij, man sach ta ri qatzij, k'o ta ri qak'aslemal pa ri saqil q'ij.",
+      "english": "May the Ancient Word endure, may our word never be forgotten, and may our life continue in the clear light of day.",
+      "audio_url": null,
+      "audio_ready": false
+    }
+  ],
+  "vase_rollouts": [
+    {
+      "k_number": "K1892",
+      "title": "Primordial Sky-Water & Council Rollout",
+      "branch": "Ojer Tzij",
+      "act_stage": "Act I · Dawn & Ordering",
+      "motif": "Sovereign Plumed Serpent, celestial bands, and mythic council before light.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1892"
+    },
+    {
+      "k_number": "K3638",
+      "title": "Creation Threshold & Ancestral Witnesses",
+      "branch": "Ojer Tzij",
+      "act_stage": "Act I · Dawn & Ordering",
+      "motif": "Threshold figures and cosmological markers framing the first word.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=3638"
+    },
+    {
+      "k_number": "K3033",
+      "title": "Maize Abundance & Sacred Sustenance",
+      "branch": "Ixim Winaq",
+      "act_stage": "Act II · Sustenance & Maize",
+      "motif": "Tonsured Maize imagery and agricultural fertility tied to Ixim Winaq.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=3033"
+    },
+    {
+      "k_number": "K1226",
+      "title": "Paxil, Cayalá & Grove Offerings",
+      "branch": "Ixim Winaq",
+      "act_stage": "Act II · Sustenance & Maize",
+      "motif": "Sustenance vessels, botanical motifs, and ceremonial presentation.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1226"
+    },
+    {
+      "k_number": "K1560",
+      "title": "Ballgame & Underworld Passage",
+      "branch": "Xib'alb'a",
+      "act_stage": "Act III · Trials of Xib'alb'a",
+      "motif": "Ballcourt tension, underworld lords, and mythic confrontation.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1560"
+    },
+    {
+      "k_number": "K1288",
+      "title": "Twin Cycle & Nocturnal Court",
+      "branch": "Xib'alb'a",
+      "act_stage": "Act III · Trials of Xib'alb'a",
+      "motif": "Hero Twin dynamics and nocturnal court procession.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1288"
+    },
+    {
+      "k_number": "K1398",
+      "title": "Underworld Lords & Sacrificial Wit",
+      "branch": "Xib'alb'a",
+      "act_stage": "Act III · Trials of Xib'alb'a",
+      "motif": "Xib'alb'a courtly figures, transformation, and reversal.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1398"
+    },
+    {
+      "k_number": "K1183",
+      "title": "Resurrection & Celestial Ascent",
+      "branch": "Ojer Tzij",
+      "act_stage": "Act IV · Ascent & Renewal",
+      "motif": "Passage from underworld dark toward dawning light and renewal.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1183"
+    },
+    {
+      "k_number": "K2796",
+      "title": "Ix-Im & Sacred Grove Lineage",
+      "branch": "Ixim Winaq",
+      "act_stage": "Act II · Sustenance & Maize",
+      "motif": "Fertile lineage and sacred trees sustaining human life.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=2796"
+    },
+    {
+      "k_number": "K4546",
+      "title": "Ceremonial Rollout & Glyphic Band",
+      "branch": "Chol Q'ij",
+      "act_stage": "Act V · Sacred Count & Memory",
+      "motif": "Primary Standard Sequence and ritual timekeeping markers.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=4546"
+    },
+    {
+      "k_number": "K1559",
+      "title": "Underworld Encounter & Transformation",
+      "branch": "Xib'alb'a",
+      "act_stage": "Act III · Trials of Xib'alb'a",
+      "motif": "Mythic trial imagery and ritual exchange.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1559"
+    },
+    {
+      "k_number": "K511",
+      "title": "Classic Courtly & Mythic Procession",
+      "branch": "Chol Q'ij",
+      "act_stage": "Act V · Sacred Count & Memory",
+      "motif": "Ceremonial attendants, regalia, and glyphic framing.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=511"
+    },
+    {
+      "k_number": "K688",
+      "title": "Ixim Che & Sylvan Ancestral Thread",
+      "branch": "Ixim Winaq",
+      "act_stage": "Act II · Sustenance & Maize",
+      "motif": "Sacred trees, forest offerings, and ancestral continuity.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=688"
+    },
+    {
+      "k_number": "K7727",
+      "title": "Dawn Return & Living Memory",
+      "branch": "Chol Q'ij",
+      "act_stage": "Act IV · Ascent & Renewal",
+      "motif": "Completion of the mythic arc and return to the light of day.",
+      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=7727"
+    }
+  ]
+}
