@@ -1354,6 +1354,16 @@
     });
   }
 
+  let lastAudio = null;
+  document.addEventListener("play", e => {
+    if (e.target && e.target.tagName === "AUDIO") lastAudio = e.target;
+  }, true);
+
+  function pickActiveAudio() {
+    const all = Array.from(document.querySelectorAll("audio"));
+    return all.find(a => !a.paused) || (lastAudio && all.includes(lastAudio) ? lastAudio : all[0]) || null;
+  }
+
   function mountIcingAndCherry() {
     tagTranscriptTrackKeys();
 
@@ -1428,9 +1438,10 @@
       document.body.dataset.ojerKeyNavBound = "1";
       document.addEventListener("keydown", e => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (/^(input|textarea|select|button|a|audio|summary)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-        const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
+        const audioEl = pickActiveAudio();
         if (!audioEl) return;
 
         if (e.key === "ArrowRight") {
@@ -1523,37 +1534,6 @@
       const langBtn = e.target.closest ? e.target.closest(".kiche-transcript-panel .kiche-lang-btn") : null;
       if (langBtn) {
         setDifrasismoLang(langBtn.dataset.lang || "both");
-      }
-    });
-
-    document.addEventListener("keydown", e => {
-      const target = e.target;
-      if (target && target.tagName && /^(input|textarea|select)$/i.test(target.tagName)) return;
-
-      const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
-      if (!audioEl) return;
-
-      const statusEl = document.getElementById("ojer-tzij-icing-status");
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        const maxTime = Number.isFinite(audioEl.duration) ? audioEl.duration : audioEl.currentTime + 3.5;
-        audioEl.currentTime = Math.min(maxTime, audioEl.currentTime + 3.5);
-        audioEl.dispatchEvent(new Event("timeupdate"));
-        if (statusEl) statusEl.textContent = `Stepped forward -> ${audioEl.currentTime.toFixed(1)}s`;
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        audioEl.currentTime = Math.max(0, audioEl.currentTime - 3.5);
-        audioEl.dispatchEvent(new Event("timeupdate"));
-        if (statusEl) statusEl.textContent = `Stepped back -> ${audioEl.currentTime.toFixed(1)}s`;
-      } else if (e.code === "Space") {
-        e.preventDefault();
-        if (audioEl.paused) {
-          audioEl.play().catch(() => {});
-          if (statusEl) statusEl.textContent = "Playing K'iche' recitation.";
-        } else {
-          audioEl.pause();
-          if (statusEl) statusEl.textContent = "Paused K'iche' recitation.";
-        }
       }
     });
   }

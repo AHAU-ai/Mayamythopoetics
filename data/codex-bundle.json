@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
   "project": "Ojer Tzij — Mayan Mythopoetics",
-  "generated_at": "2026-12-02T19:16:45.565846+00:00",
+  "generated_at": "2026-12-10T01:45:14.317923+00:00",
   "counts": {
     "codex_cards": 4,
     "incantations": 10,
-    "vase_rollouts": 14,
-    "audio_ready_incantations": 0
+    "audio_ready_incantations": 0,
+    "vase_rollouts": 14
   },
   "codex_cards": [
     {
@@ -20,6 +20,7 @@
         "K1892",
         "K3638"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     },
@@ -34,6 +35,7 @@
         "K3033",
         "K1226"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     },
@@ -48,6 +50,14 @@
         "K1560",
         "K1288",
         "K1398"
+      ],
+      "xibalba_houses": [
+        "Rochoc Xib'alb'a",
+        "Ja Xib'alb'a",
+        "Tew Ja",
+        "Xuxulem Ja",
+        "B'alam Ja",
+        "Q'aq'a Ja"
       ],
       "audio_url": null,
       "audio_ready": false
@@ -64,6 +74,7 @@
         "K511",
         "K7727"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     }
