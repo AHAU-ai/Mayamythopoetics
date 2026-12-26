@@ -1,6 +1,6 @@
 # B3. Mythology: Nahua and Toltec Myth (93 cards)
 
-[Front page](README.md)
+[Front page](../README.md)
 
 ## Map
 

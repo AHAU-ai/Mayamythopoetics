@@ -1,6 +1,6 @@
 # A. Popol Wuj (56 cards)
 
-[Front page](README.md)
+[Front page](../README.md)
 
 ## Map
 

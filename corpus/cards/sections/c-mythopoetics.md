@@ -1,6 +1,6 @@
 # C. Mythopoetics (33 cards)
 
-[Front page](README.md)
+[Front page](../README.md)
 
 ## Map
 
