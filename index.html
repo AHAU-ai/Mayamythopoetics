@@ -808,6 +808,17 @@
   a.ojer-rollout-tile { display: block; color: inherit; text-decoration: none; }
   .ojer-rollout-open { font-size: 0.72rem; margin-top: 6px; text-decoration: underline; }
   main section[id] { scroll-margin-top: 7rem; }
+  /* Readability: the dark theme sits over the older light palette. */
+  body { background-image: none; }
+  main .text-soot { color: var(--ink-amate); }
+  main .text-soot-soft, main .text-soot-faint { color: var(--ink-limestone); }
+  main .text-cinnabar, main .rubric-tag { color: #ec8b7e; }
+  main .text-jade { color: #72c6ac; }
+  main .text-ochre { color: #dcaa52; }
+  main .rubric-tag, main .border-jade { border-color: currentColor; }
+  /* Cream tiles and buttons keep dark ink. */
+  main :is(.bg-amate, .bg-amate-stone),
+  main :is(.bg-amate, .bg-amate-stone) * { color: #1a1714; }
 </style>
 
 <script id="ojer-tzij-unified-script">
