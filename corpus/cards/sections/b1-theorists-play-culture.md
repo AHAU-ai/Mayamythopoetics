@@ -1,6 +1,6 @@
 # B1. Mythology: Theorists, Play and Culture (18 cards)
 
-[Front page](README.md)
+[Front page](../README.md)
 
 ## Map
 

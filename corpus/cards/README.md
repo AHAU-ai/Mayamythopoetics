@@ -12,12 +12,12 @@ flowchart LR
 
 | File | What it holds |
 |---|---|
-| [A. Popol Wuj](A-Popol-Wuj.md) | Map, catalogue and transcriptions |
-| [B1. Theorists, Play and Culture](B1-Theorists-Play-Culture.md) | Mythology, first part |
-| [B2. Psyche, Soul and Journey](B2-Psyche-Soul-Journey.md) | Mythology, second part |
-| [B3. Nahua and Toltec Myth](B3-Nahua-Toltec.md) | Mythology, third part |
-| [C. Mythopoetics](C-Mythopoetics.md) | Map, catalogue and transcriptions |
-| [Themes and Diagrams](Themes-and-Diagrams.md) | Cross-category threads, mythic journey, Houses of Ordeal, theorists, descent sequence, archetypes, universal themes, ways of the journey, seed to story, hero's journey, transcendent function, opposites, magical circle |
+| [A. Popol Wuj](sections/a-popol-wuj.md) | Map, catalogue and transcriptions |
+| [B1. Theorists, Play and Culture](sections/b1-theorists-play-culture.md) | Mythology, first part |
+| [B2. Psyche, Soul and Journey](sections/b2-psyche-soul-journey.md) | Mythology, second part |
+| [B3. Nahua and Toltec Myth](sections/b3-nahua-toltec.md) | Mythology, third part |
+| [C. Mythopoetics](sections/c-mythopoetics.md) | Map, catalogue and transcriptions |
+| [Themes and Diagrams](THEMES-AND-DIAGRAMS.md) | Cross-category threads, mythic journey, Houses of Ordeal, theorists, descent sequence, archetypes, universal themes, ways of the journey, seed to story, hero's journey, transcendent function, opposites, magical circle |
 
 Catalogue photo times are from the WhatsApp file names, December 17, 2026 unless marked Dec 16; entries marked "file" show the file name, which carried no timestamp.
 

@@ -1,6 +1,6 @@
 # B2. Mythology: Psyche, Soul and Journey (25 cards)
 
-[Front page](README.md)
+[Front page](../README.md)
 
 ## Map
 

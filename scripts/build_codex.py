@@ -50,8 +50,12 @@ def validate_optional_audio(
         )
     cleaned = audio_url.strip()
     if require_audio_files and not cleaned.startswith(("http://", "https://")):
-        rel_path = cleaned.lstrip("./")
-        candidate = repo_root / rel_path
+        rel_path = cleaned[2:] if cleaned.startswith("./") else cleaned
+        candidate = (repo_root / rel_path).resolve()
+        if repo_root.resolve() not in candidate.parents:
+            raise CodexValidationError(
+                f"Record '{record_id}' audio_url escapes the repository: {cleaned}"
+            )
         if not candidate.exists():
             raise CodexValidationError(
                 f"Record '{record_id}' references missing audio file: {candidate}"
@@ -86,6 +90,10 @@ def validate_codex_cards(
         if not isinstance(vase_refs, list) or not all(isinstance(v, str) and v.strip() for v in vase_refs):
             raise CodexValidationError(f"Card '{card_id}' field 'vase_refs' must be a list of strings.")
 
+        houses = card.get("xibalba_houses", [])
+        if not isinstance(houses, list) or not all(isinstance(h, str) and h.strip() for h in houses):
+            raise CodexValidationError(f"Card '{card_id}' field 'xibalba_houses' must be a list of strings.")
+
         audio_url = validate_optional_audio(card, card_id, repo_root, require_audio_files)
 
         normalized.append(
@@ -97,11 +105,26 @@ def validate_codex_cards(
                 "english": english,
                 "nahual": nahual.strip() if isinstance(nahual, str) else None,
                 "vase_refs": [v.strip().upper() for v in vase_refs],
+                "xibalba_houses": [h.strip() for h in houses],
                 "audio_url": audio_url,
                 "audio_ready": audio_url is not None,
             }
         )
 
+    return normalized
+
+
+def validate_vase_rollouts(rollouts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    normalized: list[dict[str, Any]] = []
+    for item in rollouts:
+        k_number = validate_non_empty_str(item, "k_number", "<unknown>").upper()
+        if k_number in seen:
+            raise CodexValidationError(f"Duplicate vase rollout: '{k_number}'")
+        seen.add(k_number)
+        record = {field: validate_non_empty_str(item, field, k_number)
+                  for field in ("title", "branch", "act_stage", "motif", "kerr_url")}
+        normalized.append({"k_number": k_number, **record})
     return normalized
 
 
@@ -157,20 +180,30 @@ def build_bundle(repo_root: Path, require_audio_files: bool = False) -> Path:
     cards_raw = load_json_list(data_dir / "codex-cards.json", "codex cards")
     incantations_raw = load_json_list(data_dir / "incantations.json", "incantations")
 
+    rollouts_raw = load_json_list(data_dir / "vase-rollouts.json", "vase rollouts")
+
     cards = validate_codex_cards(cards_raw, repo_root, require_audio_files)
+    rollouts = validate_vase_rollouts(rollouts_raw)
+    known_k = {r["k_number"] for r in rollouts}
+    for card in cards:
+        missing = [v for v in card["vase_refs"] if v not in known_k]
+        if missing:
+            raise CodexValidationError(f"Card '{card['id']}' references unknown vase(s): {', '.join(missing)}")
     incantations = validate_incantations(incantations_raw, repo_root, require_audio_files)
 
     bundle = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "project": "Ojer Tzij — Mayan Mythopoetics",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "counts": {
             "codex_cards": len(cards),
             "incantations": len(incantations),
             "audio_ready_incantations": sum(1 for i in incantations if i["audio_ready"]),
+            "vase_rollouts": len(rollouts),
         },
         "codex_cards": cards,
         "incantations": incantations,
+        "vase_rollouts": rollouts,
     }
 
     output_path = data_dir / "codex-bundle.json"
