@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
   "project": "Ojer Tzij — Mayan Mythopoetics",
-  "generated_at": "2026-12-02T19:16:45.565846+00:00",
+  "generated_at": "2026-12-26T11:44:55.596828+00:00",
   "counts": {
     "codex_cards": 4,
     "incantations": 10,
-    "vase_rollouts": 14,
-    "audio_ready_incantations": 0
+    "audio_ready_incantations": 0,
+    "vase_rollouts": 14
   },
   "codex_cards": [
     {
@@ -20,6 +20,7 @@
         "K1892",
         "K3638"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     },
@@ -34,6 +35,7 @@
         "K3033",
         "K1226"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     },
@@ -48,6 +50,14 @@
         "K1560",
         "K1288",
         "K1398"
+      ],
+      "xibalba_houses": [
+        "Rochoc Xib'alb'a",
+        "Ja Xib'alb'a",
+        "Tew Ja",
+        "Xuxulem Ja",
+        "B'alam Ja",
+        "Q'aq'a Ja"
       ],
       "audio_url": null,
       "audio_ready": false
@@ -64,6 +74,7 @@
         "K511",
         "K7727"
       ],
+      "xibalba_houses": [],
       "audio_url": null,
       "audio_ready": false
     }
@@ -187,7 +198,7 @@
       "branch": "Ojer Tzij",
       "act_stage": "Act I · Dawn & Ordering",
       "motif": "Sovereign Plumed Serpent, celestial bands, and mythic council before light.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1892"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1892"
     },
     {
       "k_number": "K3638",
@@ -195,7 +206,7 @@
       "branch": "Ojer Tzij",
       "act_stage": "Act I · Dawn & Ordering",
       "motif": "Threshold figures and cosmological markers framing the first word.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=3638"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=3638"
     },
     {
       "k_number": "K3033",
@@ -203,7 +214,7 @@
       "branch": "Ixim Winaq",
       "act_stage": "Act II · Sustenance & Maize",
       "motif": "Tonsured Maize imagery and agricultural fertility tied to Ixim Winaq.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=3033"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=3033"
     },
     {
       "k_number": "K1226",
@@ -211,7 +222,7 @@
       "branch": "Ixim Winaq",
       "act_stage": "Act II · Sustenance & Maize",
       "motif": "Sustenance vessels, botanical motifs, and ceremonial presentation.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1226"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1226"
     },
     {
       "k_number": "K1560",
@@ -219,7 +230,7 @@
       "branch": "Xib'alb'a",
       "act_stage": "Act III · Trials of Xib'alb'a",
       "motif": "Ballcourt tension, underworld lords, and mythic confrontation.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1560"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1560"
     },
     {
       "k_number": "K1288",
@@ -227,7 +238,7 @@
       "branch": "Xib'alb'a",
       "act_stage": "Act III · Trials of Xib'alb'a",
       "motif": "Hero Twin dynamics and nocturnal court procession.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1288"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1288"
     },
     {
       "k_number": "K1398",
@@ -235,7 +246,7 @@
       "branch": "Xib'alb'a",
       "act_stage": "Act III · Trials of Xib'alb'a",
       "motif": "Xib'alb'a courtly figures, transformation, and reversal.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1398"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1398"
     },
     {
       "k_number": "K1183",
@@ -243,7 +254,7 @@
       "branch": "Ojer Tzij",
       "act_stage": "Act IV · Ascent & Renewal",
       "motif": "Passage from underworld dark toward dawning light and renewal.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1183"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1183"
     },
     {
       "k_number": "K2796",
@@ -251,7 +262,7 @@
       "branch": "Ixim Winaq",
       "act_stage": "Act II · Sustenance & Maize",
       "motif": "Fertile lineage and sacred trees sustaining human life.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=2796"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=2796"
     },
     {
       "k_number": "K4546",
@@ -259,7 +270,7 @@
       "branch": "Chol Q'ij",
       "act_stage": "Act V · Sacred Count & Memory",
       "motif": "Primary Standard Sequence and ritual timekeeping markers.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=4546"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=4546"
     },
     {
       "k_number": "K1559",
@@ -267,7 +278,7 @@
       "branch": "Xib'alb'a",
       "act_stage": "Act III · Trials of Xib'alb'a",
       "motif": "Mythic trial imagery and ritual exchange.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=1559"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=1559"
     },
     {
       "k_number": "K511",
@@ -275,7 +286,7 @@
       "branch": "Chol Q'ij",
       "act_stage": "Act V · Sacred Count & Memory",
       "motif": "Ceremonial attendants, regalia, and glyphic framing.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=511"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=511"
     },
     {
       "k_number": "K688",
@@ -283,7 +294,7 @@
       "branch": "Ixim Winaq",
       "act_stage": "Act II · Sustenance & Maize",
       "motif": "Sacred trees, forest offerings, and ancestral continuity.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=688"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=688"
     },
     {
       "k_number": "K7727",
@@ -291,7 +302,7 @@
       "branch": "Chol Q'ij",
       "act_stage": "Act IV · Ascent & Renewal",
       "motif": "Completion of the mythic arc and return to the light of day.",
-      "kerr_url": "https://research.mayavase.com/kerrmaya.php?vase=7727"
+      "kerr_url": "https://research.mayavase.com/kerrmaya_hires.php?vase=7727"
     }
   ]
 }
