@@ -107,9 +107,16 @@
       </nav>
 
       <a href="#chol-qij" class="px-3.5 py-1.5 bg-cinnabar text-amate font-glyph text-[11px] font-bold tracking-[0.14em] uppercase border-2 border-soot shadow-[2px_2px_0px_#1a1714]">
-        5 Tijax Anchor
+        Anchor: 5 Tijax
       </a>
     </div>
+    <nav class="md:hidden flex gap-5 overflow-x-auto whitespace-nowrap px-4 font-glyph text-xs tracking-[0.12em] uppercase" aria-label="Sections">
+      <a href="#chol-qij" class="py-3">I. Chol Q’ij</a>
+      <a href="#difrasismo" class="py-3">II. Difrasismo</a>
+      <a href="#wakah-chan" class="py-3">III. Wakah Chan</a>
+      <a href="#folios" class="py-3">IV. Folios</a>
+      <a href="#kiche-audio-recitations" class="py-3">K’iche’ Audio</a>
+    </nav>
   </header>
 
   <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
@@ -131,7 +138,8 @@
       </p>
 
       <!-- Static Carved Stela Cartouche: Bar-and-Dot Numeral 5 Left of Tijax Cartouche -->
-      <div class="my-8 sm:my-10 stela-panel px-7 py-6 flex items-center justify-center gap-5">
+      <span class="font-glyph text-xs tracking-[0.18em] uppercase text-cinnabar mt-8">Anchor day &bull; Oct 27, 2026</span>
+      <div class="mt-3 mb-8 sm:mb-10 stela-panel px-7 py-6 flex items-center justify-center gap-5">
         <svg viewBox="0 0 60 66" class="w-16 h-20 shrink-0" aria-label="Mayan numeral 5 one bar">
           <rect x="8" y="48" width="44" height="7" rx="2.5" fill="#a63429" stroke="#1a1714" stroke-width="1.6" />
         </svg>
@@ -190,7 +198,7 @@
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-1.5">
             <span class="font-glyph text-xs font-bold tracking-[0.18em] uppercase px-2.5 py-0.5 bg-jade/15 text-jade border border-jade">5 &bull; JOB’ TIJAX</span>
             <span class="font-glyph text-xs tracking-[0.16em] uppercase rubric-tag px-2.5 py-0.5">NORTH &bull; WHITE</span>
-            <span class="font-glyph text-[11px] tracking-[0.14em] uppercase text-soot-faint">OCT 27, 2026 ANCHOR</span>
+            <span class="font-glyph text-[11px] tracking-[0.14em] uppercase text-soot-faint">ANCHOR DAY &bull; OCT 27, 2026</span>
           </div>
           <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-soot uppercase tracking-wide">
             5 Tijax — Center &amp; Obsidian Healer
@@ -212,7 +220,7 @@
             <div class="p-2 bg-amate border border-soot/40"><strong>2 · Keb’</strong> — Polarity</div>
             <div class="p-2 bg-amate border border-soot/40"><strong>3 · Oxib’</strong> — Action</div>
             <div class="p-2 bg-amate border border-soot/40"><strong>4 · Kajib’</strong> — Stability</div>
-            <div class="p-2 bg-amate-stone border-2 border-cinnabar"><strong>5 · Job’</strong> — Center</div>
+            <div class="p-2 bg-amate border border-soot/40"><strong>5 · Job’</strong> — Center</div>
             <div class="p-2 bg-amate border border-soot/40"><strong>6 · Waqib’</strong> — Flow</div>
             <div class="p-2 bg-amate border border-soot/40"><strong>7 · Wuqub’</strong> — Peak</div>
             <div class="p-2 bg-amate border border-soot/40"><strong>8 · Wajxaqib’</strong> — Justice</div>
@@ -247,7 +255,7 @@
             <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">Tz’ikin</div><div class="font-verse italic text-xs text-soot-soft">Quetzal Vision</div></div>
             <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">Ajmaq</div><div class="font-verse italic text-xs text-soot-soft">Ancestral Pardon</div></div>
             <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">No’j</div><div class="font-verse italic text-xs text-soot-soft">Sacred Thought</div></div>
-            <div class="maya-cartouche-active p-2.5 text-center"><div class="font-display font-bold text-xs uppercase text-cinnabar">Tijax</div><div class="font-verse italic text-xs text-soot">Obsidian Healer</div></div>
+            <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">Tijax</div><div class="font-verse italic text-xs text-soot">Obsidian Healer</div></div>
             <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">Kawoq</div><div class="font-verse italic text-xs text-soot-soft">Storm &amp; Kin</div></div>
             <div class="maya-cartouche bg-amate p-2.5 text-center"><div class="font-display font-bold text-xs uppercase">Ajpu</div><div class="font-verse italic text-xs text-soot-soft">Solar Dawn</div></div>
           </div>
@@ -847,15 +855,18 @@
     padding-top: 10px;
     border-top: 1px solid rgba(201, 185, 154, 0.18);
   }
+  .is-today { outline: 3px solid #c44235; outline-offset: 1px; }
+  a.ojer-rollout-tile { display: block; color: inherit; text-decoration: none; }
+  .ojer-rollout-open { font-size: 0.72rem; margin-top: 6px; text-decoration: underline; }
+  main section[id] { scroll-margin-top: 7rem; }
 </style>
 
 <script id="ojer-tzij-unified-script">
 (() => {
-  const FALLBACK_FRIEZE_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96'%3E%3Crect width='240' height='96' fill='%23171512'/%3E%3Cpath d='M0 76 H42 V52 H72 V28 H102 V52 H132 V76 H240' fill='none' stroke='%234e9a84' stroke-width='2.2'/%3E%3Ccircle cx='178' cy='34' r='5' fill='%23c9b99a'/%3E%3Ccircle cx='202' cy='34' r='5' fill='%23c9b99a'/%3E%3Crect x='170' y='46' width='40' height='6' rx='2' fill='%23c9b99a'/%3E%3C/svg%3E";
 
   const CHOL_QIJ_COEFFICIENTS = [
-    "Jun", "Keb'", "Oxib'", "Kajib'", "Job'ob'", "Waqi'ib'", "Wuqub'",
-    "Waxiqib'", "B'elejeb'", "Lajuj", "Julajuj", "Kab'lajuj", "Oxlajuj"
+    "Jun", "Keb'", "Oxib'", "Kajib'", "Job'ob'", "Waqib'", "Wuqub'",
+    "Wajxaqib'", "B'elejeb'", "Lajuj", "Julajuj", "Kab'lajuj", "Oxlajuj"
   ];
 
   const CHOL_QIJ_NAHUALES = [
@@ -925,20 +936,20 @@
   };
 
   const KERR_VESSELS = [
-    { k: "K1892", label: "K1892 · Codex & Mythic Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1892.jpg" },
-    { k: "K3638", label: "K3638 · Popol Wuj Vessel", img: "https://research.mayavase.com/kerrmaya_hires/3638.jpg" },
-    { k: "K3033", label: "K3033 · Classic Rollout Frieze", img: "https://research.mayavase.com/kerrmaya_hires/3033.jpg" },
-    { k: "K1226", label: "K1226 · Stela & Lineage Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1226.jpg" },
-    { k: "K1560", label: "K1560 · Underworld & Sky Rollout", img: "https://research.mayavase.com/kerrmaya_hires/1560.jpg" },
-    { k: "K1288", label: "K1288 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1288.jpg" },
-    { k: "K1398", label: "K1398 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1398.jpg" },
-    { k: "K1183", label: "K1183 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1183.jpg" },
-    { k: "K2796", label: "K2796 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/2796.jpg" },
-    { k: "K4546", label: "K4546 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/4546.jpg" },
-    { k: "K1559", label: "K1559 · Kerr Rollout Study", img: "https://research.mayavase.com/kerrmaya_hires/1559.jpg" },
-    { k: "K511",  label: "K511 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/511.jpg" },
-    { k: "K688",  label: "K688 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/688.jpg" },
-    { k: "K7727", label: "K7727 · Classic Maya Vessel", img: "https://research.mayavase.com/kerrmaya_hires/7727.jpg" }
+    { k: "K1892", label: "K1892 · Codex & Mythic Rollout", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1892" },
+    { k: "K3638", label: "K3638 · Popol Wuj Vessel", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=3638" },
+    { k: "K3033", label: "K3033 · Classic Rollout Frieze", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=3033" },
+    { k: "K1226", label: "K1226 · Stela & Lineage Rollout", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1226" },
+    { k: "K1560", label: "K1560 · Underworld & Sky Rollout", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1560" },
+    { k: "K1288", label: "K1288 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1288" },
+    { k: "K1398", label: "K1398 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1398" },
+    { k: "K1183", label: "K1183 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1183" },
+    { k: "K2796", label: "K2796 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=2796" },
+    { k: "K4546", label: "K4546 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=4546" },
+    { k: "K1559", label: "K1559 · Kerr Rollout Study", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=1559" },
+    { k: "K511",  label: "K511 · Classic Maya Vessel", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=511" },
+    { k: "K688",  label: "K688 · Classic Maya Vessel", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=688" },
+    { k: "K7727", label: "K7727 · Classic Maya Vessel", url: "https://research.mayavase.com/kerrmaya_hires.php?vase=7727" }
   ];
 
   function escapeHtml(str) {
@@ -1145,7 +1156,7 @@
 
     const today = new Date();
     const anchorDate = new Date(Date.UTC(2026, 9, 27));
-    const utcToday = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+    const utcToday = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     const dayDiff = Math.floor((utcToday - anchorDate.getTime()) / 86400000);
 
     const nahualIdx = (((7 + dayDiff) % 20) + 20) % 20;
@@ -1161,7 +1172,7 @@
         ${renderBarAndDotHtml(coefNum)}
         <span class="chol-qij-nahual-glyph">
           <span class="chol-qij-nahual-name">${escapeHtml(coefName)} ${escapeHtml(nahualName)}</span>
-          <span class="chol-qij-coef-label">Chol Q'ij · ${coefNum} / 13 · Nahual: ${escapeHtml(nahualName)}</span>
+          <span class="chol-qij-coef-label">Today · Chol Q'ij · ${coefNum} / 13 · Nahual: ${escapeHtml(nahualName)}</span>
         </span>
       </div>
       <div class="ojer-mode-switcher">
@@ -1200,7 +1211,7 @@
       <div class="ojer-rollout-header">
         <div>
           <h3 class="stela-heading" style="margin:0;">FAMSI Maya Vase Rollout Frieze (14 Kerr Vessels)</h3>
-          <div class="ojer-rollout-caption">Justin Kerr rollout frieze archive · click a vessel or search K#</div>
+          <div class="ojer-rollout-caption">Justin Kerr rollout archive · open a vessel or search K#</div>
         </div>
         <div class="ojer-k-lookup-group">
           <input type="text" id="kerr-lookup-input" class="ojer-k-input" placeholder="e.g. K1892" aria-label="Kerr Vessel Lookup" />
@@ -1219,6 +1230,15 @@
     `;
 
     anchor.insertAdjacentElement("beforebegin", headerBar);
+
+    // Mark today's number and nawal in the two grids.
+    const numberCells = document.querySelectorAll("#chol-qij .grid.grid-cols-2.gap-2 > div");
+    const signCells = document.querySelectorAll("#chol-qij .grid.gap-2\\.5 > div");
+    [numberCells[coefNum - 1], signCells[(((17 + dayDiff) % 20) + 20) % 20]].forEach(cell => {
+      if (!cell) return;
+      cell.classList.add("is-today");
+      cell.setAttribute("aria-current", "date");
+    });
     headerBar.insertAdjacentElement("afterend", coupletSection);
     coupletSection.insertAdjacentElement("afterend", rolloutSection);
 
@@ -1249,21 +1269,13 @@
       stripEl.innerHTML = list.map(v => {
         const cleanDesc = v.label.replace(/^K\d+\s*·\s*/, "");
         return `
-          <div class="ojer-rollout-tile" data-k="${escapeHtml(v.k)}" title="${escapeHtml(v.label)}">
-            <div class="ojer-rollout-img-wrap">
-              <img class="ojer-rollout-img" src="${escapeHtml(v.img)}" alt="${escapeHtml(v.label)}" loading="lazy" />
-            </div>
+          <a class="ojer-rollout-tile" data-k="${escapeHtml(v.k)}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">
             <div class="ojer-rollout-kcode">${escapeHtml(v.k)}</div>
             <div class="ojer-rollout-caption">${escapeHtml(cleanDesc)}</div>
-          </div>
+            <div class="ojer-rollout-open">View rollout on MayaVase ↗</div>
+          </a>
         `;
-      }).join("");
-
-      stripEl.querySelectorAll(".ojer-rollout-img").forEach(img => {
-        img.addEventListener("error", () => {
-          if (img.src !== FALLBACK_FRIEZE_SVG) img.src = FALLBACK_FRIEZE_SVG;
-        }, { once: true });
-      });
+      }).join("") || '<p class="ojer-rollout-caption">No vessel matches that K number. Choose Show All 14.</p>';
 
       stripEl.querySelectorAll(".ojer-rollout-tile").forEach(tile => {
         tile.addEventListener("click", () => {
@@ -1280,7 +1292,7 @@
       if (!q) return renderTiles(KERR_VESSELS);
       const normalized = q.startsWith("K") ? q : `K${q}`;
       const matches = KERR_VESSELS.filter(v => v.k.toUpperCase().includes(normalized));
-      renderTiles(matches.length > 0 ? matches : KERR_VESSELS);
+      renderTiles(matches);
     }
 
     lookupBtn.addEventListener("click", runLookup);
@@ -1352,6 +1364,16 @@
         }
       }
     });
+  }
+
+  let lastAudio = null;
+  document.addEventListener("play", e => {
+    if (e.target && e.target.tagName === "AUDIO") lastAudio = e.target;
+  }, true);
+
+  function pickActiveAudio() {
+    const all = Array.from(document.querySelectorAll("audio"));
+    return all.find(a => !a.paused) || (lastAudio && all.includes(lastAudio) ? lastAudio : all[0]) || null;
   }
 
   function mountIcingAndCherry() {
@@ -1428,9 +1450,10 @@
       document.body.dataset.ojerKeyNavBound = "1";
       document.addEventListener("keydown", e => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (/^(input|textarea|select|button|a|audio|summary)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-        const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
+        const audioEl = pickActiveAudio();
         if (!audioEl) return;
 
         if (e.key === "ArrowRight") {
@@ -1523,37 +1546,6 @@
       const langBtn = e.target.closest ? e.target.closest(".kiche-transcript-panel .kiche-lang-btn") : null;
       if (langBtn) {
         setDifrasismoLang(langBtn.dataset.lang || "both");
-      }
-    });
-
-    document.addEventListener("keydown", e => {
-      const target = e.target;
-      if (target && target.tagName && /^(input|textarea|select)$/i.test(target.tagName)) return;
-
-      const audioEl = document.querySelector("audio:not([paused])") || document.querySelector("audio");
-      if (!audioEl) return;
-
-      const statusEl = document.getElementById("ojer-tzij-icing-status");
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        const maxTime = Number.isFinite(audioEl.duration) ? audioEl.duration : audioEl.currentTime + 3.5;
-        audioEl.currentTime = Math.min(maxTime, audioEl.currentTime + 3.5);
-        audioEl.dispatchEvent(new Event("timeupdate"));
-        if (statusEl) statusEl.textContent = `Stepped forward -> ${audioEl.currentTime.toFixed(1)}s`;
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        audioEl.currentTime = Math.max(0, audioEl.currentTime - 3.5);
-        audioEl.dispatchEvent(new Event("timeupdate"));
-        if (statusEl) statusEl.textContent = `Stepped back -> ${audioEl.currentTime.toFixed(1)}s`;
-      } else if (e.code === "Space") {
-        e.preventDefault();
-        if (audioEl.paused) {
-          audioEl.play().catch(() => {});
-          if (statusEl) statusEl.textContent = "Playing K'iche' recitation.";
-        } else {
-          audioEl.pause();
-          if (statusEl) statusEl.textContent = "Paused K'iche' recitation.";
-        }
       }
     });
   }
